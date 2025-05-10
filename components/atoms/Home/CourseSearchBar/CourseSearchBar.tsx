@@ -1,0 +1,23 @@
+import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
+import { SearchIcon } from "@/icon/Home/home.icon";
+import React from "react";
+import { View } from "react-native";
+
+const CourseSearchBar = () => {
+  return (
+    <View className="flex-1">
+      <Input
+        variant="rounded"
+        size="xl"
+        className="mt-5 p-1 data-[focus=true]:border-slate-300 h-[45] bg-slate-100"
+      >
+        <InputSlot className="pl-3">
+          <InputIcon as={SearchIcon} />
+        </InputSlot>
+        <InputField className="text-md" placeholder="Search your courses..." />
+      </Input>
+    </View>
+  );
+};
+
+export default CourseSearchBar;

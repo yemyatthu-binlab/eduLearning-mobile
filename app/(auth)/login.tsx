@@ -31,7 +31,7 @@ const LoginScreen = () => {
           className="w-full rounded-2xl"
           onPress={() => {
             signIn("token");
-            router.replace("/(app)/(tabs)");
+            router.replace("/(home)");
           }}
         >
           <ButtonText className="font-space-mono text-lg text-center">

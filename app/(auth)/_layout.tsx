@@ -7,7 +7,7 @@ export default function AuthLayout() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace("/(app)/(tabs)");
+      router.replace("/(home)");
     }
   }, [isAuthenticated]);
 
