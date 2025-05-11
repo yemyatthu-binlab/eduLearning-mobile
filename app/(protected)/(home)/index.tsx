@@ -5,7 +5,7 @@ import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
 import React from "react";
 import { ScrollView } from "react-native";
 
-const index = () => {
+const HomeScreen = () => {
   return (
     <SafeScreen>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -17,4 +17,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default HomeScreen;

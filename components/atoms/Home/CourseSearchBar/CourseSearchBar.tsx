@@ -9,7 +9,7 @@ const CourseSearchBar = () => {
       <Input
         variant="rounded"
         size="xl"
-        className="mt-5 p-1 data-[focus=true]:border-slate-300 h-[45] bg-slate-100"
+        className="mt-4 p-1 data-[focus=true]:border-slate-300 h-[45] bg-slate-100"
       >
         <InputSlot className="pl-3">
           <InputIcon as={SearchIcon} />

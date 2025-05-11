@@ -1,4 +1,4 @@
-import { ThemedText } from "@/components/ThemedText";
+import { Text } from "@/components/ui/text";
 import React from "react";
 import { Image, View } from "react-native";
 
@@ -11,12 +11,12 @@ const HeaderTitle = () => {
             uri: "https://static.ecoach.com/uploads/client/11729/global/2de08786bbb366d3659e3ea6a18a35773445c0d3.png",
           }}
           className="w-full h-[55] rounded-3xl px-1"
-        ></Image>
+        />
       </View>
       <View className="flex-1 justify-center pb-1">
-        <ThemedText type="title" className="text-wrap" style={{ fontSize: 30 }}>
+        <Text bold size="3xl">
           Learning for the future 💪
-        </ThemedText>
+        </Text>
       </View>
     </View>
   );

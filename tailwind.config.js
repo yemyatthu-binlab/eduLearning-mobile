@@ -174,7 +174,10 @@ module.exports = {
         heading: undefined,
         body: undefined,
         mono: undefined,
-        "space-mono": "SpaceMono",
+        poppins: "Poppins",
+        "poppins-medium": "PoppinsMedium",
+        "poppins-semibold": "PoppinsSemibold",
+        "poppins-bold": "PoppinsBold",
       },
       fontWeight: {
         extrablack: "950",

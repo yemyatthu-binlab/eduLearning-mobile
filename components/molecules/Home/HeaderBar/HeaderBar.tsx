@@ -1,7 +1,5 @@
-import { CertificateIcon, NotificationIcon } from "@/icon/Home/home.icon";
 import React from "react";
-import { Image, Pressable, View } from "react-native";
-import colors from "tailwindcss/colors";
+import { Image, View } from "react-native";
 import LetterAvatar from "../../../atoms/Home/LetterAvatar/LetterAvatar";
 
 const HeaderBar = () => {
@@ -16,7 +14,7 @@ const HeaderBar = () => {
         ></Image>
       </View>
       <View className="flex-row items-center gap-3">
-        <Pressable className="active:opacity-80">
+        {/* <Pressable className="active:opacity-80">
           <CertificateIcon fill={colors.gray[400]} width={30} height={30} />
         </Pressable>
         <Pressable className="active:opacity-80 relative">
@@ -24,7 +22,7 @@ const HeaderBar = () => {
           {true && (
             <View className="bg-red-600 w-3 h-3 rounded-full absolute -top-[2] right-[2]" />
           )}
-        </Pressable>
+        </Pressable> */}
         <LetterAvatar name="Test User" />
       </View>
     </View>

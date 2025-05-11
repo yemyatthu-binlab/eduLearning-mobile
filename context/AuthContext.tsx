@@ -1,9 +1,12 @@
 import { secureStorage } from "@/utils/secureStorage";
+import { SplashScreen, useRouter } from "expo-router";
 import React, { createContext, useContext, useEffect, useState } from "react";
+
+SplashScreen.preventAutoHideAsync();
 
 interface AuthContextType {
   isAuthenticated: boolean;
-  isLoading: boolean;
+  isReady: boolean;
   signIn: (token: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -11,8 +14,9 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+  const [isReady, setIsReady] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     checkAuthState();
@@ -23,27 +27,35 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const token = await secureStorage.getToken();
       setIsAuthenticated(!!token);
     } catch (error) {
+      console.log("🚀 ~ checkAuthState ~ error:", error);
       setIsAuthenticated(false);
-    } finally {
-      setIsLoading(false);
     }
+    setIsReady(true);
   };
 
   const signIn = async (token: string) => {
     await secureStorage.saveToken(token);
     setIsAuthenticated(true);
+    router.replace("/");
   };
 
   const signOut = async () => {
     await secureStorage.removeToken();
     setIsAuthenticated(false);
+    router.replace("/login");
   };
+
+  useEffect(() => {
+    if (isReady) {
+      SplashScreen.hideAsync();
+    }
+  }, [isReady]);
 
   return (
     <AuthContext.Provider
       value={{
         isAuthenticated,
-        isLoading,
+        isReady,
         signIn,
         signOut,
       }}
