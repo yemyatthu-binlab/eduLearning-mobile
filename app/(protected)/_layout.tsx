@@ -21,7 +21,7 @@ export default function ProtectedLayout() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(home)/index" />
+      <Stack.Screen name="(home)" />
     </Stack>
   );
 }

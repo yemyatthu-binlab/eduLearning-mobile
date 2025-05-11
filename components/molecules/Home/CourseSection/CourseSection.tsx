@@ -23,10 +23,12 @@ const CourseSection = () => {
         {/* <DateSelector /> */}
       </View>
       <CourseCard
+        id={1}
         title="Learn with Us!"
         image={require("@/assets/images/courses/course-img.png")}
       />
       <CourseCard
+        id={2}
         title="Explore variety of topics"
         image={require("@/assets/images/courses/course-img-2.png")}
       />
