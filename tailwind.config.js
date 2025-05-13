@@ -28,6 +28,7 @@ module.exports = {
           800: "rgb(var(--color-primary-800)/<alpha-value>)",
           900: "rgb(var(--color-primary-900)/<alpha-value>)",
           950: "rgb(var(--color-primary-950)/<alpha-value>)",
+          "shade-1": "#2F4AA4",
         },
         secondary: {
           0: "rgb(var(--color-secondary-0)/<alpha-value>)",
