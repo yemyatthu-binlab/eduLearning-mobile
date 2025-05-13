@@ -6,7 +6,7 @@ const baseStyle = isWeb
   : "font-poppins";
 
 export const textStyle = tva({
-  base: `font-poppins text-black`,
+  base: `font-poppins text-black w-full`,
 
   variants: {
     isTruncated: {
