@@ -22,3 +22,24 @@ export const quizData = [
     ],
   },
 ];
+
+export const trueFalseQuizData = [
+  {
+    id: 1,
+    question: "Apple is green!",
+    correctAnswer: "false",
+    options: [
+      { id: 1, value: "true" },
+      { id: 2, value: "false" },
+    ],
+  },
+  {
+    id: 2,
+    question: "Dogs can bite!",
+    correctAnswer: "true",
+    options: [
+      { id: 1, value: "true" },
+      { id: 2, value: "false" },
+    ],
+  },
+];

@@ -23,7 +23,9 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
   const renderItem = ({ item }: { item: CourseModule }) => (
     <Pressable
       onPress={() => {
-        router.push("/(protected)/(home)/multiple-choice");
+        item.title.includes("True / False")
+          ? router.push("/(protected)/(home)/true-false")
+          : router.push("/(protected)/(home)/multiple-choice");
         onClose();
       }}
     >

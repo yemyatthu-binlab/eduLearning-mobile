@@ -1,27 +1,16 @@
-import { CourseDrawer } from "@/components/organisms";
+import { DrawerMenu } from "@/components/template";
 import { Card } from "@/components/ui/card";
-import { Icon, MenuIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
-import { VStack } from "@/components/ui/vstack";
 import { useLocalSearchParams } from "expo-router";
-import React, { useState } from "react";
-import { ScrollView, TouchableOpacity } from "react-native";
+import React from "react";
+import { ScrollView } from "react-native";
 
 const CourseDetailOverview = () => {
   const { courseId } = useLocalSearchParams();
-  const [showDrawer, setShowDrawer] = useState(false);
 
   return (
-    <VStack className="flex-1">
-      <TouchableOpacity
-        onPress={() => {
-          setShowDrawer(true);
-        }}
-        className="absolute z-10 top-14 left-6 bg-white shadow-2xl p-2 rounded-lg"
-      >
-        <Icon as={MenuIcon} size="xl" />
-      </TouchableOpacity>
+    <DrawerMenu>
       <ScrollView
         contentContainerClassName="flex-grow"
         bounces={false}
@@ -51,13 +40,7 @@ const CourseDetailOverview = () => {
           </Text>
         </Card>
       </ScrollView>
-      {showDrawer && (
-        <CourseDrawer
-          isOpen={showDrawer}
-          onClose={() => setShowDrawer(false)}
-        />
-      )}
-    </VStack>
+    </DrawerMenu>
   );
 };
 export default CourseDetailOverview;

@@ -1,4 +1,5 @@
 import { OptionItem, ResultModal } from "@/components/molecules";
+import { DrawerMenu } from "@/components/template";
 import { Button, ButtonText } from "@/components/ui/button";
 import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
@@ -6,7 +7,7 @@ import { VStack } from "@/components/ui/vstack";
 import { quizData } from "@/data/multipleQuizData";
 import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
-import { Animated, FlatList, View } from "react-native";
+import { Animated, FlatList } from "react-native";
 
 const MultipleChoice = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -51,15 +52,15 @@ const MultipleChoice = () => {
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
       } else {
-        router.back();
+        router.dismissAll();
       }
     }
     setModalVisible(false);
   };
 
   return (
-    <View className="flex-1 pt-16 bg-white">
-      <VStack className="px-6">
+    <DrawerMenu>
+      <VStack className="px-6 pt-36">
         <Text bold size="2xl">
           Pop quix
         </Text>
@@ -123,7 +124,7 @@ const MultipleChoice = () => {
         onClose={handleModalAction}
         scaleAnim={scaleAnim}
       />
-    </View>
+    </DrawerMenu>
   );
 };
 
