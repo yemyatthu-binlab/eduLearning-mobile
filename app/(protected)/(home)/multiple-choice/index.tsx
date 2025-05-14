@@ -50,6 +50,7 @@ const MultipleChoice = () => {
         setSelected(null);
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
+      } else {
         router.back();
       }
     }
