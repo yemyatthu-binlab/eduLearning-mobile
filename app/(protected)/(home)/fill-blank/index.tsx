@@ -146,23 +146,6 @@ const FillInBlank = () => {
               disabled={!answer}
               handleConfirm={handleConfirm}
             />
-            {/* <HStack className="bg-slate-50 justify-between items-center py-6 px-6 border-t border-t-slate-100">
-              <Text center className="flex-1 text-gray-500">
-                {currentIndex + 1} of {questions.length}
-              </Text>
-              <Text
-                size="md"
-                bold
-                className={clsx("absolute right-6 text-right", {
-                  "text-gray-400": !answer,
-                  "text-primary-500": answer,
-                })}
-                disabled={!answer}
-                onPress={handleConfirm}
-              >
-                Confirm
-              </Text>
-            </HStack> */}
           </Animated.View>
         </KeyboardAvoidingView>
       </TouchableWithoutFeedback>
