@@ -26,6 +26,10 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
         router.push("/(protected)/(home)/true-false");
       } else if (item.title.includes("Fill Blank")) {
         router.push("/(protected)/(home)/fill-blank");
+      } else if (item.title.includes("Multiple Choice")) {
+        router.push("/(protected)/(home)/multiple-choice");
+      } else if (item.title.includes("Multiple-Choice-Image")) {
+        router.push("/(protected)/(home)/multiple-choice-image");
       } else {
         router.push("/(protected)/(home)/multiple-choice");
       }
