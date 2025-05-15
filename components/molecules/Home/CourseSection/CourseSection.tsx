@@ -1,8 +1,9 @@
 import { CourseCard, CourseSearchBar } from "@/components/atoms";
+import DateSelector from "@/components/atoms/Home/DateSelector/DateSelector";
 import { Text } from "@/components/ui/text";
-import { DashboardIcon } from "@/icon/Home/home.icon";
+import { DashboardIcon, PresentationSortIcon } from "@/icon/Home/home.icon";
 import React from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import colors from "tailwindcss/colors";
 
 const CourseSection = () => {
@@ -14,13 +15,24 @@ const CourseSection = () => {
           Your courses
         </Text>
       </View>
+      {/* <View className="flex-row gap-3 mt-2">
+        <Pressable className="rounded-xl bg-white px-4 py-2 active:opacity-80">
+          <Text style={{ fontWeight: "bold" }}>To do</Text>
+        </Pressable>
+        <Pressable className="rounded-xl bg-white px-4 py-2 active:opacity-80">
+          <Text style={{ fontWeight: "bold" }}>In Progress</Text>
+        </Pressable>
+        <Pressable className="rounded-xl bg-white px-4 py-2 active:opacity-80">
+          <Text style={{ fontWeight: "bold" }}>Complete</Text>
+        </Pressable>
+      </View> */}
       <View className="flex-row items-center justify-center">
         <CourseSearchBar />
-        {/* <Pressable className="items-center justify-center mt-3 ml-2 mr-1 active:opacity-80">
+        <Pressable className="items-center justify-center mt-3 ml-2 mr-1 active:opacity-80">
           <PresentationSortIcon width={25} height={25} />
-        </Pressable> */}
+        </Pressable>
 
-        {/* <DateSelector /> */}
+        <DateSelector />
       </View>
       <CourseCard
         id={1}

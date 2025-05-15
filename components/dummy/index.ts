@@ -4,6 +4,12 @@ export type CourseModule = {
   progress: number;
 };
 
+export type TapToReveal = {
+  id: number;
+  title: string;
+  imageUrl: string;
+};
+
 export const courseModuleData: CourseModule[] = [
   {
     id: 1,
@@ -18,4 +24,31 @@ export const courseModuleData: CourseModule[] = [
   { id: 7, title: "Unit 7: Clothing (Copy)", progress: 0 },
   { id: 8, title: "Unit 8: Accessories and Possessions (Copy)", progress: 0 },
   { id: 9, title: "Unit 9: Household Appliances (Copy)", progress: 0 },
+];
+
+export const TapToRevelItemData: TapToReveal[] = [
+  {
+    id: 1,
+    title: "Brazilian - ဘရာဇီးလူမျိုး",
+    imageUrl:
+      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+  },
+  {
+    id: 2,
+    title: "Spanish - စပိန်လူမျိုး",
+    imageUrl:
+      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+  },
+  {
+    id: 3,
+    title: "Italian - အီတလီလူမျိုး",
+    imageUrl:
+      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+  },
+  {
+    id: 4,
+    title: "Italian - အီတလီလူမျိုး",
+    imageUrl:
+      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+  },
 ];

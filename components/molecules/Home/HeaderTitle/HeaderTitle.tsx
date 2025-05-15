@@ -14,7 +14,7 @@ const HeaderTitle = () => {
         />
       </View>
       <View className="flex-1 justify-center pb-1">
-        <Text bold size="2xl">
+        <Text bold size="3xl">
           Learning for the future 💪
         </Text>
       </View>

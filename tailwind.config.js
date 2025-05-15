@@ -179,6 +179,8 @@ module.exports = {
         "poppins-medium": "PoppinsMedium",
         "poppins-semibold": "PoppinsSemibold",
         "poppins-bold": "PoppinsBold",
+        pyidaungsu: ["Pyidaungsu"],
+        "pyidaungsu-bold": ["Pyidaungsu-Bold"],
       },
       fontWeight: {
         extrablack: "950",

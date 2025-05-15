@@ -1,12 +1,12 @@
+import UnitCard from "@/components/atoms/Courses/UnitCard/UnitCard";
+import { courseModuleData } from "@/components/dummy";
 import { CourseDrawer } from "@/components/organisms";
-import { Card } from "@/components/ui/card";
 import { Icon, MenuIcon } from "@/components/ui/icon";
-import { Image } from "@/components/ui/image";
-import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { FlashList } from "@shopify/flash-list";
 import { useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
-import { ScrollView, TouchableOpacity } from "react-native";
+import { Image, TouchableOpacity } from "react-native";
 
 const CourseDetailOverview = () => {
   const { courseId } = useLocalSearchParams();
@@ -22,35 +22,27 @@ const CourseDetailOverview = () => {
       >
         <Icon as={MenuIcon} size="xl" />
       </TouchableOpacity>
-      <ScrollView
-        contentContainerClassName="flex-grow"
-        bounces={false}
+      <FlashList
+        data={courseModuleData}
+        extraData={[]}
+        ListHeaderComponent={() => {
+          return (
+            <Image
+              source={require("@/assets/images/courses/course-img.png")}
+              className="h-72 w-full mb-5 -mt-2"
+              alt="courseImgOne"
+            />
+          );
+        }}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => <UnitCard item={item} />}
+        estimatedItemSize={100}
+        getItemType={(item) => {
+          return item.id;
+        }}
+        contentContainerClassName="pt-2 pb-10"
         showsVerticalScrollIndicator={false}
-      >
-        <Image
-          source={require("@/assets/images/courses/course-img.png")}
-          className="h-72 w-full"
-          alt="courseImgOne"
-        />
-        <Card
-          size="lg"
-          variant="filled"
-          className="flex-1 rounded-t-3xl -mt-32"
-        >
-          <Text bold center size="2xl" className="mb-80">
-            Learn with Us! - {courseId}
-          </Text>
-          <Text bold center size="2xl" className="mb-80">
-            Learn with Us! - {courseId}
-          </Text>
-          <Text bold center size="2xl" className="mb-80">
-            Learn with Us! - {courseId}
-          </Text>
-          <Text bold center size="2xl" className="mb-80">
-            Learn with Us! - {courseId}
-          </Text>
-        </Card>
-      </ScrollView>
+      />
       {showDrawer && (
         <CourseDrawer
           isOpen={showDrawer}

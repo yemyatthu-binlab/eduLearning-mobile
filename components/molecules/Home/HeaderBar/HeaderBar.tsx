@@ -11,7 +11,7 @@ type HeaderBarProps = {
 };
 const HeaderBar = ({ hasHomeIcon, padding }: HeaderBarProps) => {
   return (
-    <View className={`flex-row items-center bg-primary-shade-1 ${padding}`}>
+    <View className={`flex-row items-center bg-white ${padding}`}>
       <View className="flex-1">
         <HStack className="items-center gap-4">
           <Image
@@ -22,7 +22,7 @@ const HeaderBar = ({ hasHomeIcon, padding }: HeaderBarProps) => {
           />
           {hasHomeIcon && (
             <Pressable onPress={() => router.dismissTo("/")}>
-              <Ionicons name="home" size={20} color={"#FFFFFF"} />
+              <Ionicons name="home" size={20} color={"#000"} />
             </Pressable>
           )}
         </HStack>

@@ -46,8 +46,8 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
   return (
     <Drawer isOpen={isOpen} onClose={onClose} size="lg" anchor="left">
       <DrawerBackdrop />
-      <DrawerContent className="p-0 bg-white">
-        <DrawerHeader className="pt-14 pb-4 px-3 bg-primary-shade-1">
+      <DrawerContent className="p-0 bg-slate-50">
+        <DrawerHeader className="pt-14 pb-4 px-3 bg-white">
           <HeaderBar hasHomeIcon />
         </DrawerHeader>
         <CourseInDrawerHeader />
