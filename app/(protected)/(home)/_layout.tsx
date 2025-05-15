@@ -7,6 +7,7 @@ export default function HomeLayout() {
       <Stack.Screen name="course/[courseId]" />
       <Stack.Screen name="multiple-choice/index" />
       <Stack.Screen name="true-false/index" />
+      <Stack.Screen name="fill-blank/index" />
     </Stack>
   );
 }

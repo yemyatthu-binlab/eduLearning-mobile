@@ -20,40 +20,49 @@ import React from "react";
 import { Pressable } from "react-native";
 
 const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
-  const renderItem = ({ item }: { item: CourseModule }) => (
-    <Pressable
-      onPress={() => {
-        item.title.includes("True / False")
-          ? router.push("/(protected)/(home)/true-false")
-          : router.push("/(protected)/(home)/multiple-choice");
-        onClose();
-      }}
-    >
-      <Card className="bg-white rounded-xl mx-3 mb-2 p-0 shadow-sm">
-        <VStack className="p-4">
-          <HStack className="items-center">
-            <MaterialIcons name="menu-book" size={24} color={"#446CFC"} />
-            <Text size="md" bold className="ml-3 flex-1">
-              {item.title}
-            </Text>
-          </HStack>
-          <HStack className="mt-2 items-center">
-            <Progress
-              value={Math.round(item.progress * 100)}
-              size="xs"
-              orientation="horizontal"
-              className="w-[88%]"
-            >
-              <ProgressFilledTrack />
-            </Progress>
-            <Text size="sm" className="ml-2">
-              {Math.round(item.progress * 100)}%
-            </Text>
-          </HStack>
-        </VStack>
-      </Card>
-    </Pressable>
-  );
+  const renderItem = ({ item }: { item: CourseModule }) => {
+    const routeTo = (item: CourseModule) => {
+      if (item.title.includes("True / False")) {
+        router.push("/(protected)/(home)/true-false");
+      } else if (item.title.includes("Fill Blank")) {
+        router.push("/(protected)/(home)/fill-blank");
+      } else {
+        router.push("/(protected)/(home)/multiple-choice");
+      }
+    };
+    return (
+      <Pressable
+        onPress={() => {
+          routeTo(item);
+          onClose();
+        }}
+      >
+        <Card className="bg-white rounded-xl mx-3 mb-2 p-0 shadow-sm">
+          <VStack className="p-4">
+            <HStack className="items-center">
+              <MaterialIcons name="menu-book" size={24} color={"#446CFC"} />
+              <Text size="md" bold className="ml-3 flex-1">
+                {item.title}
+              </Text>
+            </HStack>
+            <HStack className="mt-2 items-center">
+              <Progress
+                value={Math.round(item.progress * 100)}
+                size="xs"
+                orientation="horizontal"
+                className="w-[88%]"
+              >
+                <ProgressFilledTrack />
+              </Progress>
+              <Text size="sm" className="ml-2">
+                {Math.round(item.progress * 100)}%
+              </Text>
+            </HStack>
+          </VStack>
+        </Card>
+      </Pressable>
+    );
+  };
   return (
     <Drawer isOpen={isOpen} onClose={onClose} size="lg" anchor="left">
       <DrawerBackdrop />
