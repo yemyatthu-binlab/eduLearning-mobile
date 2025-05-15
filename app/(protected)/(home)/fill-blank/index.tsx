@@ -41,7 +41,6 @@ const FillInBlank = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const scaleAnim = useRef(new Animated.Value(0)).current;
 
   const currentQuestion = questions[currentIndex];
 
@@ -52,17 +51,6 @@ const FillInBlank = () => {
       useNativeDriver: true,
     }).start();
   }, [currentIndex]);
-
-  useEffect(() => {
-    if (modalVisible) {
-      scaleAnim.setValue(0);
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        useNativeDriver: true,
-        friction: 5,
-      }).start();
-    }
-  }, [modalVisible]);
 
   const handleConfirm = useCallback(() => {
     Keyboard.dismiss();
@@ -155,7 +143,6 @@ const FillInBlank = () => {
         isCorrect={isCorrect}
         isLast={currentIndex + 1 === questions.length}
         onClose={handleModalAction}
-        scaleAnim={scaleAnim}
       />
     </DrawerMenu>
   );

@@ -1,12 +1,11 @@
 import { OptionItem, ResultModal } from "@/components/molecules";
+import { FooterAction } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
-import { Button, ButtonText } from "@/components/ui/button";
-import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import { quizData } from "@/data/multipleQuizData";
 import { router } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, FlatList } from "react-native";
 
 const MultipleChoice = () => {
@@ -15,7 +14,6 @@ const MultipleChoice = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const scaleAnim = useRef(new Animated.Value(0)).current;
 
   const currentQuestion = quizData[currentIndex];
 
@@ -27,25 +25,15 @@ const MultipleChoice = () => {
     }).start();
   }, [currentIndex]);
 
-  useEffect(() => {
-    if (modalVisible) {
-      scaleAnim.setValue(0);
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        useNativeDriver: true,
-        friction: 5,
-      }).start();
-    }
-  }, [modalVisible]);
-
-  const handleConfirm = () => {
+  const handleConfirm = useCallback(() => {
     if (!selected) return;
 
     setIsCorrect(selected === currentQuestion.correctAnswer);
     setModalVisible(true);
-  };
+  }, [selected, currentQuestion.correctAnswer]);
 
-  const handleModalAction = () => {
+  const handleModalAction = useCallback(() => {
+    setModalVisible(false);
     if (isCorrect) {
       if (currentIndex + 1 < quizData.length) {
         setSelected(null);
@@ -55,8 +43,7 @@ const MultipleChoice = () => {
         router.dismissAll();
       }
     }
-    setModalVisible(false);
-  };
+  }, [isCorrect, currentIndex, quizData.length, fadeAnim]);
 
   return (
     <DrawerMenu>
@@ -102,19 +89,13 @@ const MultipleChoice = () => {
             keyExtractor={(item) => item.id}
           />
         </VStack>
-        <HStack className="bg-slate-50 justify-between items-center pb-10 px-6 border-t border-t-slate-100">
-          <Text center className="mt-10 flex-1 text-gray-500">
-            {currentIndex + 1} of {quizData.length}
-          </Text>
-          <Button
-            size="xl"
-            onPress={handleConfirm}
-            className="rounded-full absolute items-center right-6"
-            isDisabled={!selected}
-          >
-            <ButtonText size="md">Confirm</ButtonText>
-          </Button>
-        </HStack>
+        <FooterAction
+          currentIndex={currentIndex}
+          total={quizData.length}
+          answer={selected}
+          disabled={!selected}
+          handleConfirm={handleConfirm}
+        />
       </Animated.View>
 
       <ResultModal
@@ -122,7 +103,6 @@ const MultipleChoice = () => {
         isCorrect={isCorrect}
         isLast={currentIndex + 1 === quizData.length}
         onClose={handleModalAction}
-        scaleAnim={scaleAnim}
       />
     </DrawerMenu>
   );

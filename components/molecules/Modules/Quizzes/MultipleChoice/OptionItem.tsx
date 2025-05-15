@@ -15,7 +15,7 @@ const OptionItem = ({ label, value, isSelected, onPress }: OptionItemProps) => (
     activeOpacity={0.6}
     onPress={onPress}
     className={clsx(
-      "flex-row items-center rounded-2xl border px-5 py-4 mb-3 bg-white shadow",
+      "flex-row items-center rounded-2xl border mx-1 px-5 py-4 mb-3 bg-white shadow-sm",
       {
         "border-primary-500": isSelected,
         "border-gray-400": !isSelected,

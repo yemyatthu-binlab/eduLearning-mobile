@@ -18,7 +18,7 @@ const TureFalseOptionItem = ({
     activeOpacity={0.6}
     onPress={onPress}
     className={clsx(
-      "flex-row items-center rounded-2xl border px-5 py-4 mb-3 shadow",
+      "flex-row items-center rounded-2xl border mx-1 px-5 py-4 mb-3 shadow-sm",
       {
         "border-primary-shade-1 bg-primary-500": isSelected,
         "border-gray-400 bg-white": !isSelected,
