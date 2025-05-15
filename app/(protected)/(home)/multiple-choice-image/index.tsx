@@ -116,6 +116,7 @@ const ImageChoiceQuestion = () => {
             {currentQuestion.question}
           </Text>
           <FlatList
+            key={`question-${currentIndex}`} // To force re-render on question change
             data={currentQuestion.options}
             keyExtractor={(item) => item.id.toString()}
             renderItem={renderItem}
