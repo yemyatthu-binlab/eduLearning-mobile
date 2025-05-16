@@ -30,7 +30,7 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
             extraData={[]}
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => {
-              return <UnitCard item={item} />;
+              return <UnitCard item={item} onClose={onClose} />;
             }}
             estimatedItemSize={100}
             getItemType={(item) => {

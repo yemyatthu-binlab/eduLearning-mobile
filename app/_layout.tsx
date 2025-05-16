@@ -8,6 +8,10 @@ import "react-native-reanimated";
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
+    Poppins: require("@/assets/fonts/Poppins-Regular.ttf"),
+    PoppinsMedium: require("@/assets/fonts/Poppins-Medium.ttf"),
+    PoppinsSemibold: require("@/assets/fonts/Poppins-SemiBold.ttf"),
+    PoppinsBold: require("@/assets/fonts/Poppins-Bold.ttf"),
     Pyidaungsu: require("../assets/fonts/Pyidaungsu.ttf"),
     "Pyidaungsu-Bold": require("../assets/fonts/Pyidaungsu-Bold.ttf"),
   });

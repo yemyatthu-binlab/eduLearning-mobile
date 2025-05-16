@@ -9,14 +9,21 @@ import { router } from "expo-router";
 import React from "react";
 import { Pressable } from "react-native";
 
-const UnitCard = ({ item }: { item: CourseModule }) => {
+const UnitCard = ({
+  item,
+  onClose,
+}: {
+  item: CourseModule;
+  onClose?: () => void;
+}) => {
   return (
     <Pressable
-      onPress={() =>
+      onPress={() => {
         router.push({
           pathname: item.pathName,
-        })
-      }
+        });
+        onClose && onClose();
+      }}
     >
       <Card className="bg-white rounded-xl mx-3 mb-2 p-0 shadow-sm">
         <VStack className="p-4">
