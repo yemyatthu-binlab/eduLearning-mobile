@@ -9,6 +9,7 @@ export default function HomeLayout() {
       <Stack.Screen name="true-false/index" />
       <Stack.Screen name="fill-blank/index" />
       <Stack.Screen name="multiple-choice-image/index" />
+      <Stack.Screen name="matching-quiz/index" />
     </Stack>
   );
 }

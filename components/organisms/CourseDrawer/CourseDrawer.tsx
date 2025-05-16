@@ -30,6 +30,8 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
         router.push("/(protected)/(home)/multiple-choice");
       } else if (item.title.includes("Multiple-Choice-Image")) {
         router.push("/(protected)/(home)/multiple-choice-image");
+      } else if (item.title.includes("Matching-Quiz")) {
+        router.push("/(protected)/(home)/matching-quiz");
       } else {
         router.push("/(protected)/(home)/multiple-choice");
       }

@@ -17,8 +17,8 @@ const LoginScreen = () => {
           className="h-40 w-4/5 rounded-xl"
         />
       </VStack>
-      <VStack className="flex-1">
-        <Text center size="lg">
+      <VStack>
+        <Text center size="lg" className="px-4 w-screen">
           EduLearning makes studying easier and smarter. Dive into bite-sized
           lessons, track your goals, and stay ahead—whether you're in class or
           on the go!

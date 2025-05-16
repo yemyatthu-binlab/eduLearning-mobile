@@ -6,15 +6,17 @@ import React from "react";
 type FooterActionProps = {
   currentIndex: number;
   total: number;
-  answer: string | number | null;
+  answer?: string | number | null;
   disabled: boolean;
   handleConfirm: () => void;
+  actionText?: string;
 };
 const FooterAction = ({
   currentIndex,
   total,
   disabled,
   handleConfirm,
+  actionText,
 }: FooterActionProps) => {
   return (
     <HStack className="bg-slate-50 justify-between items-center py-6 px-6 border-t border-t-slate-100">
@@ -31,7 +33,7 @@ const FooterAction = ({
         disabled={disabled}
         onPress={handleConfirm}
       >
-        Confirm
+        {actionText || "Confirm"}
       </Text>
     </HStack>
   );
