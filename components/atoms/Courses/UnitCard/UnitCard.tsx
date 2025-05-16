@@ -14,8 +14,7 @@ const UnitCard = ({ item }: { item: CourseModule }) => {
     <Pressable
       onPress={() =>
         router.push({
-          pathname: "/course/[courseId]/[lessonId]",
-          params: { lessonId: 2, courseId: 1 },
+          pathname: item.pathName,
         })
       }
     >

@@ -12,7 +12,7 @@ import React, { useState } from "react";
 import { FlatList, TouchableOpacity, View } from "react-native";
 import colors from "tailwindcss/colors";
 
-const Lesson = () => {
+const tapToRevealScreen = () => {
   const [showDrawer, setShowDrawer] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -104,4 +104,4 @@ const Lesson = () => {
   );
 };
 
-export default Lesson;
+export default tapToRevealScreen;

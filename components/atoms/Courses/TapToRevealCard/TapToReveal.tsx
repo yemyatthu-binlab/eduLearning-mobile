@@ -23,7 +23,7 @@ const TapToRevealCard = ({
     >
       <Image
         source={{ uri: item.imageUrl }}
-        className="w-32 h-32 rounded-xl bg-slate-300 my-4"
+        className="w-32 h-32 rounded-xl bg-slate-50 my-4"
       />
       <Text className="font-pyidaungsu text-lg text-center pb-2">
         {item.title}
