@@ -19,6 +19,7 @@ export type DummyPageRoute =
   | "/multiple-choice-image"
   | "/matching-quiz"
   | "/fill-blank"
+  | "/rearrange"
   | "/videoScreen";
 
 export const courseModuleData: CourseModule[] = [
@@ -72,9 +73,9 @@ export const courseModuleData: CourseModule[] = [
   },
   {
     id: 9,
-    title: "Unit 9: Household Appliances (Copy)",
+    title: "Unit 9: Rearrange Quiz",
     progress: 0,
-    pathName: "/blankScreen",
+    pathName: "/rearrange",
   },
 ];
 
