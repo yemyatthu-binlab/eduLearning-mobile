@@ -1,8 +1,10 @@
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { blurhash } from "@/utils/helper";
+import { Image } from "expo-image";
 import React, { useState } from "react";
-import { Dimensions, Image, View } from "react-native";
+import { Dimensions, View } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
 
 const { width } = Dimensions.get("window");
@@ -70,11 +72,23 @@ const SlideshowScreen = () => {
                 }
               }}
               renderItem={({ item }) => (
-                <View className="space-y-4 rounded-xl">
-                  <Image
+                <View className="flex-1 rounded-xl overflow-hidden">
+                  {/* <Image
                     source={{ uri: item.imageUrl }}
                     resizeMode="cover"
                     className="w-full h-[200] bg-slate-50 mt-3 rounded-tr-xl rounded-tl-xl"
+                  /> */}
+                  <Image
+                    source={{ uri: item.imageUrl }}
+                    style={{
+                      flex: 1,
+                      width: "100%",
+                      height: 200,
+                      backgroundColor: "#64748b",
+                    }}
+                    placeholder={{ blurhash: blurhash }}
+                    contentFit="cover"
+                    cachePolicy="memory"
                   />
                   <View className="bg-white p-5">
                     <Text className="text-lg" bold>

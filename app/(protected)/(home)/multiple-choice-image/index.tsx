@@ -45,7 +45,7 @@ const ImageChoiceQuestion = () => {
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
       } else {
-        router.dismissAll();
+        router.push("/matching-quiz");
       }
     }
   }, [isCorrect, currentIndex, multipleChoieImageData.length, fadeAnim]);

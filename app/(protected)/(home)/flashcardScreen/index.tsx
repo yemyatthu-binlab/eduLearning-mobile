@@ -177,7 +177,7 @@ const FlashCard = () => {
                   color={"#000"}
                 />
                 <Text size="lg" className="text-center text-black">
-                  Resart
+                  Restart
                 </Text>
               </Pressable>
               <Pressable
@@ -200,7 +200,7 @@ const FlashCard = () => {
             style={{
               width: PAGE_WIDTH,
               height: 700,
-              marginTop: -30,
+              marginTop: -80,
             }}
             ref={carouselRef}
             defaultIndex={0}

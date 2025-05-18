@@ -39,7 +39,7 @@ const MultipleChoice = () => {
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
       } else {
-        router.dismissAll();
+        router.push("/multiple-choice");
       }
     }
     setModalVisible(false);

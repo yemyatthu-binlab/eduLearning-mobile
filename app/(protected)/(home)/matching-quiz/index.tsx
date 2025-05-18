@@ -117,7 +117,7 @@ const MultiMatchingQuiz = () => {
       setLocked({});
       setSelectedLeft(null);
     } else {
-      router.dismissAll();
+      router.push("/fill-blank");
     }
   };
 

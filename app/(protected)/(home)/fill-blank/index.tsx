@@ -68,7 +68,7 @@ const FillInBlank = () => {
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
       } else {
-        router.dismissAll();
+        router.push("/rearrange");
       }
     }
     setModalVisible(false);

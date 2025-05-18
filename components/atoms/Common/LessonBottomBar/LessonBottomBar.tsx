@@ -1,8 +1,9 @@
 import { courseModuleData } from "@/components/dummy";
+import { Text } from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 type Props = {
   currentLessonid: number;
@@ -15,7 +16,7 @@ const LessonBottomBar = ({ currentLessonid, disableShadow }: Props) => {
         disableShadow ? "shadow-none" : "shadow-sm"
       }`}
     >
-      <Text className="text-center flex-1">
+      <Text center className="flex-1">
         {courseModuleData[currentLessonid].title}
       </Text>
       <Pressable
