@@ -1,10 +1,10 @@
 import { CourseDrawer } from "@/components/organisms";
-import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
-import { Icon, MenuIcon } from "@/components/ui/icon";
+import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { useFocusEffect } from "expo-router";
 import { VideoView, useVideoPlayer } from "expo-video";
-import React, { useState } from "react";
-import { TouchableOpacity, View } from "react-native";
+import React, { useCallback, useState } from "react";
+import { View } from "react-native";
 
 const VideoScreen = () => {
   const [showDrawer, setShowDrawer] = useState(false);
@@ -12,21 +12,21 @@ const VideoScreen = () => {
     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     (player) => {
       player.loop = true;
-      player.play();
     }
   );
 
+  useFocusEffect(
+    useCallback(() => {
+      player.play();
+      return () => {
+        player.pause();
+      };
+    }, [])
+  );
+
   return (
-    <SafeScreen>
-      <TouchableOpacity
-        onPress={() => {
-          setShowDrawer(true);
-        }}
-        className="absolute z-10 top-14 left-6 bg-white shadow-2xl p-2 rounded-lg"
-      >
-        <Icon as={MenuIcon} size="xl" />
-      </TouchableOpacity>
-      <View className="flex-1  pt-16">
+    <DrawerMenu>
+      <View className="flex-1  pt-32">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             Video Screen
@@ -57,7 +57,7 @@ const VideoScreen = () => {
           />
         )}
       </View>
-    </SafeScreen>
+    </DrawerMenu>
   );
 };
 

@@ -1,9 +1,7 @@
 import TapToRevealCard from "@/components/atoms/Courses/TapToRevealCard/TapToReveal";
 import { TapToRevelItemData } from "@/components/dummy";
-import { CourseDrawer } from "@/components/organisms";
 import TapToRevealModal from "@/components/organisms/Lessons/TapToRevealModal/TapToRevealModal";
-import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
-import { Icon, MenuIcon } from "@/components/ui/icon";
+import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { PlayIcon } from "@/icon/Home/home.icon";
 import { Ionicons } from "@expo/vector-icons";
@@ -13,7 +11,6 @@ import { FlatList, TouchableOpacity, View } from "react-native";
 import colors from "tailwindcss/colors";
 
 const tapToRevealScreen = () => {
-  const [showDrawer, setShowDrawer] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -23,15 +20,7 @@ const tapToRevealScreen = () => {
   );
 
   return (
-    <SafeScreen>
-      <TouchableOpacity
-        onPress={() => {
-          setShowDrawer(true);
-        }}
-        className="absolute z-10 top-14 left-6 bg-white shadow-2xl p-2 rounded-lg"
-      >
-        <Icon as={MenuIcon} size="xl" />
-      </TouchableOpacity>
+    <DrawerMenu>
       <TouchableOpacity
         onPress={() => {
           setIsAudioPlaying(!isAudioPlaying);
@@ -39,7 +28,7 @@ const tapToRevealScreen = () => {
             player.seekTo(0);
           isAudioPlaying ? player.pause() : player.play();
         }}
-        className="absolute z-10 top-14 right-6 p-2 rounded-lg"
+        className="absolute z-10 top-[58] right-6 p-2 rounded-lg"
       >
         {!isAudioPlaying ? (
           <PlayIcon
@@ -51,7 +40,7 @@ const tapToRevealScreen = () => {
           <Ionicons name="pause-outline" size={22} color={colors.blue[500]} />
         )}
       </TouchableOpacity>
-      <View className="flex-1  pt-16">
+      <View className="flex-1  pt-32">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             Tap To Reveal
@@ -94,13 +83,7 @@ const tapToRevealScreen = () => {
         onClose={() => setModalVisible(false)}
         initialIndex={selectedIndex}
       />
-      {showDrawer && (
-        <CourseDrawer
-          isOpen={showDrawer}
-          onClose={() => setShowDrawer(false)}
-        />
-      )}
-    </SafeScreen>
+    </DrawerMenu>
   );
 };
 

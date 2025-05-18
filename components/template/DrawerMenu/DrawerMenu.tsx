@@ -1,11 +1,14 @@
+import { AppLoading } from "@/components/atoms";
 import { CourseDrawer } from "@/components/organisms";
 import { Icon, MenuIcon } from "@/components/ui/icon";
 import { VStack } from "@/components/ui/vstack";
+import useMockAppLoading from "@/hooks/useMockAppLoading";
 import React, { PropsWithChildren, useState } from "react";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 
 const DrawerMenu = ({ children }: PropsWithChildren) => {
   const [showDrawer, setShowDrawer] = useState(false);
+  const isLoading = useMockAppLoading();
 
   return (
     <VStack className="flex-1 bg-white">
@@ -17,7 +20,13 @@ const DrawerMenu = ({ children }: PropsWithChildren) => {
       >
         <Icon as={MenuIcon} size="xl" />
       </TouchableOpacity>
-      {children}
+      {isLoading ? (
+        <View className="flex-1">
+          <AppLoading />
+        </View>
+      ) : (
+        children
+      )}
       {showDrawer && (
         <CourseDrawer
           isOpen={showDrawer}

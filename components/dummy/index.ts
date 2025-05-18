@@ -19,6 +19,12 @@ export type DummyPageRoute =
   | "/multiple-choice-image"
   | "/matching-quiz"
   | "/fill-blank"
+  | "/coverScreen"
+  | "/documentScreen"
+  | "/flashcardScreen"
+  | "/springyListScreen"
+  | "/slideshowScreen"
+  | "/accordianScreen"
   | "/videoScreen";
 
 export const courseModuleData: CourseModule[] = [
@@ -41,38 +47,74 @@ export const courseModuleData: CourseModule[] = [
     pathName: "/videoScreen",
   },
   {
+    id: 10,
+    title: "Unit 4: Flashcard Screen ",
+    progress: 0,
+    pathName: "/flashcardScreen",
+  },
+  {
+    id: 11,
+    title: "Unit 5: Cover Screen",
+    progress: 0,
+    pathName: "/coverScreen",
+  },
+  {
+    id: 12,
+    title: "Unit 5: Document Screen",
+    progress: 0,
+    pathName: "/documentScreen",
+  },
+  {
+    id: 13,
+    title: "Unit 5: Slideshow Screen",
+    progress: 0.42,
+    pathName: "/slideshowScreen",
+  },
+  {
+    id: 14,
+    title: "Unit 5: Accordian Screen",
+    progress: 0.42,
+    pathName: "/accordianScreen",
+  },
+  {
+    id: 15,
+    title: "Unit 5: Springy List Screen",
+    progress: 0.42,
+    pathName: "/springyListScreen",
+  },
+  {
     id: 4,
-    title: "Unit 4: True / False Daily Routines",
+    title: "Unit 5: True / False Daily Routines",
     progress: 0,
     pathName: "/true-false",
   },
   {
     id: 5,
-    title: "Unit 5: Multiple-Choice (Copy)",
+    title: "Unit 6: Multiple-Choice (Copy)",
     progress: 0,
     pathName: "/multiple-choice",
   },
   {
     id: 6,
-    title: "Unit 6: Multiple-Choice-Image",
+    title: "Unit 7: Multiple-Choice-Image",
     progress: 0,
     pathName: "/multiple-choice-image",
   },
   {
     id: 7,
-    title: "Unit 7: Matching-Quiz Career",
+    title: "Unit 8: Matching-Quiz Career",
     progress: 0,
     pathName: "/matching-quiz",
   },
   {
     id: 8,
-    title: "Unit 8: Fill In The Blank",
+    title: "Unit 9: Fill In The Blank",
     progress: 0,
     pathName: "/fill-blank",
   },
   {
     id: 9,
-    title: "Unit 9: Household Appliances (Copy)",
+    title: "Unit 10: Household Appliances (Copy)",
     progress: 0,
     pathName: "/blankScreen",
   },
@@ -104,12 +146,3 @@ export const TapToRevelItemData: TapToReveal[] = [
       "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
   },
 ];
-
-// { id: 2, title: "Unit 2: True / False Daily Routines", progress: 0.48 },
-//   { id: 3, title: "Unit 3: Family Fill Blank (Copy)", progress: 0.23 },
-//   { id: 4, title: "Unit 4: Multiple-Choice-Image (Copy)", progress: 0 },
-//   { id: 5, title: "Unit 5: Matching-Quiz Career (Copy)", progress: 0 },
-//   { id: 6, title: "Unit 6: Hobbies and Interests", progress: 0 },
-//   { id: 7, title: "Unit 7: Clothing (Copy)", progress: 0 },
-//   { id: 8, title: "Unit 8: Accessories and Possessions (Copy)", progress: 0 },
-//   { id: 9, title: "Unit 9: Household Appliances (Copy)", progress: 0 },

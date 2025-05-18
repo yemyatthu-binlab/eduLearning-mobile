@@ -1,24 +1,12 @@
-import { CourseDrawer } from "@/components/organisms";
-import SafeScreen from "@/components/template/SafeScreen/SafeScreen";
-import { Icon, MenuIcon } from "@/components/ui/icon";
+import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
-import React, { useState } from "react";
-import { Image, TouchableOpacity, View } from "react-native";
+import React from "react";
+import { Image, View } from "react-native";
 
 const BlankScreen = () => {
-  const [showDrawer, setShowDrawer] = useState(false);
-
   return (
-    <SafeScreen>
-      <TouchableOpacity
-        onPress={() => {
-          setShowDrawer(true);
-        }}
-        className="absolute z-10 top-14 left-6 bg-white shadow-2xl p-2 rounded-lg"
-      >
-        <Icon as={MenuIcon} size="xl" />
-      </TouchableOpacity>
-      <View className="flex-1  pt-16">
+    <DrawerMenu>
+      <View className="flex-1  pt-32">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             Blank Screen
@@ -38,14 +26,8 @@ const BlankScreen = () => {
             className="w-full h-[400] rounded-xl mt-5"
           />
         </View>
-        {showDrawer && (
-          <CourseDrawer
-            isOpen={showDrawer}
-            onClose={() => setShowDrawer(false)}
-          />
-        )}
       </View>
-    </SafeScreen>
+    </DrawerMenu>
   );
 };
 
