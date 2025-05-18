@@ -8,7 +8,13 @@ import {
 } from "@/components/ui/modal";
 import { Text } from "@/components/ui/text";
 import React, { useEffect, useState } from "react";
-import { Dimensions, Image, ScrollView, View } from "react-native";
+import {
+  Dimensions,
+  Image,
+  ImageSourcePropType,
+  ScrollView,
+  View,
+} from "react-native";
 import Carousel from "react-native-reanimated-carousel";
 
 const { width } = Dimensions.get("window");
@@ -66,7 +72,7 @@ const TapToRevealModal = ({ isVisible, onClose, initialIndex }: Props) => {
                         {item.title}
                       </Text>
                       <Image
-                        source={{ uri: item.imageUrl }}
+                        source={item.imageUrl as ImageSourcePropType}
                         resizeMode="cover"
                         className="w-[180] h-[180] bg-slate-50 mt-3 rounded-xl"
                       />

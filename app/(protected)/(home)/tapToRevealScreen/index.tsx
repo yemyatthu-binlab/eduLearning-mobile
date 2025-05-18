@@ -46,11 +46,11 @@ const tapToRevealScreen = () => {
             Tap To Reveal
           </Text>
 
-          <Text className="pt-3">
+          <Text className="pt-3 font-pyidaungsu">
             Day - 1 မှာ နိုင်ငံလူမျိုးတွေနဲ့ ပတ်သတ်တဲ့ Vocabulary တွေကို
             လေ့လာရမှာဖြစ်ပါတယ်။
           </Text>
-          <Text className="pt-3 mt-5">
+          <Text className="pt-3 mt-5 font-pyidaungsu">
             (စာသားများအပြည့်မမြင်ရပါက ပုံကို နှိပ်ကြည့်ပေးပါ)
           </Text>
         </View>

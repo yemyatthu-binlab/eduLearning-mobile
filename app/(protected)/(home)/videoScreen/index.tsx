@@ -1,13 +1,11 @@
-import { CourseDrawer } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
 import { VideoView, useVideoPlayer } from "expo-video";
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import { View } from "react-native";
 
 const VideoScreen = () => {
-  const [showDrawer, setShowDrawer] = useState(false);
   const player = useVideoPlayer(
     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     (player) => {
@@ -50,12 +48,6 @@ const VideoScreen = () => {
             />
           </View>
         </View>
-        {showDrawer && (
-          <CourseDrawer
-            isOpen={showDrawer}
-            onClose={() => setShowDrawer(false)}
-          />
-        )}
       </View>
     </DrawerMenu>
   );

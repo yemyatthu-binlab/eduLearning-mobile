@@ -1,7 +1,7 @@
 import { TapToReveal } from "@/components/dummy";
 import { Text } from "@/components/ui/text";
 import React from "react";
-import { Image, Pressable } from "react-native";
+import { Image, ImageSourcePropType, Pressable } from "react-native";
 
 const TapToRevealCard = ({
   item,
@@ -22,7 +22,7 @@ const TapToRevealCard = ({
       onPress={onPress}
     >
       <Image
-        source={{ uri: item.imageUrl }}
+        source={item.imageUrl as ImageSourcePropType}
         className="w-32 h-32 rounded-xl bg-slate-50 my-4"
       />
       <Text className="font-pyidaungsu text-lg text-center pb-2">

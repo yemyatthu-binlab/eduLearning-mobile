@@ -25,6 +25,7 @@ export type DummyPageRoute =
   | "/springyListScreen"
   | "/slideshowScreen"
   | "/accordianScreen"
+  | "/rearrange"
   | "/videoScreen";
 
 export const courseModuleData: CourseModule[] = [
@@ -47,76 +48,70 @@ export const courseModuleData: CourseModule[] = [
     pathName: "/videoScreen",
   },
   {
-    id: 10,
-    title: "Unit 4: Flashcard Screen ",
+    id: 4,
+    title: "Unit 4: Flashcard Screen",
     progress: 0,
     pathName: "/flashcardScreen",
   },
   {
-    id: 11,
+    id: 5,
     title: "Unit 5: Cover Screen",
     progress: 0,
     pathName: "/coverScreen",
   },
   {
-    id: 12,
-    title: "Unit 5: Document Screen",
-    progress: 0,
-    pathName: "/documentScreen",
-  },
-  {
-    id: 13,
-    title: "Unit 5: Slideshow Screen",
+    id: 7,
+    title: "Unit 7: Slideshow Screen",
     progress: 0.42,
     pathName: "/slideshowScreen",
   },
   {
-    id: 14,
-    title: "Unit 5: Accordian Screen",
+    id: 8,
+    title: "Unit 8: Accordian Screen",
     progress: 0.42,
     pathName: "/accordianScreen",
   },
   {
-    id: 15,
-    title: "Unit 5: Springy List Screen",
+    id: 9,
+    title: "Unit 9: Springy List Screen",
     progress: 0.42,
     pathName: "/springyListScreen",
   },
   {
-    id: 4,
-    title: "Unit 5: True / False Daily Routines",
+    id: 10,
+    title: "Unit 10: True / False Daily Routines",
     progress: 0,
     pathName: "/true-false",
   },
   {
-    id: 5,
-    title: "Unit 6: Multiple-Choice (Copy)",
+    id: 11,
+    title: "Unit 11: Multiple-Choice",
     progress: 0,
     pathName: "/multiple-choice",
   },
   {
-    id: 6,
-    title: "Unit 7: Multiple-Choice-Image",
+    id: 12,
+    title: "Unit 12: Multiple-Choice-Image",
     progress: 0,
     pathName: "/multiple-choice-image",
   },
   {
-    id: 7,
-    title: "Unit 8: Matching-Quiz Career",
+    id: 13,
+    title: "Unit 13: Matching-Quiz Career",
     progress: 0,
     pathName: "/matching-quiz",
   },
   {
-    id: 8,
-    title: "Unit 9: Fill In The Blank",
+    id: 14,
+    title: "Unit 14: Fill In The Blank",
     progress: 0,
     pathName: "/fill-blank",
   },
   {
-    id: 9,
-    title: "Unit 10: Household Appliances (Copy)",
+    id: 15,
+    title: "Unit 15: Rearrange Quiz",
     progress: 0,
-    pathName: "/blankScreen",
+    pathName: "/rearrange",
   },
 ];
 
@@ -124,25 +119,21 @@ export const TapToRevelItemData: TapToReveal[] = [
   {
     id: 1,
     title: "Brazilian - ဘရာဇီးလူမျိုး",
-    imageUrl:
-      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+    imageUrl: require("@/assets/images/brazillian.jpg"),
   },
   {
     id: 2,
     title: "Spanish - စပိန်လူမျိုး",
-    imageUrl:
-      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+    imageUrl: require("@/assets/images/spanish.jpg"),
   },
   {
     id: 3,
     title: "Italian - အီတလီလူမျိုး",
-    imageUrl:
-      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+    imageUrl: require("@/assets/images/french.jpg"),
   },
   {
     id: 4,
     title: "Italian - အီတလီလူမျိုး",
-    imageUrl:
-      "https://static.ecoach.com/uploads/unit/259982/tile/3884109/16061527e792816770e19673feba7faf0639ecb1.jpg",
+    imageUrl: require("@/assets/images/egyptian.jpg"),
   },
 ];
