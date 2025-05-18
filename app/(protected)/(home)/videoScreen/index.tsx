@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
@@ -49,6 +50,7 @@ const VideoScreen = () => {
           </View>
         </View>
       </View>
+      <LessonBottomBar currentLessonid={2} />
     </DrawerMenu>
   );
 };

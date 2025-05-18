@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import React, { useState } from "react";
@@ -85,7 +86,7 @@ const SlideshowScreen = () => {
               )}
             />
           </View>
-          <View className="flex-row justify-center items-center my-4 space-x-2">
+          <View className="flex-row justify-center items-center mt-4 -mb-4 space-x-2">
             {slideShowData.map((_, index) => (
               <View
                 key={index}
@@ -97,6 +98,7 @@ const SlideshowScreen = () => {
           </View>
         </View>
       </View>
+      <LessonBottomBar currentLessonid={5} disableShadow={true} />
     </DrawerMenu>
   );
 };

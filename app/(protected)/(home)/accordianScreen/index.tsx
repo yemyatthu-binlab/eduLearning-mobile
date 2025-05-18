@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import {
   Accordion,
@@ -56,7 +57,7 @@ const AccordianScreen = () => {
       <View className="flex-1 pt-32">
         <View className="px-8 pb-14 bg-white">
           <Text bold size="3xl">
-            Slide Show Screen
+            Accordian Screen
           </Text>
           <Text className="pt-3">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras tempus
@@ -107,6 +108,7 @@ const AccordianScreen = () => {
           </Accordion>
         </View>
       </View>
+      <LessonBottomBar currentLessonid={6} disableShadow={true} />
     </DrawerMenu>
   );
 };

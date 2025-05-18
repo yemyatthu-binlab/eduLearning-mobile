@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import TapToRevealCard from "@/components/atoms/Courses/TapToRevealCard/TapToReveal";
 import { TapToRevelItemData } from "@/components/dummy";
 import TapToRevealModal from "@/components/organisms/Lessons/TapToRevealModal/TapToRevealModal";
@@ -64,7 +65,6 @@ const tapToRevealScreen = () => {
                 index={index}
                 totalLength={TapToRevelItemData.length}
                 onPress={() => {
-                  console.log("index::", index);
                   setSelectedIndex(index);
                   setModalVisible(true);
                 }}
@@ -83,6 +83,7 @@ const tapToRevealScreen = () => {
         onClose={() => setModalVisible(false)}
         initialIndex={selectedIndex}
       />
+      <LessonBottomBar currentLessonid={0} disableShadow/>
     </DrawerMenu>
   );
 };

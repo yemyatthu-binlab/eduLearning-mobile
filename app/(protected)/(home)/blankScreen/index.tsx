@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import React from "react";
@@ -23,10 +24,11 @@ const BlankScreen = () => {
             source={{
               uri: "https://static.coassemble.com/uploads/unit/266018/tile/3965406/873dee1dde8de22d20b6ac84125140779cd4e40c.jpeg",
             }}
-            className="w-full h-[400] rounded-xl mt-5"
+            className="w-full h-[350] rounded-xl mt-5"
           />
         </View>
       </View>
+      <LessonBottomBar currentLessonid={1} />
     </DrawerMenu>
   );
 };

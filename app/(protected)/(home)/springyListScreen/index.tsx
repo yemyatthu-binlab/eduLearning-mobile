@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import ThemeModal from "@/components/organisms/common/ThemeModal/ThemeModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
@@ -92,6 +93,7 @@ const SpringyListScreen = () => {
           </ThemeModal>
         )}
       </View>
+      <LessonBottomBar currentLessonid={7} disableShadow={true} />
     </DrawerMenu>
   );
 };

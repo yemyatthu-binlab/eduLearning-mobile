@@ -1,3 +1,4 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Button, ButtonText } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
@@ -42,10 +43,11 @@ const CoverScreen = () => {
             source={{
               uri: "https://cdn.coassemble.com/upload/11729/image/e830fade-2cb6-4659-9338-78588e1507e2.jpg",
             }}
-            className="w-full h-[400] rounded-xl mt-5 bg-slate-50"
+            className="w-full h-[350] rounded-xl mt-5 bg-slate-50"
           />
         </View>
       </View>
+      <LessonBottomBar currentLessonid={4} />
     </DrawerMenu>
   );
 };

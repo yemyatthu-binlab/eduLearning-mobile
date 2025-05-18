@@ -1,10 +1,11 @@
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import FlashCardItem from "@/components/molecules/Lessons/FlashCardItem/FlashCardItem";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useCallback, useRef, useState } from "react";
-import { Dimensions, Pressable, ScrollView, View } from "react-native";
+import { Dimensions, Pressable, View } from "react-native";
 import {
   Extrapolation,
   interpolate,
@@ -142,10 +143,7 @@ const FlashCard = () => {
 
   return (
     <DrawerMenu>
-      <ScrollView
-        className="flex-1 relative pt-32"
-        showsVerticalScrollIndicator={false}
-      >
+      <View className="flex-1 relative pt-32">
         <View className="mx-8">
           <Text bold size="3xl">
             Flash Card Screen
@@ -157,7 +155,7 @@ const FlashCard = () => {
         </View>
 
         {isLessonFinish ? (
-          <View className="flex-1 items-center justify-center mt-32 mx-5 py-10 rounded-2xl px-5 bg-slate-50">
+          <View className="items-center justify-center mt-32 mx-5 py-10 rounded-2xl px-5 bg-slate-50">
             <Text bold size="3xl" className="text-center">
               All done!
             </Text>
@@ -239,7 +237,8 @@ const FlashCard = () => {
             windowSize={5}
           />
         )}
-      </ScrollView>
+      </View>
+      <LessonBottomBar currentLessonid={3} />
     </DrawerMenu>
   );
 };

@@ -29,8 +29,6 @@ const TapToRevealModal = ({ isVisible, onClose, initialIndex }: Props) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   useEffect(() => {
-    console.log("initialIndex::", initialIndex);
-
     setCurrentIndex(initialIndex);
   }, []);
 
