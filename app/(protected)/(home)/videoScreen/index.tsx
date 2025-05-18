@@ -3,23 +3,18 @@ import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
 import { VideoView, useVideoPlayer } from "expo-video";
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { View } from "react-native";
 
 const VideoScreen = () => {
-  const player = useVideoPlayer(
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    (player) => {
-      player.loop = true;
-    }
-  );
+  const [showPlayer, setShowPlayer] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
-      player.play();
-      return () => {
-        player.pause();
-      };
+      setTimeout(() => {
+        setShowPlayer(true);
+      }, 1200);
+      return () => setShowPlayer(false);
     }, [])
   );
 
@@ -36,22 +31,45 @@ const VideoScreen = () => {
             ကို ကြည့်ရှုပြီးအသေးစိတ်လေ့လာပေးပါ။
           </Text>
           <View className="mt-10 ">
-            <VideoView
-              style={{
-                width: "100%",
-                height: 300,
-                borderRadius: 15,
-                backgroundColor: "#000",
-              }}
-              player={player}
-              allowsFullscreen
-              allowsPictureInPicture
-            />
+            {showPlayer && (
+              <VideoPlayerComponent uri="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" />
+            )}
           </View>
         </View>
       </View>
       <LessonBottomBar currentLessonid={2} />
     </DrawerMenu>
+  );
+};
+
+const VideoPlayerComponent = ({ uri }: { uri: string }) => {
+  const player = useVideoPlayer(uri, (player) => {
+    player.loop = true;
+  });
+
+  useFocusEffect(
+    useCallback(() => {
+      player.play();
+      return () => {
+        try {
+          player.pause();
+        } catch (error) {}
+      };
+    }, [player])
+  );
+
+  return (
+    <VideoView
+      style={{
+        width: "100%",
+        height: 300,
+        borderRadius: 15,
+        backgroundColor: "#000",
+      }}
+      player={player}
+      allowsFullscreen
+      allowsPictureInPicture
+    />
   );
 };
 
