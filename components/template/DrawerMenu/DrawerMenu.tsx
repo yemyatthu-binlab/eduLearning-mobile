@@ -1,17 +1,17 @@
 import { AppLoading } from "@/components/atoms";
 import { CourseDrawer } from "@/components/organisms";
 import { Icon, MenuIcon } from "@/components/ui/icon";
-import { VStack } from "@/components/ui/vstack";
 import useMockAppLoading from "@/hooks/useMockAppLoading";
 import React, { PropsWithChildren, useState } from "react";
 import { TouchableOpacity, View } from "react-native";
+import SafeScreen from "../SafeScreen/SafeScreen";
 
 const DrawerMenu = ({ children }: PropsWithChildren) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const isLoading = useMockAppLoading();
 
   return (
-    <VStack className="flex-1 bg-white">
+    <SafeScreen>
       <TouchableOpacity
         onPress={() => {
           setShowDrawer(true);
@@ -33,7 +33,7 @@ const DrawerMenu = ({ children }: PropsWithChildren) => {
           onClose={() => setShowDrawer(false)}
         />
       )}
-    </VStack>
+    </SafeScreen>
   );
 };
 
