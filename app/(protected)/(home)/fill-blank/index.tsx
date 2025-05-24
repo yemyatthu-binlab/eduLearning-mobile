@@ -97,7 +97,7 @@ const FillInBlank = () => {
               },
             ]}
           >
-            <VStack className="px-6 pt-36 flex-1">
+            <VStack className="px-6 pt-20 flex-1">
               <Text bold size="2xl">
                 {currentQuestion.title}
               </Text>

@@ -47,7 +47,7 @@ const MultipleChoice = () => {
 
   return (
     <DrawerMenu>
-      <VStack className="px-6 pt-36">
+      <VStack className="px-6 pt-20">
         <Text bold size="2xl">
           Pop quix __ true false
         </Text>

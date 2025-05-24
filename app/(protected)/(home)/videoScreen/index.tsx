@@ -20,7 +20,7 @@ const VideoScreen = () => {
 
   return (
     <DrawerMenu>
-      <View className="flex-1  pt-32">
+      <View className="flex-1 pt-20">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             Video Screen

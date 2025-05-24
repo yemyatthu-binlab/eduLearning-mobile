@@ -38,7 +38,7 @@ const SlideshowScreen = () => {
 
   return (
     <DrawerMenu>
-      <View className="flex-1 pt-32">
+      <View className="flex-1 pt-20">
         <View className="flex-1 mb-6">
           <View className="px-8 pb-14 bg-white">
             <Text bold size="3xl">

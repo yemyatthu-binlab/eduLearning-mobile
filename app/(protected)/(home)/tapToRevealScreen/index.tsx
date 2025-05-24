@@ -41,7 +41,7 @@ const tapToRevealScreen = () => {
           <Ionicons name="pause-outline" size={22} color={colors.blue[500]} />
         )}
       </TouchableOpacity>
-      <View className="flex-1  pt-32">
+      <View className="flex-1 pt-20">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             Tap To Reveal
@@ -83,7 +83,7 @@ const tapToRevealScreen = () => {
         onClose={() => setModalVisible(false)}
         initialIndex={selectedIndex}
       />
-      <LessonBottomBar currentLessonid={0} disableShadow/>
+      <LessonBottomBar currentLessonid={0} disableShadow />
     </DrawerMenu>
   );
 };
