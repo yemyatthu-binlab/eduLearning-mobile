@@ -15,7 +15,7 @@ const OptionItem = ({ label, value, isSelected, onPress }: OptionItemProps) => (
     activeOpacity={0.6}
     onPress={onPress}
     className={clsx(
-      "flex-row items-center rounded-2xl border mx-1 px-5 py-4 mb-3 bg-white shadow-sm",
+      "flex-row items-center rounded-xl border mx-1 overflow-hidden mb-3 bg-white shadow-sm",
       {
         "border-primary-500": isSelected,
         "border-gray-400": !isSelected,
@@ -23,13 +23,10 @@ const OptionItem = ({ label, value, isSelected, onPress }: OptionItemProps) => (
     )}
   >
     <View
-      className={clsx(
-        "w-[30px] h-[30px] justify-center items-center rounded-md mr-4",
-        {
-          "bg-primary-500": isSelected,
-          "bg-gray-400": !isSelected,
-        }
-      )}
+      className={clsx("justify-center items-center px-5 py-3 mr-4", {
+        "bg-primary-500": isSelected,
+        "bg-gray-400": !isSelected,
+      })}
     >
       <Text semibold center className="text-white">
         {label}

@@ -57,7 +57,7 @@ const MultipleChoice = () => {
       </VStack>
 
       <Animated.View
-        className="mt-12 flex-1"
+        className="mt-8 flex-1"
         style={[
           {
             opacity: fadeAnim,

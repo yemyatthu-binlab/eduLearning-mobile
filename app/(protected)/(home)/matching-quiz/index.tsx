@@ -124,7 +124,7 @@ const MultiMatchingQuiz = () => {
   return (
     <DrawerMenu>
       {/* Progress Bar */}
-      <View className="h-2 bg-gray-200 rounded-full overflow-hidden mt-36 my-4 mx-6">
+      <View className="h-2 bg-gray-200 rounded-full overflow-hidden mt-20 mb-4 mx-6">
         <View
           className="h-full bg-green-500"
           style={{
