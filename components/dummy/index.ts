@@ -26,7 +26,9 @@ export type DummyPageRoute =
   | "/slideshowScreen"
   | "/accordianScreen"
   | "/rearrange"
-  | "/videoScreen";
+  | "/videoScreen"
+  | "/vocabLesson"
+  | "/speakingLesson";
 
 export const courseModuleData: CourseModule[] = [
   {
@@ -112,6 +114,18 @@ export const courseModuleData: CourseModule[] = [
     title: "Unit 14: Rearrange Quiz",
     progress: 0,
     pathName: "/rearrange",
+  },
+  {
+    id: 15,
+    title: "Unit 15: Vocab Lesson",
+    progress: 0,
+    pathName: "/vocabLesson",
+  },
+  {
+    id: 16,
+    title: "Unit 16: Speaking Lesson",
+    progress: 0,
+    pathName: "/speakingLesson",
   },
 ];
 
