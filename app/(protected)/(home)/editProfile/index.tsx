@@ -1,6 +1,7 @@
 import PageHeader from "@/components/atoms/Common/PageHeader/PageHeader";
 import { SafeScreen } from "@/components/template";
-import { Input, InputField } from "@/components/ui/input";
+import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
+import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { UploadIcon } from "@/icon/Home/home.icon";
@@ -14,7 +15,6 @@ import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Image, Pressable, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import colors from "tailwindcss/colors";
 
 type Props = {
@@ -23,8 +23,12 @@ type Props = {
 };
 
 const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
-  const { top } = useSafeAreaInsets();
   const [profileImage, setProfileImage] = useState("");
+  const [pwVisibility, setPwVissibility] = useState({
+    oldPassword: false,
+    newPassword: false,
+    repeatPassword: false,
+  });
 
   const {
     control,
@@ -118,7 +122,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300  rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
@@ -150,7 +154,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300   rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
@@ -182,7 +186,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300   rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
@@ -214,7 +218,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300  rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
@@ -254,7 +258,9 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             ios_backgroundColor={colors.neutral[300]}
           />
         </View>
-
+        <Text bold className="flex-1 mt-10">
+          Change password
+        </Text>
         <Controller
           name="currentPassword"
           control={control}
@@ -262,17 +268,30 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300   rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
                 {...field}
-                type="password"
                 className="text-base"
                 placeholder="Current password"
                 value={field.value}
+                secureTextEntry={!pwVisibility.oldPassword}
                 onChangeText={(value) => field.onChange(value)}
               />
+              <InputSlot
+                className="pr-3"
+                onPress={() => {
+                  setPwVissibility((prev) => ({
+                    ...prev,
+                    oldPassword: !prev.oldPassword,
+                  }));
+                }}
+              >
+                <InputIcon
+                  as={pwVisibility.oldPassword ? EyeOffIcon : EyeIcon}
+                />
+              </InputSlot>
               <View className="absolute top-1 right-0 w-full">
                 <Text size="xs" className="text-gray-500">
                   Current password
@@ -294,17 +313,28 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300   rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
                 {...field}
-                type="password"
+                secureTextEntry={!pwVisibility.newPassword}
                 className="text-base"
                 placeholder="New password"
                 value={field.value}
                 onChangeText={(value) => field.onChange(value)}
               />
+              <InputSlot
+                className="pr-3"
+                onPress={() => {
+                  setPwVissibility((prev) => ({
+                    ...prev,
+                    newPassword: !prev.newPassword,
+                  }));
+                }}
+              >
+                <InputIcon as={EyeIcon} />
+              </InputSlot>
               <View className="absolute top-1 right-0 w-full">
                 <Text size="xs" className="text-gray-500">
                   New password
@@ -326,17 +356,28 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
             <Input
               size="xl"
               className={clsx(
-                "bg-slate-200 rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
+                "bg-slate-50 border-slate-300   rounded-xl data-[focus=true]:border-slate-200 h-[60] p-2 mt-5"
               )}
             >
               <InputField
                 {...field}
-                type="password"
                 className="text-base"
                 placeholder="Repeat new password"
                 value={field.value}
+                secureTextEntry={!pwVisibility.repeatPassword}
                 onChangeText={(value) => field.onChange(value)}
               />
+              <InputSlot
+                className="pr-3"
+                onPress={() => {
+                  setPwVissibility((prev) => ({
+                    ...prev,
+                    repeatPassword: !prev.repeatPassword,
+                  }));
+                }}
+              >
+                <InputIcon as={EyeIcon} />
+              </InputSlot>
               <View className="absolute top-1 right-0 w-full">
                 <Text size="xs" className="text-gray-500">
                   Repeat new password
