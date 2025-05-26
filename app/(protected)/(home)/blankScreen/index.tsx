@@ -28,7 +28,7 @@ const BlankScreen = () => {
           />
         </View>
       </View>
-      <LessonBottomBar currentLessonid={1} />
+      <LessonBottomBar currentLessonid={1} disableShadow />
     </DrawerMenu>
   );
 };

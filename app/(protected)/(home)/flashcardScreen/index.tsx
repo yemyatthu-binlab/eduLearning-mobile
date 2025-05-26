@@ -238,7 +238,7 @@ const FlashCard = () => {
           />
         )}
       </View>
-      <LessonBottomBar currentLessonid={3} />
+      <LessonBottomBar currentLessonid={3} disableShadow />
     </DrawerMenu>
   );
 };

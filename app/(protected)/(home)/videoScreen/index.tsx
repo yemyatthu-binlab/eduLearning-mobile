@@ -37,7 +37,7 @@ const VideoScreen = () => {
           </View>
         </View>
       </View>
-      <LessonBottomBar currentLessonid={2} />
+      <LessonBottomBar currentLessonid={2} disableShadow />
     </DrawerMenu>
   );
 };

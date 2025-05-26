@@ -66,7 +66,8 @@ const FlashCardItem = ({
     >
       <View className="w-[70%] h-[60%]">
         <Animated.View
-          className="w-full h-full rounded-xl bg-white absolute backface-hidden"
+          renderToHardwareTextureAndroid={true}
+          className="w-full h-full rounded-xl bg-white absolute"
           style={[
             frontAnimatedStyle,
             {
@@ -75,6 +76,7 @@ const FlashCardItem = ({
               shadowOpacity: 0.51,
               shadowRadius: 13.16,
               elevation: 20,
+              zIndex: isFlipped ? 0 : 1,
             },
           ]}
         >
@@ -93,14 +95,12 @@ const FlashCardItem = ({
               sollicitudin mi id tortor sollicitudin, vitae sagittis ex aliquam.
             </Text>
           </ScrollView>
-          <View className="self-center p-4">
-            <Pressable
-              onPress={() => toggleFlip()}
-              className="active:opacity-80"
-            >
-              <Ionicons name="sync-outline" size={20} color={"#000"} />
-            </Pressable>
-          </View>
+          <Pressable
+            onPress={() => toggleFlip()}
+            className="self-center p-4 active:opacity-80"
+          >
+            <Ionicons name="sync-outline" size={20} color={"#000"} />
+          </Pressable>
         </Animated.View>
 
         <Animated.View

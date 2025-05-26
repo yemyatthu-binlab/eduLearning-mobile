@@ -1,15 +1,15 @@
 import { ThemedText } from "@/components/ThemedText";
 import React from "react";
-import { Pressable } from "react-native";
+import { View } from "react-native";
 
 type Props = {
   name: string;
+  customClassName?: string;
 };
-const LetterAvatar = ({ name }: Props) => {
+const LetterAvatar = ({ name, customClassName }: Props) => {
   return (
-    <Pressable
-      className="bg-purple-500 w-[40] h-[40] rounded-full justify-center items-center active:opacity-80"
-      onPress={() => {}}
+    <View
+      className={`bg-primary-500 rounded-full w-[40] h-[40] items-center justify-center ${customClassName}`}
     >
       <ThemedText
         lightColor="#fff"
@@ -18,7 +18,7 @@ const LetterAvatar = ({ name }: Props) => {
       >
         {name.charAt(0)}
       </ThemedText>
-    </Pressable>
+    </View>
   );
 };
 

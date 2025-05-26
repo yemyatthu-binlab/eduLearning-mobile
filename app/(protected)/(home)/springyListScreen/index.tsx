@@ -78,7 +78,7 @@ const SpringyListScreen = () => {
               setIsDrawerOpen(false);
             }}
           >
-            <View>
+            <View className="mx-2">
               <Text bold size="lg">
                 {selectedItem.title}
               </Text>

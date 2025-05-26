@@ -49,7 +49,7 @@ const CoverScreen = () => {
           </View>
         </ScrollView>
       </View>
-      <LessonBottomBar currentLessonid={4} />
+      <LessonBottomBar currentLessonid={4} disableShadow />
     </DrawerMenu>
   );
 };
