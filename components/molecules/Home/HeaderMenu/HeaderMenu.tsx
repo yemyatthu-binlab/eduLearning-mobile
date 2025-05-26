@@ -1,5 +1,4 @@
 import LetterAvatar from "@/components/atoms/Home/LetterAvatar/LetterAvatar";
-import ProfileModal from "@/components/organisms/Home/ProfileModal/ProfileModal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -11,12 +10,11 @@ import {
 import { Text } from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React from "react";
 import { View } from "react-native";
 
 const HeaderMenu = () => {
   const menuRef = React.useRef(null);
-  const [showProfileModal, setShowProfileModal] = useState(false);
 
   return (
     <View>
@@ -116,7 +114,7 @@ const HeaderMenu = () => {
           key="EditProfile"
           textValue="EditProfile"
           onPress={() => {
-            setShowProfileModal(true);
+            router.push("/editProfile");
           }}
         >
           <Icon
@@ -153,12 +151,6 @@ const HeaderMenu = () => {
           </MenuItemLabel>
         </MenuItem>
       </Menu>
-      {showProfileModal && (
-        <ProfileModal
-          isDrawerOpen={showProfileModal}
-          setIsDrawerOpen={setShowProfileModal}
-        />
-      )}
     </View>
   );
 };

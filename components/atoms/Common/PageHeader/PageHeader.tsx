@@ -25,7 +25,7 @@ const PageHeader = ({
         {leftCustomComponent && (
           <View className="rounded-full">{leftCustomComponent}</View>
         )}
-        <View className="flex-1 items-center justify-center">
+        <View className="flex-1 items-center justify-center -ml-3">
           <Text size={"lg"} className="text-center" bold>
             {title}
           </Text>

@@ -197,6 +197,7 @@ const FlashCard = () => {
         ) : (
           <Carousel
             loop={false}
+            pagingEnabled
             style={{
               width: PAGE_WIDTH,
               height: 700,

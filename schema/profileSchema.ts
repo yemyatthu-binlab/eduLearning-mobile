@@ -1,10 +1,10 @@
 import * as yup from "yup";
 
 const schema = yup.object({
-  firstName: yup.string().required("First Name is required"),
-  lastName: yup.string().required("Last Name is required"),
-  username: yup.string().required("Username is required"),
-  email: yup.string().email("Invalid email").required("Email is required"),
+  firstName: yup.string().required("* First Name is required"),
+  lastName: yup.string().required("* Last Name is required"),
+  username: yup.string().required("* Username is required"),
+  email: yup.string().email("* Invalid email").required("Email is required"),
   currentPassword: yup.string().test({
     name: "require-current-password",
     test: function (value) {
@@ -13,7 +13,7 @@ const schema = yup.object({
 
       if (anyPasswordFieldFilled && !value) {
         return this.createError({
-          message: "Current password is required",
+          message: "* Current password is required",
         });
       }
       return true;
@@ -29,12 +29,12 @@ const schema = yup.object({
       if (anyPasswordFieldFilled) {
         if (!value) {
           return this.createError({
-            message: "New password is required",
+            message: "* New password is required",
           });
         }
         if (value.length < 6) {
           return this.createError({
-            message: "Password must be at least 6 characters",
+            message: "* Password must be at least 6 characters",
           });
         }
       }
@@ -51,12 +51,12 @@ const schema = yup.object({
       if (anyPasswordFieldFilled) {
         if (!value) {
           return this.createError({
-            message: "Repeat new password is required",
+            message: "* Repeat new password is required",
           });
         }
         if (value !== this.parent.newPassword) {
           return this.createError({
-            message: "Passwords must match",
+            message: "* Passwords must match",
           });
         }
       }
