@@ -23,7 +23,9 @@ const LessonBottomBar = ({ currentLessonid, disableShadow }: Props) => {
         className="bg-blue-500 rounded-full active:opacity-80"
         onPress={() => {
           router.push({
-            pathname: courseModuleData[currentLessonid + 1].pathName,
+            pathname:
+              courseModuleData[currentLessonid + 1]?.pathName ??
+              "/(protected)/(home)",
           });
         }}
       >

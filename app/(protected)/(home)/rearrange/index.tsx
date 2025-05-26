@@ -68,7 +68,7 @@ const RearrangeQuizScreen = () => {
         setCurrentIndex((prev) => prev + 1);
         fadeAnim.setValue(0);
       } else {
-        router.dismissAll();
+        router.push("/vocabLesson");
       }
     } else {
       setSelectedWords([]);
