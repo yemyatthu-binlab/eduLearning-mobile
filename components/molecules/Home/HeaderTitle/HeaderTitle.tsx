@@ -4,7 +4,7 @@ import { Image, View } from "react-native";
 
 const HeaderTitle = () => {
   return (
-    <View className="bg-[#ebe5de] w-full h-[190] flex-row px-5 justify-center items-end pb-6">
+    <View className="bg-[#ebe5de] w-full h-[150] flex-row px-5 justify-center items-end pb-6">
       <View className="bg-white w-[70] h-[70] rounded-xl mr-5 items-center justify-center">
         <Image
           source={{

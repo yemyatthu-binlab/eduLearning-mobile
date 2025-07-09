@@ -1,16 +1,16 @@
+import { ICourse } from "@/api/types/courses";
 import { Card } from "@/components/ui/card";
 import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 import { router } from "expo-router";
-import React from "react";
+import React, { memo } from "react";
 import { Pressable } from "react-native";
 
-interface CourseCardProps {
-  id: string | number;
-  title: string;
-  image: string;
-}
-const CourseCard = ({ id, title, image }: CourseCardProps) => {
+const CourseCard = ({ id, title, imageUrl }: ICourse) => {
+  const imageSourse =
+    typeof imageUrl === "string"
+      ? { uri: imageUrl }
+      : require("@/assets/images/courses/course-img.png");
   return (
     <Pressable
       onPress={() =>
@@ -24,7 +24,11 @@ const CourseCard = ({ id, title, image }: CourseCardProps) => {
         size="lg"
         className="p-0 bg-slate-100 rounded-2xl my-5 overflow-hidden border border-slate-300"
       >
-        <Image source={image} className="h-60 w-full" alt="courseImgOne" />
+        <Image
+          source={imageSourse}
+          className="h-60 w-full"
+          alt="courseImgOne"
+        />
         <Text size="xl" bold center className="my-4 text-black">
           {title}
         </Text>
@@ -33,4 +37,4 @@ const CourseCard = ({ id, title, image }: CourseCardProps) => {
   );
 };
 
-export default CourseCard;
+export default memo(CourseCard);

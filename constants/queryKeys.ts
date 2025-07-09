@@ -1,0 +1,3 @@
+const GET_INFINITE_COURSES_QUERY_KEY = "GetInfiniteCoursesQueryKey";
+
+export { GET_INFINITE_COURSES_QUERY_KEY };
