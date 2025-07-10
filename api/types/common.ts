@@ -10,3 +10,8 @@ export interface IGenericPaginatedResponse<T> {
   data: T[];
   pagination: IPagination;
 }
+
+export interface IGenericResponse<T> {
+  success: boolean;
+  data: T;
+}

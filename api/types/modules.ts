@@ -1,0 +1,161 @@
+export interface IModule {
+  id: string;
+  courseId: string;
+  title: string;
+  desc: string | null;
+  sorting: number | null;
+  type: "LESSON" | string;
+  course: ICourseInModules;
+  screens: IScreen[];
+}
+
+export interface ICourseInModules {
+  id: string;
+  title: string;
+  imageUrl: string;
+  progressPercent: number;
+  userId: string | null;
+  adminUserId: number;
+}
+
+type ScreenType =
+  | "COVER"
+  | "BLANK"
+  | "VIDEO"
+  | "SLIDESHOW"
+  | "DOCUMENT"
+  | "QUIZ"
+  | "ACCORDION"
+  | "SPRINGLIST"
+  | "FLASHCARD"
+  | "VOCLESSONPHOTO"
+  | "VOCLESSONLIST";
+
+export interface IScreen {
+  id: string;
+  moduleId: string;
+  type: ScreenType;
+  vocLessonPhoto?: VocLessonPhoto[];
+  blank?: Blank[];
+  accordion: IAccordion[];
+  flashCard?: FlashCard[];
+  springList?: SpringList[];
+  questions?: QuizScreen[];
+}
+
+interface IAccordion {
+  id: number;
+  screenId: string;
+  title?: string;
+  desc?: string;
+  audioLink?: string;
+  items?: IAccordionItem[];
+}
+
+interface IAccordionItem {
+  id: number;
+  accordionScreenId: number;
+  title: string;
+  desc: string;
+}
+
+export interface VocLessonPhoto {
+  id: number;
+  screenId: string;
+  title: string;
+  audioLink: string;
+  items: VocLessonPhotoItem[];
+}
+
+export interface VocLessonPhotoItem {
+  id: number;
+  vocLessonPhotoId: number;
+  english: string;
+  transliteration: string;
+  myanmar: string;
+  imagePath: string;
+}
+
+export interface Blank {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string;
+}
+
+export interface FlashCard {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string | null;
+  items: FlashCardItem[];
+}
+
+export interface FlashCardItem {
+  id: number;
+  flashCardScreenId: number;
+  title: string;
+  desc: string;
+  backDescription: string;
+  content: string | null;
+  imagePath: string | null;
+}
+
+export interface SpringList {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string;
+  items: SpringListItem[];
+}
+
+export interface SpringListItem {
+  id: number;
+  springListScreenId: number;
+  title: string;
+  desc: string;
+}
+
+export interface QuizScreen {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string;
+  questions: Question[];
+}
+
+export interface Question {
+  id: string;
+  screenId: string;
+  type: string;
+  sorting: number;
+  trueFalseQuestion?: any;
+  multipleChoiceQuestion?: any;
+  imageChoiceQuestion?: any;
+  fillInTheBlankQuestion?: any;
+  matchingQuizQuestion?: MatchingQuizQuestion;
+  rearrangeQuestion?: any;
+}
+
+export interface MatchingQuizQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  leftOptions: MatchingOption[];
+  rightOptions: MatchingOption[];
+  correctPairs: MatchingPair[];
+}
+
+export interface MatchingOption {
+  id: number;
+  matchingQuizQuestionId: number;
+  value: string;
+  text: string;
+}
+
+export interface MatchingPair {
+  id: number;
+  matchingQuizQuestionId: number;
+  leftValue: string;
+  rightValue: string;
+}

@@ -1,5 +1,6 @@
-import UnitCard from "@/components/atoms/Courses/UnitCard/UnitCard";
-import { courseModuleData } from "@/components/dummy";
+import { useGetInfiniteModules } from "@/api/queries";
+import { IModule } from "@/api/types/modules";
+import { DataNotFound, ModuleCard } from "@/components/atoms";
 import { CourseInDrawerHeader, HeaderBar } from "@/components/molecules";
 import {
   Drawer,
@@ -8,11 +9,52 @@ import {
   DrawerContent,
   DrawerHeader,
 } from "@/components/ui/drawer";
+import { GET_INFINITE_MODULES_QUERY_KEY } from "@/constants/queryKeys";
 import { GenericModalProps } from "@/types";
 import { FlashList } from "@shopify/flash-list";
-import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import React, { useCallback } from "react";
 
-const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
+const CourseDrawer = ({
+  isOpen,
+  onClose,
+  courseId,
+}: GenericModalProps & { courseId: string }) => {
+  const queryClient = useQueryClient();
+
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isRefetching,
+    refetch,
+  } = useGetInfiniteModules({ courseId });
+
+  const modules = data?.pages.flatMap((page) => page.data) || [];
+
+  const handleLoadMore = () => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  };
+
+  const handleRefresh = () => {
+    queryClient.setQueryData([GET_INFINITE_MODULES_QUERY_KEY], {
+      pages: [],
+      pageParams: [],
+    });
+
+    refetch();
+  };
+
+  const renderItem = useCallback(
+    ({ item, index }: { item: IModule; index: number }) => (
+      <ModuleCard item={item} index={index} onClose={onClose} />
+    ),
+    []
+  );
+
   return (
     <Drawer isOpen={isOpen} onClose={onClose} size="lg" anchor="left">
       <DrawerBackdrop />
@@ -26,12 +68,15 @@ const CourseDrawer = ({ isOpen, onClose }: GenericModalProps) => {
           showsVerticalScrollIndicator={false}
         >
           <FlashList
-            data={courseModuleData}
+            data={modules}
             extraData={[]}
             keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => {
-              return <UnitCard item={item} onClose={onClose} />;
-            }}
+            renderItem={renderItem}
+            onEndReached={handleLoadMore}
+            onEndReachedThreshold={0.2}
+            refreshing={isRefetching}
+            onRefresh={handleRefresh}
+            ListEmptyComponent={DataNotFound}
             estimatedItemSize={100}
             getItemType={(item) => {
               return item.id;

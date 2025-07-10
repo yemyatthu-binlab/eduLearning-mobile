@@ -1,12 +1,15 @@
-import { AppLoading } from "@/components/atoms";
 import { CourseDrawer } from "@/components/organisms";
 import { Icon, MenuIcon } from "@/components/ui/icon";
 import useMockAppLoading from "@/hooks/useMockAppLoading";
 import React, { PropsWithChildren, useState } from "react";
-import { TouchableOpacity, View } from "react-native";
+import { TouchableOpacity } from "react-native";
 import SafeScreen from "../SafeScreen/SafeScreen";
 
-const DrawerMenu = ({ children }: PropsWithChildren) => {
+type DrawerMenuProps = PropsWithChildren<{
+  courseId?: string | string[];
+}>;
+
+const DrawerMenu = ({ children, courseId }: DrawerMenuProps) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const isLoading = useMockAppLoading();
 
@@ -20,17 +23,19 @@ const DrawerMenu = ({ children }: PropsWithChildren) => {
       >
         <Icon as={MenuIcon} size="xl" />
       </TouchableOpacity>
-      {isLoading ? (
+      {children}
+      {/* {isLoading ? (
         <View className="flex-1">
           <AppLoading />
         </View>
       ) : (
         children
-      )}
+      )} */}
       {showDrawer && (
         <CourseDrawer
           isOpen={showDrawer}
           onClose={() => setShowDrawer(false)}
+          courseId={courseId as string}
         />
       )}
     </SafeScreen>
