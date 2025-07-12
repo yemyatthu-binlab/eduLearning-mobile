@@ -1,0 +1,72 @@
+import useGetScreenById from "@/api/queries/useGetScreenById";
+import { AppLoading } from "@/components/atoms";
+import { DrawerMenu } from "@/components/template";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
+import AccordionScreen from "@/screens/AccordionScreen";
+import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
+import { useLocalSearchParams } from "expo-router";
+import { View } from "react-native";
+
+const ScreenPage = () => {
+  const { id } = useLocalSearchParams();
+
+  const { data, isLoading, isSuccess } = useGetScreenById({
+    id: id as string,
+  });
+
+  if (isLoading) {
+    return (
+      <DrawerMenu>
+        <View className="flex-1">
+          <AppLoading />
+        </View>
+      </DrawerMenu>
+    );
+  }
+
+  if (!isSuccess || !data?.data) {
+    return (
+      <DrawerMenu>
+        <View className="flex-1 justify-center items-center">
+          <Text center size="xl" className="text-error-700">
+            No data found for this screen.
+          </Text>
+        </View>
+      </DrawerMenu>
+    );
+  }
+
+  const screenData = data.data;
+
+  switch (screenData.type) {
+    case "ACCORDION":
+      return <AccordionScreen accordion={screenData.accordion} />;
+
+    case "QUIZ":
+      const firstQuestionType = screenData.questions?.[0]?.questions?.[0]?.type;
+
+      if (firstQuestionType === "TRUE_FALSE") {
+        return <TrueFalseQuizScreen screen={screenData} />;
+      }
+
+      return (
+        <DrawerMenu>
+          <VStack className="flex-1 justify-center items-center">
+            <Text>Unsupported quiz type: {firstQuestionType}</Text>
+          </VStack>
+        </DrawerMenu>
+      );
+
+    default:
+      return (
+        <DrawerMenu>
+          <VStack className="flex-1 justify-center items-center">
+            <Text>Unsupported screen type: {screenData.type}</Text>
+          </VStack>
+        </DrawerMenu>
+      );
+  }
+};
+
+export default ScreenPage;

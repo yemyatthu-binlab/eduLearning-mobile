@@ -22,7 +22,7 @@ import SeparateLine from "../../Common/SeparateLine";
 const getScreenTitle = (screen: IScreen): string => {
   switch (screen.type) {
     case "ACCORDION":
-      return screen.accordion[0]?.title || "";
+      return screen.accordion?.[0]?.title || "";
     case "VOCLESSONPHOTO":
       return screen.vocLessonPhoto?.[0]?.title || "";
     case "BLANK":
@@ -49,47 +49,15 @@ const ModuleCard = ({
 }) => {
   const router = useRouter();
 
-  const handlePress = () => {
+  const handlePress = (screen: IScreen) => {
     onClose && onClose();
 
-    if (!item.screens || item.screens.length === 0) {
-      // e.g. show toast: "No screens for this module."
-      console.log("No screens for this module.");
-      return;
-    }
-
-    const firstScreen = item.screens[0];
-
-    switch (firstScreen.type) {
-      case "ACCORDION":
-        router.push({
-          pathname: "/accordian/[id]",
-          params: { id: firstScreen.id },
-        });
-        break;
-
-      case "BLANK":
-        router.push("/blank");
-        break;
-
-      // case "QUIZ":
-      //   router.push(`/quiz/${firstScreen.id}`);
-      //   break;
-
-      // case "FLASHCARD":
-      //   router.push(`/flashcard/${firstScreen.id}`);
-      //   break;
-
-      // case "SPRINGLIST":
-      //   router.push(`/springlist/${firstScreen.id}`);
-      //   break;
-
-      default:
-        // fallback to generic module detail page
-        router.push("/blank");
-        break;
-    }
+    router.push({
+      pathname: "/screen/[id]",
+      params: { id: screen.id },
+    });
   };
+
   return (
     <Accordion
       size="md"
@@ -145,7 +113,7 @@ const ModuleCard = ({
             const title = getScreenTitle(screen);
             return (
               <AccordionContent key={index}>
-                <AccordionContentText onPress={handlePress}>
+                <AccordionContentText onPress={() => handlePress(screen)}>
                   {title ?? ""}
                 </AccordionContentText>
                 <SeparateLine />

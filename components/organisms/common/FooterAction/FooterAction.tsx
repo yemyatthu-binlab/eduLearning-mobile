@@ -6,7 +6,6 @@ import React from "react";
 type FooterActionProps = {
   currentIndex: number;
   total: number;
-  answer?: string | number | null;
   disabled: boolean;
   handleConfirm: () => void;
   actionText?: string;
