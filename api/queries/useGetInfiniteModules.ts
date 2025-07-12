@@ -4,7 +4,7 @@ import { moduleService } from "../services/module.service";
 import { IGenericPaginatedResponse } from "../types/common";
 import { IModule } from "../types/modules";
 
-const limit = 5;
+const limit = 10;
 
 const useGetInfiniteModules = ({ courseId }: { courseId: string }) => {
   return useInfiniteQuery<IGenericPaginatedResponse<IModule>>({

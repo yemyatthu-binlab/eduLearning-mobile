@@ -37,13 +37,13 @@ export interface IScreen {
   type: ScreenType;
   vocLessonPhoto?: VocLessonPhoto[];
   blank?: Blank[];
-  accordion: IAccordion[];
+  accordion?: IAccordion[];
   flashCard?: FlashCard[];
   springList?: SpringList[];
   questions?: QuizScreen[];
 }
 
-interface IAccordion {
+export interface IAccordion {
   id: number;
   screenId: string;
   title?: string;
@@ -52,7 +52,7 @@ interface IAccordion {
   items?: IAccordionItem[];
 }
 
-interface IAccordionItem {
+export interface IAccordionItem {
   id: number;
   accordionScreenId: number;
   title: string;
@@ -129,12 +129,19 @@ export interface Question {
   screenId: string;
   type: string;
   sorting: number;
-  trueFalseQuestion?: any;
+  trueFalseQuestion?: ITrueFalseQuestion;
   multipleChoiceQuestion?: any;
   imageChoiceQuestion?: any;
   fillInTheBlankQuestion?: any;
   matchingQuizQuestion?: MatchingQuizQuestion;
   rearrangeQuestion?: any;
+}
+
+export interface ITrueFalseQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  isCorrect: boolean;
 }
 
 export interface MatchingQuizQuestion {
