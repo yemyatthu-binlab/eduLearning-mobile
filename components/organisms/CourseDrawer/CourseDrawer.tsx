@@ -40,7 +40,7 @@ const CourseDrawer = ({
   };
 
   const handleRefresh = () => {
-    queryClient.setQueryData([GET_INFINITE_MODULES_QUERY_KEY], {
+    queryClient.setQueryData([GET_INFINITE_MODULES_QUERY_KEY, { courseId }], {
       pages: [],
       pageParams: [],
     });
