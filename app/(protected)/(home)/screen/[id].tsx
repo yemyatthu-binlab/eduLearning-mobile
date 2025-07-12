@@ -4,6 +4,7 @@ import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import AccordionScreen from "@/screens/AccordionScreen";
+import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
@@ -44,16 +45,20 @@ const ScreenPage = () => {
       return <AccordionScreen accordion={screenData.accordion} />;
 
     case "QUIZ":
-      const firstQuestionType = screenData.questions?.[0]?.questions?.[0]?.type;
+      const questionType = screenData.questions?.[0]?.questions?.[0]?.type;
 
-      if (firstQuestionType === "TRUE_FALSE") {
+      if (questionType === "TRUE_FALSE") {
         return <TrueFalseQuizScreen screen={screenData} />;
+      }
+
+      if (questionType === "MATCHING") {
+        return <MatchingQuizScreen screen={screenData} />;
       }
 
       return (
         <DrawerMenu>
           <VStack className="flex-1 justify-center items-center">
-            <Text>Unsupported quiz type: {firstQuestionType}</Text>
+            <Text>Unsupported quiz type: {questionType}</Text>
           </VStack>
         </DrawerMenu>
       );
