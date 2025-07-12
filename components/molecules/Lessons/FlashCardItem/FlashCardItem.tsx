@@ -12,14 +12,16 @@ import Animated, {
 
 type Props = {
   img: string;
+  title: string;
   onGotIt: (id: number) => void;
-  onTryLater: (id: number) => void;
+  onTryLater: (id: number, callback?: () => void) => void;
   currentIndex: number;
   activeIndex: number;
 };
 
 const FlashCardItem = ({
   img,
+  title,
   onGotIt,
   onTryLater,
   currentIndex,
@@ -86,7 +88,7 @@ const FlashCardItem = ({
           />
           <ScrollView className="p-4" showsVerticalScrollIndicator={false}>
             <Text size="2xl" className="font-bold">
-              Title Text
+              {title}
             </Text>
             <Text>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
@@ -118,7 +120,11 @@ const FlashCardItem = ({
         >
           <Pressable
             className="bg-gray-200 p-3 rounded-2xl active:opacity-80"
-            onPress={() => onTryLater(currentIndex)}
+            onPress={() =>
+              onTryLater(currentIndex, () => {
+                flipRotation.value = withTiming(0, { duration: 300 });
+              })
+            }
           >
             <Text size="lg" className="text-center text-black">
               Try Later

@@ -8,7 +8,7 @@ const HomeScreen = () => {
   return (
     <SafeScreen>
       {/* <ScrollView showsVerticalScrollIndicator={false} bounces={false}> */}
-      <HeaderBar padding="py-4 px-4" />
+      <HeaderBar padding="py-4 px-4" isFromHomeScreen />
       <HeaderTitle />
       <CourseSection />
       {/* </ScrollView> */}

@@ -8,8 +8,13 @@ import HeaderMenu from "../HeaderMenu/HeaderMenu";
 type HeaderBarProps = {
   hasHomeIcon?: boolean;
   padding?: string;
+  isFromHomeScreen?: boolean;
 };
-const HeaderBar = ({ hasHomeIcon, padding }: HeaderBarProps) => {
+const HeaderBar = ({
+  hasHomeIcon,
+  padding,
+  isFromHomeScreen,
+}: HeaderBarProps) => {
   return (
     <View className={`flex-row items-center bg-white ${padding}`}>
       <View className="flex-1">
@@ -27,9 +32,11 @@ const HeaderBar = ({ hasHomeIcon, padding }: HeaderBarProps) => {
           )}
         </HStack>
       </View>
-      <View className="flex-row items-center">
-        <HeaderMenu />
-      </View>
+      {isFromHomeScreen && (
+        <View className="flex-row items-center">
+          <HeaderMenu />
+        </View>
+      )}
     </View>
   );
 };

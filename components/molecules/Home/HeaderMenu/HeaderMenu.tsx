@@ -8,6 +8,7 @@ import {
   MenuSeparator,
 } from "@/components/ui/menu";
 import { Text } from "@/components/ui/text";
+import { useAuth } from "@/context/AuthContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
@@ -15,6 +16,7 @@ import { View } from "react-native";
 
 const HeaderMenu = () => {
   const menuRef = React.useRef(null);
+  const { signOut } = useAuth();
 
   return (
     <View>
@@ -146,7 +148,13 @@ const HeaderMenu = () => {
             size="sm"
             className="mr-2"
           />
-          <MenuItemLabel size="sm" className="text-gray-500">
+          <MenuItemLabel
+            size="sm"
+            className="text-gray-500"
+            onPress={() => {
+              signOut();
+            }}
+          >
             Logout
           </MenuItemLabel>
         </MenuItem>
