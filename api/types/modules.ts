@@ -134,7 +134,7 @@ export interface Question {
   imageChoiceQuestion?: any;
   fillInTheBlankQuestion?: any;
   matchingQuizQuestion?: MatchingQuizQuestion;
-  rearrangeQuestion?: any;
+  rearrangeQuestion?: RearrangeQuestion;
 }
 
 export interface ITrueFalseQuestion {
@@ -165,4 +165,30 @@ export interface MatchingPair {
   matchingQuizQuestionId: number;
   leftValue: string;
   rightValue: string;
+}
+
+export interface RearrangeQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  prompt: string;
+  slots: number;
+  words: RearrangeWord[];
+  correctOrder: RearrangeCorrectOrder[];
+}
+
+export interface RearrangeWord {
+  id: number;
+  rearrangeQuestionId: number;
+  rearrangeId: string;
+  text: string;
+  roman: string;
+}
+
+export interface RearrangeCorrectOrder {
+  id: number;
+  rearrangeQuestionId: number;
+  order: number;
+  rearrangeId: string;
+  text: string;
 }

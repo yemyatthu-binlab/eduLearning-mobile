@@ -5,6 +5,7 @@ import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import AccordionScreen from "@/screens/AccordionScreen";
 import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
+import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
@@ -53,6 +54,10 @@ const ScreenPage = () => {
 
       if (questionType === "MATCHING") {
         return <MatchingQuizScreen screen={screenData} />;
+      }
+
+      if (questionType === "REARRANGE") {
+        return <RearrangeQuizScreen screen={screenData} />;
       }
 
       return (
