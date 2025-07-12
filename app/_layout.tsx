@@ -1,10 +1,20 @@
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-import { AuthProvider } from "@/context/AuthContext";
+import { Spinner } from "@/components/ui/spinner";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 import "@/global.css";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { View } from "react-native";
 import "react-native-reanimated";
+
+if (__DEV__) {
+  import("../ReactotronConfig");
+}
+
+const queryClient = new QueryClient();
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -21,14 +31,50 @@ export default function RootLayout() {
   }
 
   return (
-    <GluestackUIProvider mode="light">
-      <AuthProvider>
-        <StatusBar style="auto" />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(protected)" />
-          <Stack.Screen name="login" />
-        </Stack>
-      </AuthProvider>
-    </GluestackUIProvider>
+    <QueryClientProvider client={queryClient}>
+      <GluestackUIProvider mode="light">
+        <AuthProvider>
+          <Layout />
+        </AuthProvider>
+      </GluestackUIProvider>
+    </QueryClientProvider>
   );
 }
+
+const Layout = () => {
+  const { user, isLoading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
+
+    const inAuthGroup = segments[0] === "(protected)";
+
+    if (user && !inAuthGroup) {
+      router.replace("/");
+    } else if (!user && inAuthGroup) {
+      router.replace("/login");
+    }
+  }, [user, isLoading, segments, router]);
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center items-center bg-white">
+        <Spinner size="large" />
+      </View>
+    );
+  }
+
+  return (
+    <>
+      <StatusBar style="auto" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="login" />
+        <Stack.Screen name="(protected)" />
+      </Stack>
+    </>
+  );
+};
