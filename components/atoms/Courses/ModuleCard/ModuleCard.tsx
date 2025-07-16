@@ -33,6 +33,12 @@ const getScreenTitle = (screen: IScreen): string => {
       return screen.springList?.[0]?.title || "";
     case "QUIZ":
       return screen.questions?.[0]?.title || "";
+    case "COVER":
+      return screen.cover?.[0]?.title || "";
+    case "SLIDESHOW":
+      return screen.slideShow?.[0]?.title || "";
+    case "VIDEO":
+      return screen.video?.[0]?.title || "";
     default:
       return "";
   }
@@ -111,6 +117,8 @@ const ModuleCard = ({
         {item.screens && item.screens.length > 0 ? (
           item.screens.map((screen, index) => {
             const title = getScreenTitle(screen);
+            console.log("title::", title);
+
             return (
               <AccordionContent key={index}>
                 <AccordionContentText onPress={() => handlePress(screen)}>

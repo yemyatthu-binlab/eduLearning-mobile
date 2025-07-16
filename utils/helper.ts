@@ -4,4 +4,24 @@ const blurhash =
   "|rF?hV%2WCj[ayj[a|j[az_NaeWBj@ayfRayfQfQM{M|azj[azf6fQfQfQIpWXofj[ayj[j[fQayWCoeoeaya}j[ayfQa{oLj?j[WVj[ayayj[fQoff7azayj[ayj[j[ayofayayayj[fQj[ayayj[ayfjj[j[ayjuayj[";
 
 const isIOS = Platform.OS === "ios";
-export { blurhash, isIOS };
+
+type FormatApiPathOptions = {
+  useAppPrefix?: boolean;
+  version?: "v1" | "v2";
+};
+
+const formatApiPath = (
+  endpoint: string,
+  options: FormatApiPathOptions = {}
+) => {
+  const { useAppPrefix = false, version = "v1" } = options;
+
+  const prefixParts = [];
+  if (useAppPrefix) prefixParts.push("app");
+  if (version) prefixParts.push(version);
+
+  const prefix = prefixParts.join("/");
+  return `${prefix}/${endpoint}`.replace(/\/+/g, "/");
+};
+
+export { blurhash, formatApiPath, isIOS };

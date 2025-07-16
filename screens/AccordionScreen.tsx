@@ -17,9 +17,9 @@ import React from "react";
 import { View } from "react-native";
 
 interface AccordionScreenProps {
-  accordion?: IAccordion[];
+  screenData?: IAccordion[];
 }
-const AccordianScreen = ({ accordion }: AccordionScreenProps) => {
+const AccordianScreen = ({ screenData }: AccordionScreenProps) => {
   const renderPlusIcon = () => {
     return (
       <View className="bg-blue-500 rounded-full p-2 mr-2">
@@ -41,15 +41,15 @@ const AccordianScreen = ({ accordion }: AccordionScreenProps) => {
         <View className="flex-1 pt-20">
           <View className="px-8 pb-14 bg-white">
             <Text bold size="3xl">
-              {accordion?.[0]?.title || "Accordion Screen"}
+              {screenData?.[0]?.title || "Accordion Screen"}
             </Text>
-            {accordion?.[0]?.desc ? (
-              <Text className="pt-3">{accordion?.[0]?.desc}</Text>
+            {screenData?.[0]?.desc ? (
+              <Text className="pt-3">{screenData?.[0]?.desc}</Text>
             ) : null}
           </View>
           <View className="flex-1 bg-slate-100">
             <Accordion className="m-5 w-[90%] max-w-[640px] bg-transparent">
-              {accordion?.[0]?.items?.map((item, index) => {
+              {screenData?.[0]?.items?.map((item, index) => {
                 return (
                   <AccordionItem
                     value={index.toString()}

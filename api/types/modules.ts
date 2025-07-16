@@ -41,6 +41,9 @@ export interface IScreen {
   flashCard?: FlashCard[];
   springList?: SpringList[];
   questions?: QuizScreen[];
+  cover?: Cover[];
+  video?: Video[];
+  slideShow?: SlideShow[];
 }
 
 export interface IAccordion {
@@ -83,6 +86,16 @@ export interface Blank {
   desc: string;
 }
 
+export interface Cover {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string | null;
+  learningHours: string;
+  learningMinutes: string;
+  imageUrl: string;
+}
+
 export interface FlashCard {
   id: number;
   screenId: string;
@@ -114,6 +127,39 @@ export interface SpringListItem {
   springListScreenId: number;
   title: string;
   desc: string;
+  image?: string;
+}
+
+export interface SlideShow {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string | null;
+  images: SlideShowImages[];
+}
+
+export interface SlideShowImages {
+  id: string;
+  slideShowScreenId: string;
+  title: string;
+  desc: string;
+  imagePath: string;
+}
+
+export interface Video {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string | null;
+  clips: VideoItem[];
+}
+
+export interface VideoItem {
+  id: string;
+  videoScreenId: string;
+  title: string;
+  desc: string;
+  videoPath: string;
 }
 
 export interface QuizScreen {

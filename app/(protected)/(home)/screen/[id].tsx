@@ -9,9 +9,16 @@ import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
+import CoverScreen from "../coverScreen/[id]";
+import FlashCard from "../flashcardScreen/[id]";
+import SlideshowScreen from "../slideshowScreen";
+import SpringyListScreen from "../springyListScreen";
+import VideoScreen from "../videoScreen";
+import VocLessonScreen from "../vocLesson";
 
 const ScreenPage = () => {
   const { id } = useLocalSearchParams();
+  console.log("id::", id);
 
   const { data, isLoading, isSuccess } = useGetScreenById({
     id: id as string,
@@ -43,7 +50,28 @@ const ScreenPage = () => {
 
   switch (screenData.type) {
     case "ACCORDION":
-      return <AccordionScreen accordion={screenData.accordion} />;
+      return <AccordionScreen screenData={screenData.accordion} />;
+
+    case "COVER":
+      return <CoverScreen screenData={screenData.cover} />;
+
+    case "FLASHCARD":
+      return <FlashCard screenData={screenData.flashCard} />;
+
+    case "SPRINGLIST":
+      return <SpringyListScreen screenData={screenData.springList} />;
+
+    case "SLIDESHOW":
+      return <SlideshowScreen screenData={screenData.slideShow} />;
+
+    case "VOCLESSONLIST":
+      return <VocLessonScreen screenData={screenData.vocLessonPhoto} />;
+
+    case "VOCLESSONPHOTO":
+      return <VocLessonScreen screenData={screenData.vocLessonPhoto} />;
+
+    case "VIDEO":
+      return <VideoScreen screenData={screenData.video} />;
 
     case "QUIZ":
       const questionType = screenData.questions?.[0]?.questions?.[0]?.type;

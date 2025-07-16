@@ -1,0 +1,119 @@
+import {
+  FlashCard as IFlashCard,
+  FlashCardItem as IFlashCardItem,
+} from "@/api/types/modules";
+import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
+import FlashCardItem from "@/components/molecules/Lessons/FlashCardItem/FlashCardItem";
+import { DrawerMenu } from "@/components/template";
+import { Text } from "@/components/ui/text";
+import React, { useEffect, useState } from "react";
+import { Pressable, ScrollView, View } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
+const FlashCard = ({ screenData }: { screenData?: IFlashCard[] }) => {
+  const currentDeck = screenData?.[0];
+
+  const [isLessonFinish, setIsLessonFinish] = useState(false);
+  const [cards, setCards] = useState<IFlashCardItem[]>(
+    currentDeck?.items || []
+  );
+
+  useEffect(() => {
+    const newDeck = screenData?.[0];
+    setCards(newDeck?.items || []);
+  }, [screenData]);
+
+  const handleGotIt = () => {
+    setCards((prev) => {
+      const newCards = prev.slice(1);
+      if (newCards.length === 0) {
+        setIsLessonFinish(true);
+      }
+      return newCards;
+    });
+  };
+
+  const handleTryLater = () => {
+    setCards((prev) => {
+      if (prev.length <= 1) return prev;
+      const topCard = prev[0];
+      const remainingCards = prev.slice(1);
+      return [...remainingCards, topCard];
+    });
+  };
+
+  const handleRestart = () => {
+    setIsLessonFinish(false);
+    setCards(currentDeck?.items || []);
+  };
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <DrawerMenu>
+        <View className="flex-1 bg-slate-100">
+          <ScrollView
+            contentContainerStyle={{
+              flexGrow: 1,
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+            <View>
+              <View className="pt-20 mx-8">
+                <Text bold size="3xl">
+                  {currentDeck?.title || "Flashcard"}
+                </Text>
+                <Text className="pt-3">{currentDeck?.desc || ""}</Text>
+              </View>
+              <View className="items-center mt-16">
+                {isLessonFinish ? (
+                  <View className="items-center justify-center mx-5 py-10 px-12 rounded-2xl bg-white">
+                    <Text bold size="3xl" className="text-center">
+                      All done! 🎉
+                    </Text>
+                    <Text className="mt-5 text-center">
+                      Continue to the next screen
+                    </Text>
+                    <Text className="text-center">
+                      or go through the flashcards again.
+                    </Text>
+                    <View className="flex-row mt-5">
+                      <Pressable
+                        className="bg-slate-200 py-3 px-4 rounded-2xl mr-5"
+                        onPress={handleRestart}
+                      >
+                        <Text size="lg" className="text-black">
+                          Restart
+                        </Text>
+                      </Pressable>
+                      <Pressable className="bg-blue-500 py-3 px-4 rounded-2xl">
+                        <Text size="lg" className="text-white">
+                          Continue
+                        </Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                ) : (
+                  <View className="w-full h-[450px] items-center justify-center mb-20">
+                    {cards.map((card, index) => (
+                      <FlashCardItem
+                        key={card.id}
+                        card={card}
+                        index={index}
+                        total={cards.length}
+                        onGotIt={handleGotIt}
+                        onTryLater={handleTryLater}
+                      />
+                    ))}
+                  </View>
+                )}
+              </View>
+            </View>
+          </ScrollView>
+          <LessonBottomBar currentLessonid={3} disableShadow />
+        </View>
+      </DrawerMenu>
+    </GestureHandlerRootView>
+  );
+};
+
+export default FlashCard;

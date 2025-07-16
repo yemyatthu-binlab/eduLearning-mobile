@@ -1,151 +1,215 @@
+import { FlashCardItem as IFlashCardItem } from "@/api/types/modules";
 import { Text } from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Image, Pressable, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { Dimensions, Image, Pressable, View } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import Animated, {
-  FadeInDown,
+  runOnJS,
   useAnimatedStyle,
   useSharedValue,
+  withSpring,
   withTiming,
 } from "react-native-reanimated";
 
+const { width: PAGE_WIDTH } = Dimensions.get("window");
+const DURATION = 300;
+
 type Props = {
-  img: string;
-  title: string;
-  onGotIt: (id: number) => void;
-  onTryLater: (id: number, callback?: () => void) => void;
-  currentIndex: number;
-  activeIndex: number;
+  card: IFlashCardItem;
+  index: number;
+  total: number;
+  onGotIt: () => void;
+  onTryLater: () => void;
 };
 
-const FlashCardItem = ({
-  img,
-  title,
-  onGotIt,
-  onTryLater,
-  currentIndex,
-  activeIndex,
-}: Props) => {
-  const flipRotation = useSharedValue(0);
-  const [isFlipped, setIsFlipped] = React.useState(false);
-  const baseRotation =
-    currentIndex === activeIndex ? 0 : currentIndex % 2 === 0 ? 7 : -7;
+const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
+  const isTopCard = index === 0;
+  const isLastCard = index === total - 1;
 
-  const toggleFlip = (callback?: () => void) => {
-    const targetValue = isFlipped ? 0 : 180;
-    flipRotation.value = withTiming(
-      targetValue,
-      { duration: 500 },
+  const translateX = useSharedValue(0);
+  const translateY = useSharedValue(0);
+  const scale = useSharedValue(1);
+  const rotate = useSharedValue(0);
+  const flipRotation = useSharedValue(0);
+
+  const [isFlipped, setIsFlipped] = useState(false);
+  const wasTopCard = useRef(isTopCard);
+
+  useEffect(() => {
+    if (wasTopCard.current && isLastCard && total > 1) {
+      const targetScale = 1 - index * 0.05;
+      const targetTranslateY = index % 2 === 0 ? 15 * index : -15 * index;
+      const targetRotate = isTopCard ? 0 : index * -2;
+
+      translateX.value = -PAGE_WIDTH / 2;
+      translateY.value = targetTranslateY;
+      scale.value = targetScale;
+      rotate.value = targetRotate;
+
+      translateX.value = withSpring(0);
+    } else {
+      const newScale = 1 - index * 0.05;
+      const newTranslateY = index % 2 === 0 ? 15 * index : -15 * index;
+      const newRotate = isTopCard ? 0 : index * -2;
+
+      translateX.value = withSpring(0);
+      scale.value = withSpring(newScale);
+      translateY.value = withSpring(newTranslateY);
+      rotate.value = withSpring(newRotate);
+    }
+
+    wasTopCard.current = isTopCard;
+  }, [index, total]);
+
+  const handleGotIt = () => {
+    translateX.value = withTiming(
+      PAGE_WIDTH,
+      { duration: DURATION },
       (finished) => {
-        if (finished && callback) callback();
+        if (finished) {
+          runOnJS(onGotIt)();
+        }
       }
     );
+  };
+
+  const handleTryLater = () => {
+    if (isFlipped) {
+      flipRotation.value = withTiming(0);
+      runOnJS(setIsFlipped)(false);
+    }
+    translateX.value = withTiming(
+      -PAGE_WIDTH,
+      { duration: DURATION },
+      (finished) => {
+        if (finished) {
+          runOnJS(onTryLater)();
+        }
+      }
+    );
+  };
+
+  const toggleFlip = () => {
+    if (!isTopCard) return;
+    const targetValue = isFlipped ? 0 : 180;
+    flipRotation.value = withTiming(targetValue, { duration: 500 });
     setIsFlipped(!isFlipped);
   };
 
+  const animatedStyle = useAnimatedStyle(() => {
+    if (index > 3) {
+      return { display: "none" };
+    }
+    return {
+      transform: [
+        { translateX: translateX.value },
+        { translateY: translateY.value },
+        { scale: scale.value },
+        { rotate: `${rotate.value}deg` },
+      ],
+      position: "absolute",
+      zIndex: total - index,
+    };
+  });
+
   const frontAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      { rotateY: `${flipRotation.value}deg` },
-      { rotateZ: `${baseRotation}deg` },
-      { perspective: 1000 },
-    ],
-    opacity: flipRotation.value < 90 ? 1 : 0,
+    transform: [{ rotateY: `${flipRotation.value}deg` }],
   }));
 
   const backAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [
-      { rotateY: `${flipRotation.value + 180}deg` },
-      { perspective: 1000 },
-    ],
-    opacity: flipRotation.value >= 90 ? 1 : 0,
+    transform: [{ rotateY: `${flipRotation.value + 180}deg` }],
+    backfaceVisibility: "hidden",
   }));
 
   return (
-    <Animated.View
-      entering={FadeInDown.duration(300)}
-      className="flex-1 items-center justify-center"
-    >
-      <View className="w-[70%] h-[60%]">
-        <Animated.View
-          renderToHardwareTextureAndroid={true}
-          className="w-full h-full rounded-xl bg-white absolute"
-          style={[
-            frontAnimatedStyle,
-            {
-              shadowColor: "#000000d1",
-              shadowOffset: { width: 0, height: 10 },
-              shadowOpacity: 0.51,
-              shadowRadius: 13.16,
-              elevation: 20,
-              zIndex: isFlipped ? 0 : 1,
-            },
-          ]}
-        >
+    <Animated.View style={[{ width: "80%", height: 450 }, animatedStyle]}>
+      <Animated.View
+        pointerEvents={isFlipped ? "none" : "auto"}
+        className="border border-slate-300"
+        style={[
+          {
+            width: "100%",
+            height: "100%",
+            borderRadius: 20,
+            backgroundColor: "white",
+            position: "absolute",
+            backfaceVisibility: "hidden",
+            overflow: "hidden",
+          },
+          frontAnimatedStyle,
+        ]}
+      >
+        {card.imagePath && (
           <Image
-            source={{ uri: img }}
-            className="w-full h-[150] bg-slate-50 rounded-tr-2xl rounded-tl-2xl"
+            source={{ uri: card.imagePath }}
+            style={{ width: "100%", height: 200 }}
           />
-          <ScrollView className="p-4" showsVerticalScrollIndicator={false}>
-            <Text size="2xl" className="font-bold">
-              {title}
-            </Text>
-            <Text>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
-              tempus vulputate enim in elementum. Suspendisse ligula ex, rhoncus
-              vel nibh cursus, venenatis ullamcorper ligula. Praesent
-              sollicitudin mi id tortor sollicitudin, vitae sagittis ex aliquam.
-            </Text>
-          </ScrollView>
-          <Pressable
-            onPress={() => toggleFlip()}
-            className="self-center p-4 active:opacity-80"
-          >
-            <Ionicons name="sync-outline" size={20} color={"#000"} />
-          </Pressable>
-        </Animated.View>
-
-        <Animated.View
-          className="w-full h-full rounded-xl bg-white absolute backface-hidden justify-center items-end p-5 flex-row gap-5"
-          style={[
-            backAnimatedStyle,
-            {
-              shadowColor: "#000000d1",
-              shadowOffset: { width: 0, height: 10 },
-              shadowOpacity: 0.51,
-              shadowRadius: 13.16,
-              elevation: 20,
-            },
-          ]}
+        )}
+        <ScrollView
+          style={{ padding: 16 }}
+          showsVerticalScrollIndicator={false}
         >
+          <Text size="2xl" bold>
+            {card.title}
+          </Text>
+          <Text style={{ marginTop: 8 }}>{card.desc}</Text>
+        </ScrollView>
+        <Pressable
+          onPress={toggleFlip}
+          style={{
+            alignSelf: "center",
+            padding: 16,
+            opacity: isTopCard ? 1 : 0,
+          }}
+          disabled={!isTopCard}
+        >
+          <Ionicons name="sync-outline" size={24} color={"#000"} />
+        </Pressable>
+      </Animated.View>
+      <Animated.View
+        pointerEvents={isFlipped ? "auto" : "none"}
+        className="border border-slate-300"
+        style={[
+          {
+            width: "100%",
+            height: "100%",
+            borderRadius: 20,
+            backgroundColor: "white",
+            position: "absolute",
+            justifyContent: "space-between",
+          },
+          backAnimatedStyle,
+        ]}
+      >
+        <ScrollView style={{ padding: 16, flex: 1, width: "100%" }}>
+          <Text>{card.backDescription}</Text>
+        </ScrollView>
+
+        <View className="flex-row items-center justify-center mb-5">
           <Pressable
-            className="bg-gray-200 p-3 rounded-2xl active:opacity-80"
-            onPress={() =>
-              onTryLater(currentIndex, () => {
-                flipRotation.value = withTiming(0, { duration: 300 });
-              })
-            }
+            className="bg-[#E2E8F0] py-3 px-5 rounded-2xl mr-3"
+            onPress={handleTryLater}
           >
-            <Text size="lg" className="text-center text-black">
+            <Text size="lg" style={{ color: "#000" }}>
               Try Later
             </Text>
           </Pressable>
           <Pressable
-            className="bg-blue-500  p-3 rounded-2xl active:opacity-80 pr-10"
-            onPress={() => onGotIt(currentIndex)}
+            style={{
+              backgroundColor: "#3B82F6",
+              paddingVertical: 12,
+              paddingHorizontal: 20,
+              borderRadius: 16,
+            }}
+            onPress={handleGotIt}
           >
-            <Text size="lg" className="text-center text-white">
+            <Text size="lg" style={{ color: "#fff" }}>
               Got It
             </Text>
-            <Ionicons
-              name="checkmark-circle-outline"
-              size={20}
-              className="absolute top-[13] right-2"
-              color={"#fff"}
-            />
           </Pressable>
-        </Animated.View>
-      </View>
+        </View>
+      </Animated.View>
     </Animated.View>
   );
 };

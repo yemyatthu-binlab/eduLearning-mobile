@@ -1,21 +1,51 @@
+import { Video, VideoItem } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
-import { VideoView, useVideoPlayer } from "expo-video";
-import React, { useCallback, useState } from "react";
-import { View } from "react-native";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
+import { Dimensions, Pressable, View } from "react-native";
+import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
+import { Vimeo } from "react-native-vimeo-iframe";
 
-const VideoScreen = () => {
-  const [showPlayer, setShowPlayer] = useState(false);
+const { width } = Dimensions.get("window");
+const VIDEO_HEIGHT = 220;
+
+const extractVimeoId = (url: string): string | null => {
+  if (!url) return null;
+  const match = url.match(/video\/(\d+)/);
+  return match ? match[1] : null;
+};
+
+const VideoScreen = ({ screenData }: { screenData?: Video[] }) => {
+  const [isScreenFocused, setIsScreenFocused] = useState(false);
+  const carouselRef = useRef<ICarouselInstance>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const lesson = screenData?.[0];
 
   useFocusEffect(
     useCallback(() => {
-      setTimeout(() => {
-        setShowPlayer(true);
-      }, 1200);
-      return () => setShowPlayer(false);
+      setIsScreenFocused(true);
+      return () => {
+        setIsScreenFocused(false);
+      };
     }, [])
+  );
+
+  const renderItem = useCallback(
+    ({ item, index }: { item: VideoItem; index: number }) => (
+      <View key={item.id} className="flex-1 items-center px-4">
+        <VimeoPlayer
+          uri={item.videoPath}
+          isActive={currentIndex === index && isScreenFocused}
+        />
+        <Text bold size="lg" className="mt-4 text-center">
+          {item.title}
+        </Text>
+        <Text className="mt-1 font-pyidaungsu text-center">{item.desc}</Text>
+      </View>
+    ),
+    [currentIndex, isScreenFocused]
   );
 
   return (
@@ -23,54 +53,101 @@ const VideoScreen = () => {
       <View className="flex-1 pt-20">
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
-            Video Screen
+            {lesson?.title}
           </Text>
+          <Text className="pt-3 font-pyidaungsu">{lesson?.desc}</Text>
+        </View>
 
-          <Text className="pt-3 font-pyidaungsu">
-            Day 1 မှာ Verb to be Grammar အကြောင်းကို လေ့လာရမှာဖြစ်ပါတယ်။ Video
-            ကို ကြည့်ရှုပြီးအသေးစိတ်လေ့လာပေးပါ။
-          </Text>
-          <View className="mt-10 ">
-            {showPlayer && (
-              <VideoPlayerComponent uri="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" />
-            )}
-          </View>
+        <View className="flex-1 justify-between pb-4">
+          {lesson && lesson?.clips.length > 0 ? (
+            <Carousel
+              ref={carouselRef}
+              data={lesson.clips}
+              loop={false}
+              width={width}
+              height={VIDEO_HEIGHT + 100}
+              style={{ width: "100%" }}
+              onProgressChange={(_, progress) => {
+                const newIndex = Math.round(progress);
+                if (currentIndex !== newIndex) {
+                  setCurrentIndex(newIndex);
+                }
+              }}
+              renderItem={renderItem}
+            />
+          ) : (
+            <View
+              style={{ height: VIDEO_HEIGHT + 100 }}
+              className="flex-1 justify-center items-center"
+            >
+              <Text>No video clips available.</Text>
+            </View>
+          )}
+          {lesson && lesson.clips.length > 1 && (
+            <View className="flex-row justify-center items-center mt-4 space-x-2">
+              {lesson?.clips.map((_, index) => (
+                <Pressable
+                  key={index}
+                  onPress={() =>
+                    carouselRef.current?.scrollTo({ index, animated: true })
+                  }
+                  className="p-2"
+                  hitSlop={6}
+                >
+                  <View
+                    className={`rounded-full transition-all duration-300 ${
+                      index === currentIndex
+                        ? "w-3 h-3 bg-blue-500"
+                        : "w-2 h-2 bg-slate-300"
+                    }`}
+                  />
+                </Pressable>
+              ))}
+            </View>
+          )}
         </View>
       </View>
-      <LessonBottomBar currentLessonid={2} disableShadow />
+      <LessonBottomBar currentLessonid={lesson?.id!} disableShadow />
     </DrawerMenu>
   );
 };
 
-const VideoPlayerComponent = ({ uri }: { uri: string }) => {
-  const player = useVideoPlayer(uri, (player) => {
-    player.loop = true;
-  });
+const VimeoPlayer = memo(
+  ({ uri, isActive }: { uri: string; isActive: boolean }) => {
+    const playerRef = useRef(null);
+    const videoId = extractVimeoId(uri);
 
-  useFocusEffect(
-    useCallback(() => {
-      player.play();
-      return () => {
-        try {
-          player.pause();
-        } catch (error) {}
-      };
-    }, [player])
-  );
+    useEffect(() => {
+      if (!isActive) {
+        // playerRef.current?.pause();
+      }
+    }, [isActive]);
 
-  return (
-    <VideoView
-      style={{
-        width: "100%",
-        height: 300,
-        borderRadius: 15,
-        backgroundColor: "#000",
-      }}
-      player={player}
-      allowsFullscreen
-      allowsPictureInPicture
-    />
-  );
-};
+    if (!isActive) {
+      return (
+        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
+        </View>
+      );
+    }
+
+    if (!videoId) {
+      return (
+        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
+          <Text className="text-white text-center">Invalid Vimeo URL</Text>
+        </View>
+      );
+    }
+
+    return (
+      <View className="w-full h-[220px] rounded-2xl overflow-hidden bg-black">
+        <Vimeo
+          videoId={videoId}
+          params={"api=1&autoplay=0"}
+          // handlers={}
+        />
+      </View>
+    );
+  }
+);
 
 export default VideoScreen;
