@@ -4,6 +4,7 @@ import { AppLoading } from "@/components/atoms";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { CourseContext } from "@/context/CourseContext";
 import { useTrackProgress } from "@/hooks/mutation/course.mutation";
 import AccordionScreen from "@/screens/AccordionScreen";
 import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
@@ -11,7 +12,7 @@ import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useAuthStore } from "@/store/authStore";
 import { useFocusEffect } from "@react-navigation/native";
-import { router, useLocalSearchParams, useNavigation } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useMemo } from "react";
 import { BackHandler, View } from "react-native";
 import CoverScreen from "../coverScreen/[id]";
@@ -22,7 +23,7 @@ import VideoScreen from "../videoScreen";
 import VocLessonScreen from "../vocLesson";
 
 const ScreenPage = () => {
-  const navigation = useNavigation();
+  // const navigation = useNavigation();
   const { id, courseId } = useLocalSearchParams<{
     id: string;
     courseId: string;
@@ -48,8 +49,6 @@ const ScreenPage = () => {
             screenId: id,
           },
         });
-      } else {
-        console.warn("Could not track progress because some IDs were missing.");
       }
     };
   }, [user, courseId, id, screenApiData, trackProgressMutation]);
@@ -170,69 +169,83 @@ const ScreenPage = () => {
     isLastScreen,
   };
 
-  switch (screenData.type) {
-    case "ACCORDION":
-      return (
-        <AccordionScreen
-          screenData={screenData.accordion}
-          {...navigationProps}
-        />
-      );
-    case "COVER":
-      return <CoverScreen screenData={screenData.cover} {...navigationProps} />;
-    case "FLASHCARD":
-      return (
-        <FlashCard screenData={screenData.flashCard} {...navigationProps} />
-      );
-    case "SPRINGLIST":
-      return (
-        <SpringyListScreen
-          screenData={screenData.springList}
-          {...navigationProps}
-        />
-      );
-    case "SLIDESHOW":
-      return (
-        <SlideshowScreen
-          screenData={screenData.slideShow}
-          {...navigationProps}
-        />
-      );
-    case "VOCLESSONLIST":
-    case "VOCLESSONPHOTO":
-      return (
-        <VocLessonScreen
-          screenData={screenData.vocLessonPhoto}
-          {...navigationProps}
-        />
-      );
-    case "VIDEO":
-      return <VideoScreen screenData={screenData.video} {...navigationProps} />;
-    case "QUIZ":
-      const questionType = screenData.questions?.[0]?.questions?.[0]?.type;
-      const quizProps = { screen: screenData, ...navigationProps };
-      if (questionType === "TRUE_FALSE")
-        return <TrueFalseQuizScreen {...quizProps} />;
-      if (questionType === "MATCHING")
-        return <MatchingQuizScreen {...quizProps} />;
-      if (questionType === "REARRANGE")
-        return <RearrangeQuizScreen {...quizProps} />;
-      return (
-        <DrawerMenu>
-          <VStack className="flex-1 justify-center items-center">
-            <Text>Unsupported quiz type: {questionType}</Text>
-          </VStack>
-        </DrawerMenu>
-      );
-    default:
-      return (
-        <DrawerMenu>
-          <VStack className="flex-1 justify-center items-center">
-            <Text>Unsupported screen type: {screenData.type}</Text>
-          </VStack>
-        </DrawerMenu>
-      );
-  }
+  return (
+    <CourseContext.Provider value={{ courseId }}>
+      {(() => {
+        switch (screenData.type) {
+          case "ACCORDION":
+            return (
+              <AccordionScreen
+                screenData={screenData.accordion}
+                {...navigationProps}
+              />
+            );
+          case "COVER":
+            return (
+              <CoverScreen screenData={screenData.cover} {...navigationProps} />
+            );
+          case "FLASHCARD":
+            return (
+              <FlashCard
+                screenData={screenData.flashCard}
+                {...navigationProps}
+              />
+            );
+          case "SPRINGLIST":
+            return (
+              <SpringyListScreen
+                screenData={screenData.springList}
+                {...navigationProps}
+              />
+            );
+          case "SLIDESHOW":
+            return (
+              <SlideshowScreen
+                screenData={screenData.slideShow}
+                {...navigationProps}
+              />
+            );
+          case "VOCLESSONLIST":
+          case "VOCLESSONPHOTO":
+            return (
+              <VocLessonScreen
+                screenData={screenData.vocLessonPhoto}
+                {...navigationProps}
+              />
+            );
+          case "VIDEO":
+            return (
+              <VideoScreen screenData={screenData.video} {...navigationProps} />
+            );
+          case "QUIZ":
+            const questionType =
+              screenData.questions?.[0]?.questions?.[0]?.type;
+            const quizProps = { screen: screenData, ...navigationProps };
+            if (questionType === "TRUE_FALSE")
+              return <TrueFalseQuizScreen {...quizProps} />;
+            if (questionType === "MATCHING")
+              return <MatchingQuizScreen {...quizProps} />;
+            if (questionType === "REARRANGE")
+              return <RearrangeQuizScreen {...quizProps} />;
+            return (
+              <DrawerMenu>
+                <VStack className="flex-1 justify-center items-center">
+                  <Text>Unsupported quiz type: {questionType}</Text>
+                </VStack>
+              </DrawerMenu>
+            );
+          default:
+            return (
+              <DrawerMenu>
+                <VStack className="flex-1 justify-center items-center">
+                  <Text>Unsupported screen type: {screenData.type}</Text>
+                </VStack>
+              </DrawerMenu>
+            );
+        }
+      })()}
+    </CourseContext.Provider>
+  );
 };
 
 export default ScreenPage;

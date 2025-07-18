@@ -68,7 +68,7 @@ const ModuleCard = ({
   const handlePress = (screen: IScreen) => {
     onClose?.();
 
-    router.push({
+    router.replace({
       pathname: "/screen/[id]",
       params: { id: screen.id, courseId },
     });
@@ -80,9 +80,19 @@ const ModuleCard = ({
     );
   }, [courseProgress, item.id]);
 
-  const progressPercent = Math.round(
-    (moduleProgress?.progressPercent || 0)
-  );
+  const completedScreensMap = useMemo(() => {
+    const map: { [screenId: string]: boolean } = {};
+    if (moduleProgress?.screens) {
+      for (const screenProgress of moduleProgress.screens) {
+        if (screenProgress.isCompleted) {
+          map[screenProgress.screenId] = true;
+        }
+      }
+    }
+    return map;
+  }, [moduleProgress]);
+
+  const progressPercent = Math.round(moduleProgress?.progressPercent || 0);
 
   return (
     <Accordion
@@ -134,15 +144,29 @@ const ModuleCard = ({
             }}
           </AccordionTrigger>
         </AccordionHeader>
+
         {item.screens && item.screens.length > 0 ? (
-          item.screens.map((screen, index) => {
+          item.screens.map((screen, screenIndex) => {
             const title = getScreenTitle(screen);
+            const isCompleted = !!completedScreensMap[screen.id];
 
             return (
-              <AccordionContent key={index}>
-                <AccordionContentText onPress={() => handlePress(screen)}>
-                  {title ?? ""}
-                </AccordionContentText>
+              <AccordionContent key={screenIndex}>
+                <View className="flex-row items-center justify-between pr-4">
+                  <View className="flex-1">
+                    <AccordionContentText onPress={() => handlePress(screen)}>
+                      {title ?? ""}
+                    </AccordionContentText>
+                  </View>
+                  {isCompleted && (
+                    <MaterialIcons
+                      name="check-circle"
+                      size={20}
+                      color="#22C55E"
+                      className="ml-2"
+                    />
+                  )}
+                </View>
                 <SeparateLine />
               </AccordionContent>
             );

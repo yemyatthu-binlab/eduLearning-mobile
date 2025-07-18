@@ -43,4 +43,10 @@ declare namespace EduLearning {
     progressPercent: number;
     screens: ScreenProgress[];
   }
+
+  export interface ScreenProgress {
+    screenId: string;
+    type: string;
+    isCompleted: boolean;
+  }
 }

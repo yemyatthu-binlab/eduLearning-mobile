@@ -29,9 +29,10 @@ const CourseDrawer = ({
     isFetchingNextPage,
     isRefetching,
     refetch,
-  } = useGetInfiniteModules({ courseId });
+  } = useGetInfiniteModules({ courseId});
 
   const modules = data?.pages.flatMap((page) => page.data) || [];
+  console.log("modules:::", data,courseId);
 
   const handleLoadMore = () => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -50,7 +51,12 @@ const CourseDrawer = ({
 
   const renderItem = useCallback(
     ({ item, index }: { item: IModule; index: number }) => (
-      <ModuleCard item={item} index={index} onClose={onClose} />
+      <ModuleCard
+        item={item}
+        index={index}
+        onClose={onClose}
+        courseId={courseId as string}
+      />
     ),
     []
   );

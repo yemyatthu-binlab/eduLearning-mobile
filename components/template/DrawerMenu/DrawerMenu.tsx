@@ -1,5 +1,6 @@
 import { CourseDrawer } from "@/components/organisms";
 import { Icon, MenuIcon } from "@/components/ui/icon";
+import { useCourseContext } from "@/context/CourseContext";
 import useMockAppLoading from "@/hooks/useMockAppLoading";
 import React, { PropsWithChildren, useState } from "react";
 import { TouchableOpacity } from "react-native";
@@ -9,9 +10,13 @@ type DrawerMenuProps = PropsWithChildren<{
   courseId?: string | string[];
 }>;
 
-const DrawerMenu = ({ children, courseId }: DrawerMenuProps) => {
+const DrawerMenu = ({ children, courseId: propCourseId }: DrawerMenuProps) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const isLoading = useMockAppLoading();
+
+  const context = useCourseContext();
+  const courseIdFromContext = context?.courseId;
+  const effectiveCourseId = (propCourseId || courseIdFromContext) as string;
 
   return (
     <SafeScreen>
@@ -24,18 +29,11 @@ const DrawerMenu = ({ children, courseId }: DrawerMenuProps) => {
         <Icon as={MenuIcon} size="xl" />
       </TouchableOpacity>
       {children}
-      {/* {isLoading ? (
-        <View className="flex-1">
-          <AppLoading />
-        </View>
-      ) : (
-        children
-      )} */}
       {showDrawer && (
         <CourseDrawer
           isOpen={showDrawer}
           onClose={() => setShowDrawer(false)}
-          courseId={courseId as string}
+          courseId={effectiveCourseId}
         />
       )}
     </SafeScreen>
