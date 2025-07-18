@@ -22,4 +22,25 @@ declare namespace EduLearning {
     message: string;
     data: User;
   };
+
+  type CourseProgress = {
+    courseId: string;
+    courseTitle: string;
+    overallProgressPercent: number;
+    overallStatus: UserCourseStatus;
+    modules: ModuleProgress[];
+  };
+
+  export type UserCourseStatus = "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+
+  export type UserModuleStatus = "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
+
+  export interface ModuleProgress {
+    moduleId: string;
+    title: string;
+    type: string;
+    status: UserModuleStatus;
+    progressPercent: number;
+    screens: ScreenProgress[];
+  }
 }

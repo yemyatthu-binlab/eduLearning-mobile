@@ -1,4 +1,4 @@
-import { Video, VideoItem } from "@/api/types/modules";
+import { IScreenNavProp, Video, VideoItem } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
@@ -17,7 +17,14 @@ const extractVimeoId = (url: string): string | null => {
   return match ? match[1] : null;
 };
 
-const VideoScreen = ({ screenData }: { screenData?: Video[] }) => {
+const VideoScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: {
+  screenData?: Video[];
+} & IScreenNavProp) => {
   const [isScreenFocused, setIsScreenFocused] = useState(false);
   const carouselRef = useRef<ICarouselInstance>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -107,7 +114,12 @@ const VideoScreen = ({ screenData }: { screenData?: Video[] }) => {
           )}
         </View>
       </View>
-      <LessonBottomBar currentLessonid={lesson?.id!} disableShadow />
+      <LessonBottomBar
+        onPressNext={onNext}
+        title={nextScreenTitle}
+        isLastScreen={isLastScreen}
+        disableShadow
+      />
     </DrawerMenu>
   );
 };
@@ -125,8 +137,7 @@ const VimeoPlayer = memo(
 
     if (!isActive) {
       return (
-        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
-        </View>
+        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center"></View>
       );
     }
 

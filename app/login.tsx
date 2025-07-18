@@ -9,9 +9,9 @@ import { Icon } from "@/components/ui/icon";
 import { Input, InputField, InputSlot } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { VStack } from "@/components/ui/vstack";
-import { useAuth } from "@/context/AuthContext";
 import { useLogin } from "@/hooks/mutation/auth.mutation";
 import loginSchema, { LoginFormData } from "@/schema/loginSchema";
+import { useAuthStore } from "@/store/authStore";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Image } from "expo-image";
 import { AlertTriangle, EyeIcon, EyeOffIcon } from "lucide-react-native";
@@ -22,7 +22,7 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 import colors from "tailwindcss/colors";
 
 const LoginScreen = () => {
-  const { signIn } = useAuth();
+  const { signIn } = useAuthStore();
   const [showPassword, setShowPassword] = useState(false);
 
   const {

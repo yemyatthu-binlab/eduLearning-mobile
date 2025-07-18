@@ -20,3 +20,14 @@ export interface ICourse {
   //   status: string;
   // };
 }
+
+export interface TrackProgressParams {
+  userId: string;
+  payload: TrackProgressPayload;
+}
+
+interface TrackProgressPayload {
+  courseId: string;
+  moduleId: string;
+  screenId: string;
+}

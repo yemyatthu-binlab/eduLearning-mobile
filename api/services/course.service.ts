@@ -1,7 +1,9 @@
+import api from "@/lib/axios";
+import { formatApiPath } from "@/utils/helper";
 import httpClient from "../client/httpclient";
 import { courses_api } from "../config/endpoint";
-import { IGenericPaginatedResponse } from "../types/common";
-import { ICourse } from "../types/courses";
+import { IGenericPaginatedResponse, IGenericResponse } from "../types/common";
+import { ICourse, TrackProgressParams } from "../types/courses";
 
 export const courseService = {
   all: async ({
@@ -18,5 +20,24 @@ export const courseService = {
       }
     );
     return response.data;
+  },
+  trackCourseProgress: async ({ userId, payload }: TrackProgressParams) => {
+    const { data } = await api.post<{
+      data: { moduleProgress: number; courseProgress: number };
+      success: boolean;
+    }>(formatApiPath(`/progress/${userId}/track`), payload);
+    return data;
+  },
+  getCourseProgress: async ({
+    userId,
+    courseId,
+  }: {
+    userId: string;
+    courseId: string;
+  }) => {
+    const { data } = await api.get<
+      IGenericResponse<EduLearning.CourseProgress>
+    >(formatApiPath(`/progress/${userId}/course/${courseId}`));
+    return data.data;
   },
 };

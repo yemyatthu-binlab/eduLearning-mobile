@@ -1,4 +1,4 @@
-import { SlideShow } from "@/api/types/modules";
+import { IScreenNavProp, SlideShow } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
@@ -10,7 +10,14 @@ import Carousel from "react-native-reanimated-carousel";
 const { width } = Dimensions.get("window");
 const SLIDE_HEIGHT = 400;
 
-const SlideshowScreen = ({ screenData }: { screenData?: SlideShow[] }) => {
+const SlideshowScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: {
+  screenData?: SlideShow[];
+} & IScreenNavProp) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const slideScreen = screenData?.[0];
   const slides = slideScreen?.images || [];
@@ -106,7 +113,12 @@ const SlideshowScreen = ({ screenData }: { screenData?: SlideShow[] }) => {
           )}
         </View>
       </ScrollView>
-      <LessonBottomBar currentLessonid={5} disableShadow={true} />
+      <LessonBottomBar
+        onPressNext={onNext}
+        title={nextScreenTitle}
+        isLastScreen={isLastScreen}
+        disableShadow
+      />
     </DrawerMenu>
   );
 };

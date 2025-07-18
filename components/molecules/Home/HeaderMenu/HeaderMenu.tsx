@@ -8,7 +8,7 @@ import {
   MenuSeparator,
 } from "@/components/ui/menu";
 import { Text } from "@/components/ui/text";
-import { useAuth } from "@/context/AuthContext";
+import { useAuthStore } from "@/store/authStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
@@ -16,7 +16,7 @@ import { View } from "react-native";
 
 const HeaderMenu = () => {
   const menuRef = React.useRef(null);
-  const { signOut } = useAuth();
+  const { signOut } = useAuthStore();
 
   return (
     <View>

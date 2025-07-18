@@ -1,4 +1,4 @@
-import { IAccordion } from "@/api/types/modules";
+import { IAccordion, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import {
@@ -19,7 +19,12 @@ import { View } from "react-native";
 interface AccordionScreenProps {
   screenData?: IAccordion[];
 }
-const AccordianScreen = ({ screenData }: AccordionScreenProps) => {
+const AccordianScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: AccordionScreenProps & IScreenNavProp) => {
   const renderPlusIcon = () => {
     return (
       <View className="bg-blue-500 rounded-full p-2 mr-2">
@@ -89,7 +94,12 @@ const AccordianScreen = ({ screenData }: AccordionScreenProps) => {
             </Accordion>
           </View>
         </View>
-        <LessonBottomBar currentLessonid={6} disableShadow={true} />
+        <LessonBottomBar
+          onPressNext={onNext}
+          title={nextScreenTitle}
+          isLastScreen={isLastScreen}
+          disableShadow
+        />
       </>
     </DrawerMenu>
   );

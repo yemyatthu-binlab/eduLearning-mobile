@@ -1,4 +1,8 @@
-import { VocLessonPhoto, VocLessonPhotoItem } from "@/api/types/modules";
+import {
+  IScreenNavProp,
+  VocLessonPhoto,
+  VocLessonPhotoItem,
+} from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
@@ -20,7 +24,14 @@ import colors from "tailwindcss/colors";
 const { width } = Dimensions.get("window");
 const SLIDE_HEIGHT = width * 1.2;
 
-const VocLessonScreen = ({ screenData }: { screenData?: VocLessonPhoto[] }) => {
+const VocLessonScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: {
+  screenData?: VocLessonPhoto[];
+} & IScreenNavProp) => {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const carouselRef = useRef<ICarouselInstance>(null);
@@ -146,7 +157,12 @@ const VocLessonScreen = ({ screenData }: { screenData?: VocLessonPhoto[] }) => {
           )}
         </View>
       </View>
-      <LessonBottomBar currentLessonid={lesson?.id || 0} disableShadow />
+      <LessonBottomBar
+        onPressNext={onNext}
+        title={nextScreenTitle}
+        isLastScreen={isLastScreen}
+        disableShadow
+      />
     </DrawerMenu>
   );
 };

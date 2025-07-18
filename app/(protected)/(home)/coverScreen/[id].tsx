@@ -1,20 +1,20 @@
-import { Cover } from "@/api/types/modules";
+import { Cover, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Button, ButtonText } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
 import React from "react";
 import { Image, ScrollView, View } from "react-native";
 
 const CoverScreen = ({
   screenData,
-  isFinalLesson,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
 }: {
   screenData?: Cover[];
-  isFinalLesson?: boolean;
-}) => {
+} & IScreenNavProp) => {
   const currentList = screenData?.[0];
   return (
     <DrawerMenu>
@@ -33,15 +33,11 @@ const CoverScreen = ({
             <View className="flex-row mt-2">
               <Button
                 size="xl"
-                onPress={() => {
-                  router.push({
-                    pathname: "/slideshowScreen",
-                  });
-                }}
+                onPress={onNext}
                 className="flex-row rounded-md"
               >
                 <ButtonText size="md">
-                  {isFinalLesson ? "Finish" : "Start"}
+                  {isLastScreen ? "Finish" : "Start"}
                 </ButtonText>
               </Button>
             </View>
@@ -55,7 +51,12 @@ const CoverScreen = ({
           </View>
         </ScrollView>
       </View>
-      <LessonBottomBar currentLessonid={4} disableShadow />
+      <LessonBottomBar
+        onPressNext={onNext}
+        title={nextScreenTitle}
+        isLastScreen={isLastScreen}
+        disableShadow
+      />
     </DrawerMenu>
   );
 };

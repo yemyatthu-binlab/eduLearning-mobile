@@ -55,7 +55,7 @@ const CourseDetailOverview = () => {
 
   const renderItem = useCallback(
     ({ item, index }: { item: IModule; index: number }) => (
-      <ModuleCard item={item} index={index} />
+      <ModuleCard item={item} index={index} courseId={courseId as string} />
     ),
     []
   );

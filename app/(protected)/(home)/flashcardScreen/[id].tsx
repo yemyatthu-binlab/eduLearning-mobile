@@ -10,7 +10,19 @@ import React, { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-const FlashCard = ({ screenData }: { screenData?: IFlashCard[] }) => {
+type FlashCardScreenProps = {
+  screenData?: IFlashCard[];
+  onNext: () => void;
+  nextScreenTitle: string;
+  isLastScreen: boolean;
+};
+
+const FlashCard = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: FlashCardScreenProps) => {
   const currentDeck = screenData?.[0];
 
   const [isLessonFinish, setIsLessonFinish] = useState(false);
@@ -85,9 +97,12 @@ const FlashCard = ({ screenData }: { screenData?: IFlashCard[] }) => {
                           Restart
                         </Text>
                       </Pressable>
-                      <Pressable className="bg-blue-500 py-3 px-4 rounded-2xl">
+                      <Pressable
+                        className="bg-blue-500 py-3 px-4 rounded-2xl"
+                        onPress={onNext}
+                      >
                         <Text size="lg" className="text-white">
-                          Continue
+                          {isLastScreen ? "Finish Course" : "Continue"}
                         </Text>
                       </Pressable>
                     </View>
@@ -109,7 +124,12 @@ const FlashCard = ({ screenData }: { screenData?: IFlashCard[] }) => {
               </View>
             </View>
           </ScrollView>
-          <LessonBottomBar currentLessonid={3} disableShadow />
+          <LessonBottomBar
+            onPressNext={onNext}
+            title={nextScreenTitle}
+            isLastScreen={isLastScreen}
+            disableShadow
+          />
         </View>
       </DrawerMenu>
     </GestureHandlerRootView>

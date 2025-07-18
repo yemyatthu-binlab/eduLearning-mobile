@@ -13,9 +13,11 @@ import { HStack } from "@/components/ui/hstack";
 import { AddIcon, RemoveIcon } from "@/components/ui/icon";
 import { Progress, ProgressFilledTrack } from "@/components/ui/progress";
 import { Text } from "@/components/ui/text";
+import { useGetCourseProgress } from "@/hooks/queries/course.queries";
+import { useAuthStore } from "@/store/authStore";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { memo } from "react";
+import React, { memo, useMemo } from "react";
 import { View } from "react-native";
 import SeparateLine from "../../Common/SeparateLine";
 
@@ -48,21 +50,39 @@ const ModuleCard = ({
   item,
   index,
   onClose,
+  courseId,
 }: {
   item: IModule;
   index: number;
+  courseId: string;
   onClose?: () => void;
 }) => {
   const router = useRouter();
+  const user = useAuthStore((state) => state.user);
+  const { data: courseProgress } = useGetCourseProgress({
+    courseId,
+    userId: user?.id || "",
+    enabled: !!courseId && !!user?.id,
+  });
 
   const handlePress = (screen: IScreen) => {
-    onClose && onClose();
+    onClose?.();
 
     router.push({
       pathname: "/screen/[id]",
-      params: { id: screen.id },
+      params: { id: screen.id, courseId },
     });
   };
+
+  const moduleProgress = useMemo(() => {
+    return courseProgress?.modules.find(
+      (module) => module.moduleId === item.id
+    );
+  }, [courseProgress, item.id]);
+
+  const progressPercent = Math.round(
+    (moduleProgress?.progressPercent || 0)
+  );
 
   return (
     <Accordion
@@ -98,7 +118,7 @@ const ModuleCard = ({
                   </View>
                   <HStack className="mt-2 items-center">
                     <Progress
-                      value={Math.round(item.course.progressPercent * 100)}
+                      value={progressPercent}
                       size="xs"
                       orientation="horizontal"
                       className="w-[88%]"
@@ -106,7 +126,7 @@ const ModuleCard = ({
                       <ProgressFilledTrack />
                     </Progress>
                     <Text size="sm" className="ml-2">
-                      {Math.round(item.course.progressPercent * 100)}%
+                      {progressPercent}%
                     </Text>
                   </HStack>
                 </View>
@@ -117,7 +137,6 @@ const ModuleCard = ({
         {item.screens && item.screens.length > 0 ? (
           item.screens.map((screen, index) => {
             const title = getScreenTitle(screen);
-            console.log("title::", title);
 
             return (
               <AccordionContent key={index}>

@@ -1,4 +1,8 @@
-import { SpringList, SpringListItem } from "@/api/types/modules";
+import {
+  IScreenNavProp,
+  SpringList,
+  SpringListItem,
+} from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import ThemeModal from "@/components/organisms/common/ThemeModal/ThemeModal";
 import { DrawerMenu } from "@/components/template";
@@ -6,7 +10,14 @@ import { Text } from "@/components/ui/text";
 import React, { useState } from "react";
 import { Image, Pressable, ScrollView, View } from "react-native";
 
-const SpringyListScreen = ({ screenData }: { screenData?: SpringList[] }) => {
+const SpringyListScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: {
+  screenData?: SpringList[];
+} & IScreenNavProp) => {
   const currentList = screenData?.[0];
   const [selectedItem, setSelectedItem] = useState<SpringListItem | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -66,7 +77,12 @@ const SpringyListScreen = ({ screenData }: { screenData?: SpringList[] }) => {
           </ThemeModal>
         )}
       </ScrollView>
-      <LessonBottomBar currentLessonid={7} disableShadow={true} />
+      <LessonBottomBar
+        onPressNext={onNext}
+        title={nextScreenTitle}
+        isLastScreen={isLastScreen}
+        disableShadow
+      />
     </DrawerMenu>
   );
 };

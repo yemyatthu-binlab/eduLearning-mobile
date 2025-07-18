@@ -9,6 +9,12 @@ export interface IModule {
   screens: IScreen[];
 }
 
+export interface IScreenNavProp {
+  onNext: () => void;
+  nextScreenTitle: string;
+  isLastScreen: boolean;
+}
+
 export interface ICourseInModules {
   id: string;
   title: string;

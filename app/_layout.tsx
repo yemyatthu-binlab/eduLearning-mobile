@@ -1,7 +1,10 @@
+// app/_layout.tsx
+
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { Spinner } from "@/components/ui/spinner";
-import { AuthProvider, useAuth } from "@/context/AuthContext";
 import "@/global.css";
+import { useVerifyToken } from "@/hooks/queries/auth.queries"; // Keep your verification hook
+import { useAuthStore } from "@/store/authStore"; // Import your new Zustand store
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack, useRouter, useSegments } from "expo-router";
@@ -19,12 +22,13 @@ const queryClient = new QueryClient();
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     Poppins: require("@/assets/fonts/Poppins-Regular.ttf"),
-    PoppinsMedium: require("@/assets/fonts/Poppins-Medium.ttf"),
-    PoppinsSemibold: require("@/assets/fonts/Poppins-SemiBold.ttf"),
-    PoppinsBold: require("@/assets/fonts/Poppins-Bold.ttf"),
-    Pyidaungsu: require("../assets/fonts/Pyidaungsu.ttf"),
-    "Pyidaungsu-Bold": require("../assets/fonts/Pyidaungsu-Bold.ttf"),
+    // ... other fonts
   });
+
+  // Rehydrate the store on app start
+  useEffect(() => {
+    useAuthStore.persist.rehydrate();
+  }, []);
 
   if (!fontsLoaded) {
     return null;
@@ -33,18 +37,39 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <GluestackUIProvider mode="light">
-        <AuthProvider>
-          <Layout />
-        </AuthProvider>
+        <Layout />
       </GluestackUIProvider>
     </QueryClientProvider>
   );
 }
 
 const Layout = () => {
-  const { user, isLoading } = useAuth();
+  // Get state and actions from the Zustand store
+  const { user, token, isLoading, signOut, revalidateUser, setIsLoading } =
+    useAuthStore();
+
   const segments = useSegments();
   const router = useRouter();
+
+  const { data: verifiedUserData, isError } = useVerifyToken({
+    enabled: !!token,
+  });
+
+  useEffect(() => {
+    if (token && verifiedUserData) {
+      if (verifiedUserData.success) {
+        revalidateUser(verifiedUserData.data);
+      } else {
+        signOut();
+      }
+      setIsLoading(false);
+    } else if (isError) {
+      signOut();
+      setIsLoading(false);
+    } else if (!token) {
+      setIsLoading(false);
+    }
+  }, [verifiedUserData, isError, token]);
 
   useEffect(() => {
     if (isLoading) {
