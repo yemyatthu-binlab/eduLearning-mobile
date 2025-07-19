@@ -1,5 +1,6 @@
 import {
   IScreen,
+  IScreenNavProp,
   MatchingQuizQuestion,
   Question,
   QuizScreen,
@@ -8,7 +9,6 @@ import { FooterAction } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -34,7 +34,7 @@ function shuffle<T>(array: T[]): T[] {
   return [...array].sort(() => Math.random() - 0.5);
 }
 
-const MatchingQuizScreen = ({ screen }: Props) => {
+const MatchingQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
   const quizScreen = screen.questions?.[0] as QuizScreen | undefined;
 
   const [quizzes, setQuizzes] = useState<TransformedQuiz[]>([]);
@@ -136,7 +136,7 @@ const MatchingQuizScreen = ({ screen }: Props) => {
       setLocked({});
       setSelectedLeft(null);
     } else {
-      router.push("/fill-blank");
+      onNext();
     }
   };
 

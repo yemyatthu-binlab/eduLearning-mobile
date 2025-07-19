@@ -24,6 +24,7 @@ const CourseDrawer = ({
 
   const {
     data,
+    isSuccess,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -67,10 +68,14 @@ const CourseDrawer = ({
         <DrawerHeader className="pt-14 pb-4 px-3 bg-white">
           <HeaderBar hasHomeIcon />
         </DrawerHeader>
-        <CourseInDrawerHeader
-          title={modules?.[0]?.course.title}
-          imageUrl={modules?.[0]?.course.imageUrl}
-        />
+
+        {isSuccess && modules.length > 0 && (
+          <CourseInDrawerHeader
+            title={modules?.[0]?.course.title}
+            imageUrl={modules?.[0]?.course.imageUrl}
+          />
+        )}
+
         <DrawerBody
           className="m-0 flex-1 bg-slate-100"
           showsVerticalScrollIndicator={false}
@@ -93,6 +98,38 @@ const CourseDrawer = ({
             showsVerticalScrollIndicator={false}
           />
         </DrawerBody>
+        {/* {isSuccess && modules.length > 0 ? (
+          <>
+            <CourseInDrawerHeader
+              title={modules?.[0]?.course.title}
+              imageUrl={modules?.[0]?.course.imageUrl}
+            />
+            <DrawerBody
+              className="m-0 flex-1 bg-slate-100"
+              showsVerticalScrollIndicator={false}
+            >
+              <FlashList
+                data={modules}
+                extraData={[]}
+                keyExtractor={(item) => item.id.toString()}
+                renderItem={renderItem}
+                onEndReached={handleLoadMore}
+                onEndReachedThreshold={0.2}
+                refreshing={isRefetching}
+                onRefresh={handleRefresh}
+                ListEmptyComponent={DataNotFound}
+                estimatedItemSize={100}
+                getItemType={(item) => {
+                  return item.id;
+                }}
+                contentContainerClassName="pt-2 pb-10"
+                showsVerticalScrollIndicator={false}
+              />
+            </DrawerBody>
+          </>
+        ) : (
+          <DataNotFound />
+        )} */}
       </DrawerContent>
     </Drawer>
   );

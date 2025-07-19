@@ -28,6 +28,7 @@ import SlideshowScreen from "../slideshowScreen";
 import SpringyListScreen from "../springyListScreen";
 import VideoScreen from "../videoScreen";
 import VocLessonScreen from "../vocLesson";
+import VocabLesson from "../vocabLesson";
 
 const ScreenPage = () => {
   // const navigation = useNavigation();
@@ -220,6 +221,12 @@ const ScreenPage = () => {
               />
             );
           case "VOCLESSONLIST":
+            return (
+              <VocabLesson
+                screenData={screenData.vocLessonList}
+                {...navigationProps}
+              />
+            );
           case "VOCLESSONPHOTO":
             return (
               <VocLessonScreen
@@ -256,13 +263,15 @@ const ScreenPage = () => {
               return <ImageChoiceScreen {...quizProps} {...navigationProps} />;
 
             if (questionType === "MATCHING")
-              return <MatchingQuizScreen {...quizProps} />;
+              return <MatchingQuizScreen {...quizProps} {...navigationProps} />;
             if (questionType === "REARRANGE")
-              return <RearrangeQuizScreen {...quizProps} />;
+              return (
+                <RearrangeQuizScreen {...quizProps} {...navigationProps} />
+              );
             return (
               <DrawerMenu>
                 <VStack className="flex-1 justify-center items-center">
-                  <Text>Unsupported quiz type: {questionType}</Text>
+                  <Text center>It's a little empty in here!</Text>
                 </VStack>
               </DrawerMenu>
             );

@@ -41,6 +41,7 @@ export interface IScreen {
   id: string;
   moduleId: string;
   type: ScreenType;
+  vocLessonList?: VocLessonList[];
   vocLessonPhoto?: VocLessonPhoto[];
   blank?: Blank[];
   accordion?: IAccordion[];
@@ -67,6 +68,23 @@ export interface IAccordionItem {
   accordionScreenId: number;
   title: string;
   desc: string;
+}
+
+export interface VocLessonList {
+  id: number;
+  screenId: string;
+  desc?: string;
+  title: string;
+  audioLink: string;
+  items: VocLessonListItem[];
+}
+
+export interface VocLessonListItem {
+  id: number;
+  vocLessonPhotoId: number;
+  english: string;
+  transliteration: string;
+  myanmar: string;
 }
 
 export interface VocLessonPhoto {

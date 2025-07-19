@@ -17,7 +17,11 @@ const CourseInDrawerHeader = ({
     <Card className="bg-primary-shade-1 rounded-2xl m-2 px-3 py-2">
       <HStack className="items-center">
         <Image
-          source={{ uri: imageUrl }}
+          source={
+            typeof imageUrl === "string"
+              ? { uri: imageUrl }
+              : require("@/assets/images/courses/course-img.png")
+          }
           className="w-16 h-16 rounded-lg"
           alt="courseImgOne"
         />

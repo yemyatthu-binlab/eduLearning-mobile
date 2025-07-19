@@ -1,5 +1,6 @@
 import {
   IScreen,
+  IScreenNavProp,
   Question,
   QuizScreen,
   RearrangeQuestion,
@@ -10,7 +11,6 @@ import { DrawerMenu } from "@/components/template";
 import { Card } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
-import { router } from "expo-router";
 import React, {
   useCallback,
   useEffect,
@@ -44,7 +44,7 @@ function shuffle<T>(array: T[]): T[] {
   return [...array].sort(() => Math.random() - 0.5);
 }
 
-const RearrangeQuizScreen = ({ screen }: Props) => {
+const RearrangeQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
   const quizScreen = screen.questions?.[0] as QuizScreen | undefined;
 
   const [quizzes, setQuizzes] = useState<TransformedQuiz[]>([]);
@@ -140,7 +140,7 @@ const RearrangeQuizScreen = ({ screen }: Props) => {
         setCurrentIndex((prev) => prev + 1);
         fadeAnim.setValue(0);
       } else {
-        router.push("/vocabLesson");
+        onNext();
       }
     } else {
       setSelectedWords([]);
@@ -263,6 +263,12 @@ const RearrangeQuizScreen = ({ screen }: Props) => {
         handleConfirm={handleConfirm}
         actionText={currentIndex + 1 < quizzes.length ? "Next" : "Finish"}
       />
+      {/* <FooterAction
+        currentIndex={currentIndex}
+        total={trueFalseQuestions.length}
+        disabled={selected === null}
+        handleConfirm={handleConfirm}
+      /> */}
       <ResultModal
         visible={modalVisible}
         isCorrect={isCorrect}
