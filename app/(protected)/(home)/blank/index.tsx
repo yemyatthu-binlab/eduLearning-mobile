@@ -43,7 +43,7 @@ const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
 
   return (
     <View style={[styles.imageContainer, imageStyle]}>
-      {true && (
+      {isLoading && (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: "#fafafa" }]}>
           <ActivityIndicator size="large" color="#cccccc" className="mt-12" />
         </View>
