@@ -61,64 +61,65 @@ const CourseDetailOverview = () => {
   );
   return (
     <DrawerMenu courseId={courseId}>
-      {isLoading && (
+      {isLoading ? (
         <View className="flex-1">
           <AppLoading />
         </View>
-      )}
-      <VStack className="flex-1">
-        <Image
-          source={
-            courseImageUrl
-              ? { uri: courseImageUrl }
-              : require("@/assets/images/courses/course-img.png")
-          }
-          className="h-48 w-full mb-5"
-          alt="courseImgOne"
-        />
-        <View className="flex-1 rounded-t-3xl shadow-sm bg-white -mt-10">
-          {modules.length > 0 && (
-            <VStack className="mx-8 mt-2">
-              <Text size="3xl" bold className="my-4 text-black">
-                {courseTitle}
-              </Text>
-              <View className="flex-row items-center mb-2">
-                <MaterialIcons name="menu-book" size={30} />
-                <Text size="lg" className="flex-1 ml-3">
-                  {modules.length} modules
+      ) : (
+        <VStack className="flex-1">
+          <Image
+            source={
+              courseImageUrl
+                ? { uri: courseImageUrl }
+                : require("@/assets/images/courses/course-img.png")
+            }
+            className="h-48 w-full mb-5"
+            alt="courseImgOne"
+          />
+          <View className="flex-1 rounded-t-3xl shadow-sm bg-white -mt-10">
+            {modules.length > 0 && (
+              <VStack className="mx-8 mt-2">
+                <Text size="3xl" bold className="my-4 text-black">
+                  {courseTitle}
                 </Text>
-              </View>
-              <SeparateLine />
-            </VStack>
-          )}
-          <View className="flex-1 bg-slate-200 mx-6 my-5 py-2 rounded-3xl">
-            <FlashList
-              data={modules}
-              extraData={[]}
-              keyExtractor={(item) => item.id.toString()}
-              renderItem={renderItem}
-              onEndReached={handleLoadMore}
-              onEndReachedThreshold={0.2}
-              refreshing={isRefetching}
-              onRefresh={handleRefresh}
-              ListHeaderComponent={() => {
-                return (
-                  <Text size="xl" bold className="mx-6 mt-2 mb-4">
-                    Course Content
+                <View className="flex-row items-center mb-2">
+                  <MaterialIcons name="menu-book" size={30} />
+                  <Text size="lg" className="flex-1 ml-3">
+                    {modules.length} modules
                   </Text>
-                );
-              }}
-              ListEmptyComponent={DataNotFound}
-              estimatedItemSize={100}
-              getItemType={(item) => {
-                return item.id;
-              }}
-              contentContainerClassName="pt-2 pb-2"
-              showsVerticalScrollIndicator={false}
-            />
+                </View>
+                <SeparateLine />
+              </VStack>
+            )}
+            <View className="flex-1 bg-slate-200 mx-6 my-5 py-2 rounded-3xl">
+              <FlashList
+                data={modules}
+                extraData={[]}
+                keyExtractor={(item) => item.id.toString()}
+                renderItem={renderItem}
+                onEndReached={handleLoadMore}
+                onEndReachedThreshold={0.2}
+                refreshing={isRefetching}
+                onRefresh={handleRefresh}
+                ListHeaderComponent={() => {
+                  return (
+                    <Text size="xl" bold className="mx-6 mt-2 mb-4">
+                      Course Content
+                    </Text>
+                  );
+                }}
+                ListEmptyComponent={DataNotFound}
+                estimatedItemSize={100}
+                getItemType={(item) => {
+                  return item.id;
+                }}
+                contentContainerClassName="pt-2 pb-2"
+                showsVerticalScrollIndicator={false}
+              />
+            </View>
           </View>
-        </View>
-      </VStack>
+        </VStack>
+      )}
     </DrawerMenu>
   );
 };

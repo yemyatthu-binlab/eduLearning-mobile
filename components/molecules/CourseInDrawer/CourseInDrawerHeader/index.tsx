@@ -6,12 +6,18 @@ import { VStack } from "@/components/ui/vstack";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
 
-const CourseInDrawerHeader = () => {
+const CourseInDrawerHeader = ({
+  title,
+  imageUrl,
+}: {
+  title: string;
+  imageUrl: string;
+}) => {
   return (
     <Card className="bg-primary-shade-1 rounded-2xl m-2 px-3 py-2">
       <HStack className="items-center">
         <Image
-          source={require("@/assets/images/courses/course-img.png")}
+          source={{ uri: imageUrl }}
           className="w-16 h-16 rounded-lg"
           alt="courseImgOne"
         />
@@ -23,7 +29,7 @@ const CourseInDrawerHeader = () => {
             </Text>
           </HStack>
           <Text semibold className="text-white">
-            Learn with US – English (New)
+            {title}
           </Text>
         </VStack>
       </HStack>

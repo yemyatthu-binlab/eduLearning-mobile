@@ -29,7 +29,7 @@ const CourseDrawer = ({
     isFetchingNextPage,
     isRefetching,
     refetch,
-  } = useGetInfiniteModules({ courseId});
+  } = useGetInfiniteModules({ courseId });
 
   const modules = data?.pages.flatMap((page) => page.data) || [];
 
@@ -67,7 +67,10 @@ const CourseDrawer = ({
         <DrawerHeader className="pt-14 pb-4 px-3 bg-white">
           <HeaderBar hasHomeIcon />
         </DrawerHeader>
-        <CourseInDrawerHeader />
+        <CourseInDrawerHeader
+          title={modules?.[0]?.course.title}
+          imageUrl={modules?.[0]?.course.imageUrl}
+        />
         <DrawerBody
           className="m-0 flex-1 bg-slate-100"
           showsVerticalScrollIndicator={false}
