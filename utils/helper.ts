@@ -24,4 +24,9 @@ const formatApiPath = (
   return `${prefix}/${endpoint}`.replace(/\/+/g, "/");
 };
 
-export { blurhash, formatApiPath, isIOS };
+const trimStr = (str: string, maxLength: number) => {
+  if (str.length <= maxLength) return str;
+  return str.slice(0, maxLength) + "...";
+};
+
+export { blurhash, formatApiPath, isIOS, trimStr };
