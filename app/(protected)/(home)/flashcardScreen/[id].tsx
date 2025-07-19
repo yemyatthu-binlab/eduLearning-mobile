@@ -70,15 +70,15 @@ const FlashCard = ({
             showsVerticalScrollIndicator={false}
           >
             <View>
-              <View className="pt-20 mx-8">
+              <View className="pt-20 bg-white px-8">
                 <Text bold size="3xl">
                   {currentDeck?.title || "Flashcard"}
                 </Text>
-                <Text className="pt-3">{currentDeck?.desc || ""}</Text>
+                <Text className="pt-3 mb-4">{currentDeck?.desc || ""}</Text>
               </View>
               <View className="items-center mt-16">
                 {isLessonFinish ? (
-                  <View className="items-center justify-center mx-5 py-10 px-12 rounded-2xl bg-white">
+                  <View className="items-center justify-center mx-5 py-10 px-12 mb-10 rounded-2xl bg-white">
                     <Text bold size="3xl" className="text-center">
                       All done! 🎉
                     </Text>

@@ -81,7 +81,7 @@ const VocLessonScreen = ({
   return (
     <DrawerMenu>
       <View className="flex-1 bg-slate-50">
-        <View className="pt-20">
+        <View className="pt-20 bg-white">
           <TouchableOpacity
             onPress={handlePlayPause}
             className="absolute z-10 top-[58] right-6 p-2 rounded-lg"
@@ -101,9 +101,9 @@ const VocLessonScreen = ({
             <Text bold size="3xl">
               {lesson?.title}
             </Text>
-            {/* <Text className="pt-3 font-pyidaungsu">
+            <Text className="pt-3 font-pyidaungsu">
              {lesson?.desc}
-            </Text> */}
+            </Text>
           </View>
         </View>
         <View className="flex-1 justify-between pb-4">

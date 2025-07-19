@@ -71,6 +71,7 @@ export interface IAccordionItem {
 export interface VocLessonPhoto {
   id: number;
   screenId: string;
+  desc?: string;
   title: string;
   audioLink: string;
   items: VocLessonPhotoItem[];
