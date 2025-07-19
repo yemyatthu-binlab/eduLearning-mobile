@@ -20,8 +20,6 @@ export const useTrackProgress = () => {
             return oldData;
           }
 
-          console.log("oldData::", oldData);
-
           const updatedModules = oldData.modules.map((module) => {
             if (module.moduleId === moduleId) {
               return {

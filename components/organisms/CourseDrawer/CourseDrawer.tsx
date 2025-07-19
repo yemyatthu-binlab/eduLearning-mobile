@@ -32,7 +32,6 @@ const CourseDrawer = ({
   } = useGetInfiniteModules({ courseId});
 
   const modules = data?.pages.flatMap((page) => page.data) || [];
-  console.log("modules:::", data,courseId);
 
   const handleLoadMore = () => {
     if (hasNextPage && !isFetchingNextPage) {

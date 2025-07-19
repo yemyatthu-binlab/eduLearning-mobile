@@ -15,6 +15,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useMemo } from "react";
 import { BackHandler, View } from "react-native";
+import BlankScreen from "../blank";
 import CoverScreen from "../coverScreen/[id]";
 import FlashCard from "../flashcardScreen/[id]";
 import SlideshowScreen from "../slideshowScreen";
@@ -101,8 +102,6 @@ const ScreenPage = () => {
     if (isLastScreen) {
       router.replace("/(protected)/(home)");
     } else if (nextScreen) {
-      console.log("nextScreen::", nextScreen);
-
       router.replace({
         pathname: `/screen/[id]`,
         params: { id: nextScreen.id, courseId },
@@ -216,6 +215,11 @@ const ScreenPage = () => {
           case "VIDEO":
             return (
               <VideoScreen screenData={screenData.video} {...navigationProps} />
+            );
+
+          case "BLANK":
+            return (
+              <BlankScreen screenData={screenData.blank} {...navigationProps} />
             );
           case "QUIZ":
             const questionType =

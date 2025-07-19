@@ -1,36 +1,138 @@
+import { Blank, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
-import React from "react";
-import { Image, View } from "react-native";
+import React, { useMemo, useState } from "react";
+import {
+  ActivityIndicator,
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from "react-native";
+import RenderHTML, { TNode } from "react-native-render-html";
 
-const BlankScreen = () => {
+const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
+  const { width } = useWindowDimensions();
+  const [isLoading, setIsLoading] = useState(true);
+
+  const imageProps = tnode.attributes;
+
+  const imageStyle = useMemo(() => {
+    const style: { width?: number; height?: number; aspectRatio?: number } = {};
+    const htmlStyles = imageProps.style || "";
+
+    const widthMatch = htmlStyles.match(/width:\s*(\d+)px/);
+    const heightMatch = htmlStyles.match(/height:\s*(\d+)px/);
+
+    const parsedWidth = widthMatch ? parseInt(widthMatch[1], 10) : null;
+    const parsedHeight = heightMatch ? parseInt(heightMatch[1], 10) : null;
+
+    if (parsedWidth) {
+      style.width = Math.min(parsedWidth, width - 32);
+    }
+
+    if (parsedHeight) {
+      style.height = parsedHeight;
+    } else if (style.width) {
+      style.aspectRatio = 16 / 9;
+    }
+
+    return style;
+  }, [imageProps.style, width]);
+
+  return (
+    <View style={[styles.imageContainer, imageStyle]}>
+      {true && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: "#fafafa" }]}>
+          <ActivityIndicator size="large" color="#cccccc" className="mt-12" />
+        </View>
+      )}
+      {/* <Image
+        source={{ uri: imageProps.src }}
+        style={styles.image}
+        onLoad={() => setIsLoading(false)}
+        resizeMode="contain"
+      /> */}
+    </View>
+  );
+};
+
+const BlankScreen = ({
+  screenData,
+  onNext,
+  nextScreenTitle,
+  isLastScreen,
+}: { screenData: Blank[] } & IScreenNavProp) => {
+  const { width } = useWindowDimensions();
+  const screenContent = screenData[0];
+
+  const renderers = {
+    img: CustomImageRenderer,
+  };
+
+  if (!screenContent) {
+    return (
+      <DrawerMenu>
+        <View className="flex-1 justify-center items-center">
+          <Text>Loading content...</Text>
+        </View>
+      </DrawerMenu>
+    );
+  }
+
+  const source = {
+    html: screenContent.desc,
+  };
+
   return (
     <DrawerMenu>
-      <View className="flex-1 pt-20">
-        <View className="mx-8 mb-6">
-          <Text bold size="3xl">
-            Blank Screen
+      <View className="flex-1">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text bold size="3xl" className="mb-4">
+            {screenContent.title}
           </Text>
 
-          <Text className="pt-3 font-pyidaungsu">
-            Day 1 ကို လေ့လာလို့ပြီးဆုံးပါပြီ။ 👏👏👏 လေ့ကျင့်ခန်း ဖြေဆိုရင်း
-            မေ့တာတွေ၊ မှားတာတွေ ရှိသေးရင် နောက်တစ်ခေါက်ပြန်လည်လေ့ကျင့်ဖို့
-            တိုက်တွန်းပါရစေ။ တဖြည်းဖြည်း သင်ခန်းစာတွေက ခက်လာမှာမို့
-            တစ်ရက်ချင်းစီကို သေချာ ပိုင်နိုင်အောင်လေ့ကျင့် ထားဖို့လိုပါမယ်။ 🧑🏻‍💻🧑🏻‍💻
-            မနက်ဖြန်မှာ Day 3 ကို ဆက်လက်လေ့လာကြပါမယ်။ 💪💪💪
-          </Text>
-          <Image
-            source={{
-              uri: "https://static.coassemble.com/uploads/unit/266018/tile/3965406/873dee1dde8de22d20b6ac84125140779cd4e40c.jpeg",
-            }}
-            className="w-full h-[350] rounded-xl mt-5"
+          <RenderHTML
+            contentWidth={width}
+            source={source}
+            renderers={renderers}
           />
-        </View>
+        </ScrollView>
+
+        <LessonBottomBar
+          onPressNext={onNext}
+          title={nextScreenTitle}
+          isLastScreen={isLastScreen}
+          disableShadow
+        />
       </View>
-      <LessonBottomBar currentLessonid={1} disableShadow />
     </DrawerMenu>
   );
 };
+
+const styles = StyleSheet.create({
+  scrollContent: {
+    paddingTop: 80,
+    paddingHorizontal: 32,
+    paddingBottom: 24,
+  },
+  imageContainer: {
+    backgroundColor: "#fff",
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+    marginTop: 30,
+    marginBottom: 30,
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+  },
+});
 
 export default BlankScreen;
