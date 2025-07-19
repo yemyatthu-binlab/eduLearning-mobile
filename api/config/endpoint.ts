@@ -1,4 +1,4 @@
-export const API_URL = "http://192.168.100.117:8000/api/v1";
+export const API_URL = "http://152.42.223.109/api/v1";
 
 const courses_api = "courses";
 const modules_api = "modules";

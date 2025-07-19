@@ -4,7 +4,7 @@ import axios from "axios";
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 const api = axios.create({
-  baseURL: `${API_URL}/api`,
+  baseURL: `http://152.42.223.109/api`,
   headers: {
     "Content-Type": "application/json",
   },
