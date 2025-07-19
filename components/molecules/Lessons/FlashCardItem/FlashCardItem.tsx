@@ -192,8 +192,11 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
 
         <View className="flex-row items-center justify-center mb-5">
           <Pressable
-            className="bg-[#E2E8F0] py-3 px-5 rounded-2xl mr-3"
+            className={`bg-[#E2E8F0] py-3 px-5 rounded-2xl mr-3 ${
+              index == total - 1 && "opacity-10"
+            }`}
             onPress={handleTryLater}
+            disabled={index == total - 1}
           >
             <Text size="lg" style={{ color: "#000" }}>
               Try Later

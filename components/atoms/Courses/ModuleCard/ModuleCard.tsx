@@ -19,7 +19,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { memo, useMemo } from "react";
 import { View } from "react-native";
-import SeparateLine from "../../Common/SeparateLine";
+import colors from "tailwindcss/colors";
 
 export const getScreenTitle = (screen: IScreen): string => {
   switch (screen.type) {
@@ -130,10 +130,10 @@ const ModuleCard = ({
                   </View>
                   <HStack className="mt-2 items-center">
                     <Progress
-                      value={progressPercent}
-                      size="xs"
+                      value={progressPercent == 0 ? 2 : progressPercent}
+                      size="sm"
                       orientation="horizontal"
-                      className="w-[88%]"
+                      className="w-[88%] rounded-md"
                     >
                       <ProgressFilledTrack />
                     </Progress>
@@ -154,22 +154,32 @@ const ModuleCard = ({
 
             return (
               <AccordionContent key={screenIndex}>
-                <View className="flex-row items-center justify-between pr-4">
+                <View className="flex-row items-center my-3 justify-between pr-4">
                   <View className="flex-1">
-                    <AccordionContentText onPress={() => handlePress(screen)}>
+                    <AccordionContentText
+                      onPress={() => handlePress(screen)}
+                      className="active:opacity-75"
+                    >
                       {title ?? ""}
                     </AccordionContentText>
                   </View>
-                  {isCompleted && (
+                  {isCompleted ? (
                     <MaterialIcons
                       name="check-circle"
                       size={20}
-                      color="#22C55E"
+                      color={colors.green[500]}
+                      className="ml-2"
+                    />
+                  ) : (
+                    <MaterialIcons
+                      name="radio-button-unchecked"
+                      size={20}
+                      color={colors.gray[400]}
                       className="ml-2"
                     />
                   )}
                 </View>
-                <SeparateLine />
+                {/* <SeparateLine /> */}
               </AccordionContent>
             );
           })

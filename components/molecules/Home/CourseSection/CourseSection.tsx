@@ -48,7 +48,9 @@ const CourseSection = () => {
       <CourseCard
         id={item.course.id}
         title={item.course.title}
-        imageUrl={item.course.imageUrl}
+        imageUrl={item.course.imageUrl as string}
+        description={""}
+        progress={item.progressPercent}
       />
     ),
     []

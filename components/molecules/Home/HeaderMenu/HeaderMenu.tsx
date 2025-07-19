@@ -17,6 +17,7 @@ import { View } from "react-native";
 const HeaderMenu = () => {
   const menuRef = React.useRef(null);
   const { signOut } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
 
   return (
     <View>
@@ -32,7 +33,13 @@ const HeaderMenu = () => {
               variant="solid"
               className="rounded-full  w-[40] h-[40]"
             >
-              <LetterAvatar name="Test User" />
+              <LetterAvatar
+                name={
+                  user?.name.toUpperCase() ||
+                  user?.username.toUpperCase() ||
+                  "User"
+                }
+              />
             </Button>
           );
         }}
@@ -41,14 +48,18 @@ const HeaderMenu = () => {
         <MenuItem key="Add account" disabled textValue="Add account">
           <View>
             <LetterAvatar
-              name="Test User"
+              name={
+                user?.name.toUpperCase() ||
+                user?.username.toUpperCase() ||
+                "User"
+              }
               customClassName="w-[50] h-[50] mb-4"
             />
             <Text bold size="lg">
-              Testing 011
+              {user?.name || user?.username}
             </Text>
             <Text size="sm" className="mt-[2]">
-              Testing 011
+              {user?.name}
             </Text>
           </View>
         </MenuItem>
@@ -112,7 +123,7 @@ const HeaderMenu = () => {
           </MenuItemLabel>
         </MenuItem>
         <MenuSeparator />
-        <MenuItem
+        {/* <MenuItem
           key="EditProfile"
           textValue="EditProfile"
           onPress={() => {
@@ -134,7 +145,7 @@ const HeaderMenu = () => {
           <MenuItemLabel size="sm" className="text-gray-500">
             Change password
           </MenuItemLabel>
-        </MenuItem>
+        </MenuItem> */}
         <MenuItem key="Logout" textValue="logout">
           <Icon
             as={() => (

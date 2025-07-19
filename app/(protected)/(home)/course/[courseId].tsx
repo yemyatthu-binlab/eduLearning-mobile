@@ -62,11 +62,11 @@ const CourseDetailOverview = () => {
   return (
     <DrawerMenu courseId={courseId}>
       {isLoading ? (
-        <View className="flex-1">
+        <View className="flex-1 ">
           <AppLoading />
         </View>
       ) : (
-        <VStack className="flex-1">
+        <VStack className="flex-1 bg-[#fafafa]">
           <Image
             source={
               courseImageUrl
@@ -76,7 +76,7 @@ const CourseDetailOverview = () => {
             className="h-48 w-full mb-5"
             alt="courseImgOne"
           />
-          <View className="flex-1 rounded-t-3xl shadow-sm bg-white -mt-10">
+          <View className="flex-1 rounded-t-3xl shadow-sm bg-[#fafafa] -mt-10">
             {modules.length > 0 && (
               <VStack className="mx-8 mt-2">
                 <Text size="3xl" bold className="my-4 text-black">
@@ -91,7 +91,7 @@ const CourseDetailOverview = () => {
                 <SeparateLine />
               </VStack>
             )}
-            <View className="flex-1 bg-slate-200 mx-6 my-5 py-2 rounded-3xl">
+            <View className="flex-1  mx-1 my-5 py-2 rounded-3xl">
               <FlashList
                 data={modules}
                 extraData={[]}
