@@ -12,7 +12,11 @@ import {
 } from "react-native";
 import Pdf from "react-native-pdf";
 
-
+function transformUrl(url: string): string {
+  const [region, ...rest] = url.split("/");
+  const bucket = rest.shift(); // "edu-learning"
+  return `https://${bucket}.${region}/${rest.join("/")}`;
+}
 
 const DocumentScreen = ({
   screenData,
@@ -24,7 +28,7 @@ const DocumentScreen = ({
 } & IScreenNavProp) => {
   const { id } = useLocalSearchParams();
   const { width } = useWindowDimensions();
-  const lesson = screenData?.[0]
+  const lesson = screenData?.[0];
 
   if (!screenData) {
     return (
@@ -34,8 +38,16 @@ const DocumentScreen = ({
     );
   }
 
+  const originalUrl =
+    "sgp1.digitaloceanspaces.com/edu-learning/production/screens/1751709211477-418709482.pdf";
+  const transformedUrl = transformUrl(originalUrl);
+
+  const uri = lesson?.filePath.includes("https")
+    ? lesson?.filePath
+    : transformedUrl;
+
   const source = {
-    uri: lesson?.filePath,
+    uri: uri,
     cache: true,
   };
 

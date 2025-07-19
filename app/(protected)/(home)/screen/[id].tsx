@@ -9,6 +9,7 @@ import { CourseContext } from "@/context/CourseContext";
 import { useTrackProgress } from "@/hooks/mutation/course.mutation";
 import AccordionScreen from "@/screens/AccordionScreen";
 import FillInBlank from "@/screens/PopQuiz/FillBlankScreen";
+import ImageChoiceScreen from "@/screens/PopQuiz/ImageChoiceScreen";
 import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
 import MultipleChoiceScreen from "@/screens/PopQuiz/MultipleChoiceScreen";
 import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
@@ -250,6 +251,10 @@ const ScreenPage = () => {
 
             if (questionType === "FILL_IN_THE_BLANK")
               return <FillInBlank {...quizProps} {...navigationProps} />;
+
+            if (questionType === "IMAGE_CHOICE")
+              return <ImageChoiceScreen {...quizProps} {...navigationProps} />;
+
             if (questionType === "MATCHING")
               return <MatchingQuizScreen {...quizProps} />;
             if (questionType === "REARRANGE")

@@ -193,7 +193,7 @@ export interface Question {
   sorting: number;
   trueFalseQuestion?: ITrueFalseQuestion;
   multipleChoiceQuestion?: IMultipleChoiceQuestion;
-  imageChoiceQuestion?: any;
+  imageChoiceQuestion?: IImageChoiceQuestion;
   fillInTheBlankQuestion?: IFillInTheBlankQuestion;
   matchingQuizQuestion?: MatchingQuizQuestion;
   rearrangeQuestion?: RearrangeQuestion;
@@ -211,6 +211,18 @@ export interface ITrueFalseQuestion {
   questionId: string;
   title: string;
   isCorrect: boolean;
+}
+
+export interface IImageChoiceOption {
+  isCorrect: boolean;
+  imageUrl: string;
+}
+
+export interface IImageChoiceQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  options: IImageChoiceOption[];
 }
 
 export interface IMultipleChoiceOption {
