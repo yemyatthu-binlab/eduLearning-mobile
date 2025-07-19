@@ -1,3 +1,10 @@
+import {
+  IFillInTheBlankQuestion,
+  IScreen,
+  IScreenNavProp,
+  Question,
+  QuizScreen,
+} from "@/api/types/modules";
 import { ResultModal } from "@/components/molecules";
 import { FooterAction } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
@@ -5,7 +12,6 @@ import { Input, InputField } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
 import clsx from "clsx";
-import { router } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -15,26 +21,15 @@ import {
   View,
 } from "react-native";
 
-const questions = [
-  {
-    id: 1,
-    type: "short",
-    title: "short answer",
-    subtitle: "Fill blank",
-    question: "She ___ going to the market when it started to rain.",
-    correctAnswer: "was",
-  },
-  {
-    id: 2,
-    type: "short",
-    title: "short answer",
-    subtitle: "Fill blank",
-    question: "They ___ playing football when we arrived.",
-    correctAnswer: "were",
-  },
-];
+type FillInBlankScreenProps = {
+  screen: IScreen;
+};
+const FillInBlank = ({
+  screen,
+  onNext,
+}: FillInBlankScreenProps & IScreenNavProp) => {
+  const quizScreen = screen.questions?.[0] as QuizScreen | undefined;
 
-const FillInBlank = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
@@ -42,7 +37,23 @@ const FillInBlank = () => {
   const [isCorrect, setIsCorrect] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
-  const currentQuestion = questions[currentIndex];
+  if (!quizScreen) {
+    return (
+      <DrawerMenu>
+        <VStack className="p-4">
+          <Text>No quiz data found.</Text>
+        </VStack>
+      </DrawerMenu>
+    );
+  }
+
+  const fillBlankQuestions = quizScreen.questions.filter(
+    (q: Question) => q.fillInTheBlankQuestion != null
+  );
+
+  const currentQuestionObj = fillBlankQuestions[currentIndex];
+  const fbq =
+    currentQuestionObj?.fillInTheBlankQuestion as IFillInTheBlankQuestion;
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -57,22 +68,22 @@ const FillInBlank = () => {
     if (!answer) return;
     const trimmed = answer.trim().toLowerCase();
 
-    setIsCorrect(trimmed === currentQuestion.correctAnswer.toLowerCase());
+    setIsCorrect(trimmed === fbq.correctAnswer.toLowerCase());
     setModalVisible(true);
-  }, [answer, currentQuestion.correctAnswer]);
+  }, [answer, fbq.correctAnswer]);
 
   const handleModalAction = useCallback(() => {
     if (isCorrect) {
-      if (currentIndex + 1 < questions.length) {
+      if (currentIndex + 1 < fillBlankQuestions.length) {
         setAnswer("");
         setCurrentIndex(currentIndex + 1);
         fadeAnim.setValue(0);
       } else {
-        router.push("/rearrange");
+        onNext?.();
       }
     }
     setModalVisible(false);
-  }, [isCorrect, currentIndex, questions.length, fadeAnim]);
+  }, [isCorrect, currentIndex, fillBlankQuestions.length, fadeAnim]);
 
   return (
     <DrawerMenu>
@@ -99,15 +110,17 @@ const FillInBlank = () => {
           >
             <VStack className="px-6 pt-20 flex-1">
               <Text bold size="2xl">
-                {currentQuestion.title}
+                {quizScreen.title}
               </Text>
-              <Text size="md" className="text-gray-700 my-2">
-                {currentQuestion.subtitle}
-              </Text>
+              {!!quizScreen.desc && (
+                <Text medium className="text-gray-500 my-2">
+                  {quizScreen.desc}
+                </Text>
+              )}
 
               <View className="bg-slate-100 mt-10 p-5 rounded-2xl">
                 <Text medium size="lg" className="mb-6">
-                  {currentQuestion.question}
+                  {fbq.title}
                 </Text>
                 <Input
                   size="xl"
@@ -129,8 +142,7 @@ const FillInBlank = () => {
             </VStack>
             <FooterAction
               currentIndex={currentIndex}
-              total={questions.length}
-              answer={answer}
+              total={fillBlankQuestions.length}
               disabled={!answer}
               handleConfirm={handleConfirm}
             />
@@ -141,7 +153,7 @@ const FillInBlank = () => {
       <ResultModal
         visible={modalVisible}
         isCorrect={isCorrect}
-        isLast={currentIndex + 1 === questions.length}
+        isLast={currentIndex + 1 === fillBlankQuestions.length}
         onClose={handleModalAction}
       />
     </DrawerMenu>

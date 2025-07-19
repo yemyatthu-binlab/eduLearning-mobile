@@ -8,7 +8,6 @@ export default function HomeLayout() {
       <Stack.Screen name="accordian/[id]" />
       <Stack.Screen name="blank/index" />
       <Stack.Screen name="multiple-choice/index" />
-      <Stack.Screen name="fill-blank/index" />
       <Stack.Screen name="multiple-choice-image/index" />
       <Stack.Screen name="matching-quiz/index" />
       <Stack.Screen name="rearrange/index" />
