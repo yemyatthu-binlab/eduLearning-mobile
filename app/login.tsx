@@ -157,7 +157,7 @@ const LoginScreen = () => {
             {isPending ? (
               <Spinner color="white" />
             ) : (
-              <ButtonText size="lg" className="text-center font-bold">
+              <ButtonText size="lg" className="text-center">
                 Sign In
               </ButtonText>
             )}

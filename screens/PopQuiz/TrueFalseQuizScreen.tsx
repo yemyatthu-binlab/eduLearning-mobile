@@ -1,5 +1,6 @@
 import {
   IScreen,
+  IScreenNavProp,
   ITrueFalseQuestion,
   Question,
   QuizScreen,
@@ -16,7 +17,10 @@ type TrueFalseQuizScreenProps = {
   screen: IScreen;
 };
 
-const TrueFalseQuizScreen = ({ screen }: TrueFalseQuizScreenProps) => {
+const TrueFalseQuizScreen = ({
+  screen,
+  onNext,
+}: TrueFalseQuizScreenProps & IScreenNavProp) => {
   const quizScreen = screen.questions?.[0] as QuizScreen | undefined;
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -69,7 +73,7 @@ const TrueFalseQuizScreen = ({ screen }: TrueFalseQuizScreenProps) => {
         setCurrentIndex(currentIndex + 1);
         setSelected(null);
       } else {
-        // router.push("/some-other-screen");
+        onNext();
       }
     }
     setModalVisible(false);

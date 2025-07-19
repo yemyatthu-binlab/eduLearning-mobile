@@ -8,7 +8,7 @@ import {
   ScrollView,
   StyleSheet,
   View,
-  useWindowDimensions
+  useWindowDimensions,
 } from "react-native";
 import RenderHTML, { TNode } from "react-native-render-html";
 

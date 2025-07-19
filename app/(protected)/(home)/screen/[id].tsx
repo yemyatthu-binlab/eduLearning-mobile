@@ -8,7 +8,9 @@ import { VStack } from "@/components/ui/vstack";
 import { CourseContext } from "@/context/CourseContext";
 import { useTrackProgress } from "@/hooks/mutation/course.mutation";
 import AccordionScreen from "@/screens/AccordionScreen";
+import FillInBlank from "@/screens/PopQuiz/FillBlankScreen";
 import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
+import MultipleChoiceScreen from "@/screens/PopQuiz/MultipleChoiceScreen";
 import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useAuthStore } from "@/store/authStore";
@@ -238,7 +240,16 @@ const ScreenPage = () => {
               screenData.questions?.[0]?.questions?.[0]?.type;
             const quizProps = { screen: screenData, ...navigationProps };
             if (questionType === "TRUE_FALSE")
-              return <TrueFalseQuizScreen {...quizProps} />;
+              return (
+                <TrueFalseQuizScreen {...quizProps} {...navigationProps} />
+              );
+            if (questionType === "MULTIPLE_CHOICE")
+              return (
+                <MultipleChoiceScreen {...quizProps} {...navigationProps} />
+              );
+
+            if (questionType === "FILL_IN_THE_BLANK")
+              return <FillInBlank {...quizProps} {...navigationProps} />;
             if (questionType === "MATCHING")
               return <MatchingQuizScreen {...quizProps} />;
             if (questionType === "REARRANGE")

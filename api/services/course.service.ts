@@ -9,14 +9,16 @@ export const courseService = {
   all: async ({
     pageParam = 1,
     limit = 10,
+    userId,
   }: {
     pageParam?: number;
     limit?: number;
+    userId: string;
   }) => {
     const response = await httpClient.get<IGenericPaginatedResponse<ICourse>>(
       `${courses_api}`,
       {
-        params: { page: pageParam, limit },
+        params: { userId, page: pageParam, limit },
       }
     );
     return response.data;

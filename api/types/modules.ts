@@ -192,11 +192,18 @@ export interface Question {
   type: string;
   sorting: number;
   trueFalseQuestion?: ITrueFalseQuestion;
-  multipleChoiceQuestion?: any;
+  multipleChoiceQuestion?: IMultipleChoiceQuestion;
   imageChoiceQuestion?: any;
-  fillInTheBlankQuestion?: any;
+  fillInTheBlankQuestion?: IFillInTheBlankQuestion;
   matchingQuizQuestion?: MatchingQuizQuestion;
   rearrangeQuestion?: RearrangeQuestion;
+}
+
+export interface IFillInTheBlankQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  correctAnswer: string;
 }
 
 export interface ITrueFalseQuestion {
@@ -204,6 +211,18 @@ export interface ITrueFalseQuestion {
   questionId: string;
   title: string;
   isCorrect: boolean;
+}
+
+export interface IMultipleChoiceOption {
+  isCorrect: boolean;
+  optionText: string;
+}
+
+export interface IMultipleChoiceQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  options: IMultipleChoiceOption[];
 }
 
 export interface MatchingQuizQuestion {

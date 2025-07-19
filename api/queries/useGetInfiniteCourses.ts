@@ -6,11 +6,11 @@ import { ICourse } from "../types/courses";
 
 const limit = 5;
 
-const useGetInfiniteCourses = () => {
+const useGetInfiniteCourses = ({ userId }: { userId: string }) => {
   return useInfiniteQuery<IGenericPaginatedResponse<ICourse>>({
     queryKey: [GET_INFINITE_COURSES_QUERY_KEY],
     queryFn: async ({ pageParam }) =>
-      courseService.all({ pageParam: pageParam as number, limit }),
+      courseService.all({ userId, pageParam: pageParam as number, limit }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       const currentPage = lastPage.pagination.page;
