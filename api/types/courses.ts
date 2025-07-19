@@ -1,9 +1,18 @@
 import { ImageSourcePropType } from "react-native";
 
 export interface ICourse {
-  id: string;
-  title: string;
-  imageUrl: string | ImageSourcePropType;
+  userId: number;
+  courseId: string;
+  progressPercent: number;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  course: {
+    id: string;
+    title: string;
+    imageUrl: string | ImageSourcePropType;
+  };
+
   // progressPercent: number;
   // userId: string | null;
   // adminUserId: number;

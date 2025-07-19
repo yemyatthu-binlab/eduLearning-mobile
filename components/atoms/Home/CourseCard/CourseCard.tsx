@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import React, { memo } from "react";
 import { Pressable } from "react-native";
 
-const CourseCard = ({ id, title, imageUrl }: ICourse) => {
+const CourseCard = ({ id, title, imageUrl }: ICourse["course"]) => {
   const imageSourse =
     typeof imageUrl === "string"
       ? { uri: imageUrl }

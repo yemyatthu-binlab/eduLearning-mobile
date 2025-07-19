@@ -5,6 +5,7 @@ import { Text } from "@/components/ui/text";
 import React, { useMemo, useState } from "react";
 import {
   ActivityIndicator,
+  Image,
   ScrollView,
   StyleSheet,
   View,
@@ -48,12 +49,12 @@ const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
           <ActivityIndicator size="large" color="#cccccc" className="mt-12" />
         </View>
       )}
-      {/* <Image
+      <Image
         source={{ uri: imageProps.src }}
         style={styles.image}
         onLoad={() => setIsLoading(false)}
         resizeMode="contain"
-      /> */}
+      />
     </View>
   );
 };

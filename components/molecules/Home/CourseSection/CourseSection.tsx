@@ -5,6 +5,7 @@ import DateSelector from "@/components/atoms/Home/DateSelector/DateSelector";
 import { Text } from "@/components/ui/text";
 import { GET_INFINITE_COURSES_QUERY_KEY } from "@/constants/queryKeys";
 import { DashboardIcon, PresentationSortIcon } from "@/icon/Home/home.icon";
+import { useAuthStore } from "@/store/authStore";
 import { useQueryClient } from "@tanstack/react-query";
 import React, { useCallback } from "react";
 import { FlatList, Pressable, View } from "react-native";
@@ -12,6 +13,8 @@ import colors from "tailwindcss/colors";
 
 const CourseSection = () => {
   const queryClient = useQueryClient();
+
+  const user = useAuthStore((state) => state.user);
 
   const {
     data,
@@ -21,7 +24,7 @@ const CourseSection = () => {
     isLoading,
     isRefetching,
     refetch,
-  } = useGetInfiniteCourses();
+  } = useGetInfiniteCourses({ userId: user?.id || "" });
 
   const courses = data?.pages.flatMap((page) => page.data) || [];
 
@@ -42,7 +45,11 @@ const CourseSection = () => {
 
   const renderItem = useCallback(
     ({ item }: { item: ICourse }) => (
-      <CourseCard id={item.id} title={item.title} imageUrl={item.imageUrl} />
+      <CourseCard
+        id={item.course.id}
+        title={item.course.title}
+        imageUrl={item.course.imageUrl}
+      />
     ),
     []
   );
@@ -71,7 +78,7 @@ const CourseSection = () => {
       ) : (
         <FlatList
           data={courses}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.course.id}
           showsVerticalScrollIndicator={false}
           renderItem={renderItem}
           onEndReached={handleLoadMore}
