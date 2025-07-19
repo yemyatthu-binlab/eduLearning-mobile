@@ -12,9 +12,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Text } from "@/components/ui/text";
+import { PlayIcon } from "@/icon/Home/home.icon";
 import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { View } from "react-native";
+import { useAudioPlayer } from "expo-audio";
+import React, { useState } from "react";
+import { ScrollView, TouchableOpacity, View } from "react-native";
+import colors from "tailwindcss/colors";
 
 interface AccordionScreenProps {
   screenData?: IAccordion[];
@@ -25,6 +28,10 @@ const AccordianScreen = ({
   nextScreenTitle,
   isLastScreen,
 }: AccordionScreenProps & IScreenNavProp) => {
+  const lesson = screenData?.[0];
+  const player = useAudioPlayer(lesson?.audioLink);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(true);
+
   const renderPlusIcon = () => {
     return (
       <View className="bg-blue-500 rounded-full p-2 mr-2">
@@ -40,11 +47,36 @@ const AccordianScreen = ({
       </View>
     );
   };
+
+  const handlePlayPause = () => {
+    if (!player) return;
+
+    const isPlaying = !isAudioPlaying;
+    setIsAudioPlaying(isPlaying);
+    if (Math.floor(player.currentTime) === Math.floor(player.duration)) {
+      player.seekTo(0);
+    }
+    isPlaying ? player.play() : player.pause();
+  };
   return (
     <DrawerMenu>
-      <>
-        <View className="flex-1 pt-20">
-          <View className="px-8 pb-14 bg-white">
+      <View className="flex-1 bg-slate-100">
+        <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+          <View className="px-8 pt-20  pb-14 bg-white relative">
+            <TouchableOpacity
+              onPress={handlePlayPause}
+              className="absolute right-6 mt-8 p-2 rounded-lg"
+            >
+              {isAudioPlaying ? (
+                <Ionicons
+                  name="pause-outline"
+                  size={22}
+                  color={colors.blue[500]}
+                />
+              ) : (
+                <PlayIcon width={25} height={25} fill={colors.slate[500]} />
+              )}
+            </TouchableOpacity>
             <Text bold size="3xl">
               {screenData?.[0]?.title || "Accordion Screen"}
             </Text>
@@ -93,14 +125,14 @@ const AccordianScreen = ({
               })}
             </Accordion>
           </View>
-        </View>
+        </ScrollView>
         <LessonBottomBar
           onPressNext={onNext}
           title={nextScreenTitle}
           isLastScreen={isLastScreen}
           disableShadow
         />
-      </>
+      </View>
     </DrawerMenu>
   );
 };

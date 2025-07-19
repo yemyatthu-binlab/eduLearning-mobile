@@ -3,8 +3,8 @@ import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBot
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
-import React, { memo, useCallback, useEffect, useRef, useState } from "react";
-import { Dimensions, Pressable, View } from "react-native";
+import React, { memo, useCallback, useRef, useState } from "react";
+import { Dimensions, Pressable, ScrollView, View } from "react-native";
 import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
 import { Vimeo } from "react-native-vimeo-iframe";
 
@@ -57,7 +57,7 @@ const VideoScreen = ({
 
   return (
     <DrawerMenu>
-      <View className="flex-1 pt-20">
+      <ScrollView className="flex-1 pt-20" showsVerticalScrollIndicator={false}>
         <View className="mx-8 mb-6">
           <Text bold size="3xl">
             {lesson?.title}
@@ -74,6 +74,7 @@ const VideoScreen = ({
               width={width}
               height={VIDEO_HEIGHT + 100}
               style={{ width: "100%" }}
+              enabled={lesson.clips.length > 1}
               onProgressChange={(_, progress) => {
                 const newIndex = Math.round(progress);
                 if (currentIndex !== newIndex) {
@@ -113,7 +114,7 @@ const VideoScreen = ({
             </View>
           )}
         </View>
-      </View>
+      </ScrollView>
       <LessonBottomBar
         onPressNext={onNext}
         title={nextScreenTitle}
@@ -126,33 +127,32 @@ const VideoScreen = ({
 
 const VimeoPlayer = memo(
   ({ uri, isActive }: { uri: string; isActive: boolean }) => {
-    const playerRef = useRef(null);
     const videoId = extractVimeoId(uri);
 
-    useEffect(() => {
-      if (!isActive) {
-        // playerRef.current?.pause();
-      }
-    }, [isActive]);
+    // useEffect(() => {
+    //   if (!isActive) {
+    //     // playerRef.current?.pause();
+    //   }
+    // }, [isActive]);
 
-    if (!isActive) {
-      return (
-        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center"></View>
-      );
-    }
+    // if (!isActive) {
+    //   return (
+    //     <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center"></View>
+    //   );
+    // }
 
-    if (!videoId) {
-      return (
-        <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
-          <Text className="text-white text-center">Invalid Vimeo URL</Text>
-        </View>
-      );
-    }
+    // if (!videoId) {
+    //   return (
+    //     <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
+    //       <Text className="text-white text-center">Invalid Vimeo URL</Text>
+    //     </View>
+    //   );
+    // }
 
     return (
       <View className="w-full h-[220px] rounded-2xl overflow-hidden bg-black">
         <Vimeo
-          videoId={videoId}
+          videoId={videoId || ""}
           params={"api=1&autoplay=0"}
           // handlers={}
         />

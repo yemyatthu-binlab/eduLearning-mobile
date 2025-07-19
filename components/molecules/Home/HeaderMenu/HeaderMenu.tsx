@@ -132,7 +132,7 @@ const HeaderMenu = () => {
             className="mr-2"
           />
           <MenuItemLabel size="sm" className="text-gray-500">
-            Edit profile
+            Change password
           </MenuItemLabel>
         </MenuItem>
         <MenuItem key="Logout" textValue="logout">

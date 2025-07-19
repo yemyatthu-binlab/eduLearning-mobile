@@ -4,7 +4,6 @@ import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import React, { useMemo, useState } from "react";
 import {
-  ActivityIndicator,
   Image,
   ScrollView,
   StyleSheet,
@@ -46,7 +45,7 @@ const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
     <View style={[styles.imageContainer, imageStyle]}>
       {isLoading && (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: "#fafafa" }]}>
-          <ActivityIndicator size="large" color="#cccccc" className="mt-12" />
+          {/* <ActivityIndicator size="large" color="#cccccc" className="mt-12" /> */}
         </View>
       )}
       <Image
@@ -64,9 +63,9 @@ const BlankScreen = ({
   onNext,
   nextScreenTitle,
   isLastScreen,
-}: { screenData: Blank[] } & IScreenNavProp) => {
+}: { screenData?: Blank[] } & IScreenNavProp) => {
   const { width } = useWindowDimensions();
-  const screenContent = screenData[0];
+  const screenContent = screenData?.[0];
 
   const renderers = {
     img: CustomImageRenderer,

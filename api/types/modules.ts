@@ -50,6 +50,7 @@ export interface IScreen {
   cover?: Cover[];
   video?: Video[];
   slideShow?: SlideShow[];
+  document?: IDocument[];
 }
 
 export interface IAccordion {
@@ -71,9 +72,18 @@ export interface IAccordionItem {
 export interface VocLessonPhoto {
   id: number;
   screenId: string;
+  desc?: string;
   title: string;
   audioLink: string;
   items: VocLessonPhotoItem[];
+}
+
+export interface IDocument {
+  id: number;
+  screenId: string;
+  title: string;
+  desc: string | null;
+  filePath: string;
 }
 
 export interface VocLessonPhotoItem {

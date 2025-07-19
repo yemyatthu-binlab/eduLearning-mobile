@@ -1,6 +1,7 @@
 import useGetInfiniteModules from "@/api/queries/useGetInfiniteModules";
 import useGetScreenById from "@/api/queries/useGetScreenById";
 import { AppLoading } from "@/components/atoms";
+import { getScreenTitle } from "@/components/atoms/Courses/ModuleCard/ModuleCard";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
@@ -13,12 +14,14 @@ import MultipleChoiceScreen from "@/screens/PopQuiz/MultipleChoiceScreen";
 import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
 import TrueFalseQuizScreen from "@/screens/PopQuiz/TrueFalseQuizScreen";
 import { useAuthStore } from "@/store/authStore";
+import { trimStr } from "@/utils/helper";
 import { useFocusEffect } from "@react-navigation/native";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useMemo } from "react";
 import { BackHandler, View } from "react-native";
 import BlankScreen from "../blank";
 import CoverScreen from "../coverScreen/[id]";
+import DocumentScreen from "../documentScreen";
 import FlashCard from "../flashcardScreen/[id]";
 import SlideshowScreen from "../slideshowScreen";
 import SpringyListScreen from "../springyListScreen";
@@ -95,7 +98,9 @@ const ScreenPage = () => {
 
     return {
       nextScreen: next || null,
-      nextScreenTitle: next ? "Next Lesson" : "Finish Course",
+      nextScreenTitle: next
+        ? trimStr(getScreenTitle(next), 25)
+        : "Finish Course",
       isLastScreen: isLast,
     };
   }, [modulesApiData, id]);
@@ -203,6 +208,13 @@ const ScreenPage = () => {
             return (
               <SlideshowScreen
                 screenData={screenData.slideShow}
+                {...navigationProps}
+              />
+            );
+          case "DOCUMENT":
+            return (
+              <DocumentScreen
+                screenData={screenData.document}
                 {...navigationProps}
               />
             );

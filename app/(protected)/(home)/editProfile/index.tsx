@@ -2,9 +2,7 @@ import PageHeader from "@/components/atoms/Common/PageHeader/PageHeader";
 import { SafeScreen } from "@/components/template";
 import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
-import { UploadIcon } from "@/icon/Home/home.icon";
 import schema from "@/schema/profileSchema";
 import { Ionicons } from "@expo/vector-icons";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -13,9 +11,8 @@ import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Image, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
-import colors from "tailwindcss/colors";
 
 type Props = {
   isDrawerOpen: boolean;
@@ -71,7 +68,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
   return (
     <SafeScreen>
       <PageHeader
-        title={"Update profile"}
+        title={"Change password"}
         leftCustomComponent={
           <Pressable
             className="w-10 h-10 items-center justify-center rounded-full active:opacity-70"
@@ -93,7 +90,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20, paddingHorizontal: 10 }}
       >
-        <View className="items-center mt-5">
+        {/* <View className="items-center mt-5">
           <Pressable
             onPress={pickImage}
             className="bg-gray-200 w-[130] h-[130] rounded-full items-center justify-center active:opacity-90"
@@ -113,9 +110,9 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
 
         <Text bold size="xl" className="text-center mt-5">
           Test 001
-        </Text>
+        </Text> */}
 
-        <Controller
+        {/* <Controller
           name="firstName"
           control={control}
           render={({ field }) => (
@@ -260,7 +257,7 @@ const EditProfile = ({ isDrawerOpen, setIsDrawerOpen }: Props) => {
         </View>
         <Text bold className="flex-1 mt-10">
           Change password
-        </Text>
+        </Text> */}
         <Controller
           name="currentPassword"
           control={control}

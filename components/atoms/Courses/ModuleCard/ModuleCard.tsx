@@ -21,7 +21,7 @@ import React, { memo, useMemo } from "react";
 import { View } from "react-native";
 import SeparateLine from "../../Common/SeparateLine";
 
-const getScreenTitle = (screen: IScreen): string => {
+export const getScreenTitle = (screen: IScreen): string => {
   switch (screen.type) {
     case "ACCORDION":
       return screen.accordion?.[0]?.title || "";
@@ -41,6 +41,8 @@ const getScreenTitle = (screen: IScreen): string => {
       return screen.slideShow?.[0]?.title || "";
     case "VIDEO":
       return screen.video?.[0]?.title || "";
+    case "DOCUMENT":
+      return screen.document?.[0]?.title || "";
     default:
       return "";
   }

@@ -144,6 +144,7 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
           <Image
             source={{ uri: card.imagePath }}
             style={{ width: "100%", height: 200 }}
+            className="bg-slate-200"
           />
         )}
         <ScrollView
@@ -182,7 +183,10 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
           backAnimatedStyle,
         ]}
       >
-        <ScrollView style={{ padding: 16, flex: 1, width: "100%" }}>
+        <ScrollView
+          style={{ padding: 16, flex: 1, width: "100%" }}
+          showsVerticalScrollIndicator={false}
+        >
           <Text>{card.backDescription}</Text>
         </ScrollView>
 
