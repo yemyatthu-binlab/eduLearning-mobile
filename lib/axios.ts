@@ -1,8 +1,6 @@
 import { useAuthStore } from "@/store/authStore";
 import axios from "axios";
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL;
-
 const api = axios.create({
   baseURL: `http://152.42.223.109/api`,
   headers: {
