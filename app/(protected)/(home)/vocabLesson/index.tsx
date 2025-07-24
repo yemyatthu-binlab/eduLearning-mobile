@@ -62,9 +62,6 @@ const PhraseCard = ({
           ({transliteration})
         </Text>
       </View>
-      <View className="mx-3">
-        <Ionicons name="volume-high" size={20} color="orange" />
-      </View>
       <Text center size="sm" className="flex-1 font-pyidaungsu text-gray-800">
         {myanmar}
       </Text>
