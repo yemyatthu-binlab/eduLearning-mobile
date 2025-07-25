@@ -25,6 +25,8 @@ export const getScreenTitle = (screen: IScreen): string => {
   switch (screen.type) {
     case "ACCORDION":
       return screen.accordion?.[0]?.title || "";
+    case "VOCLESSONLIST":
+      return screen.vocLessonList?.[0]?.title || "";
     case "VOCLESSONPHOTO":
       return screen.vocLessonPhoto?.[0]?.title || "";
     case "BLANK":

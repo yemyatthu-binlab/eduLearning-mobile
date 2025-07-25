@@ -9,6 +9,7 @@ import { CourseContext } from "@/context/CourseContext";
 import { useTrackProgress } from "@/hooks/mutation/course.mutation";
 import AccordionScreen from "@/screens/AccordionScreen";
 import FillInBlank from "@/screens/PopQuiz/FillBlankScreen";
+import ImageChoiceScreen from "@/screens/PopQuiz/ImageChoiceScreen";
 import MatchingQuizScreen from "@/screens/PopQuiz/MatchingQuizScreen";
 import MultipleChoiceScreen from "@/screens/PopQuiz/MultipleChoiceScreen";
 import RearrangeQuizScreen from "@/screens/PopQuiz/RearrangeQuizScreen";
@@ -27,7 +28,7 @@ import SlideshowScreen from "../slideshowScreen";
 import SpringyListScreen from "../springyListScreen";
 import VideoScreen from "../videoScreen";
 import VocLessonScreen from "../vocLesson";
-import VocLessonNoImageScreen from "../vocLessonNoImage";
+import VocabLesson from "../vocabLesson";
 
 const ScreenPage = () => {
   // const navigation = useNavigation();
@@ -221,7 +222,7 @@ const ScreenPage = () => {
             );
           case "VOCLESSONLIST":
             return (
-              <VocLessonNoImageScreen
+              <VocabLesson
                 screenData={screenData.vocLessonList}
                 {...navigationProps}
               />
@@ -257,14 +258,20 @@ const ScreenPage = () => {
 
             if (questionType === "FILL_IN_THE_BLANK")
               return <FillInBlank {...quizProps} {...navigationProps} />;
+
+            if (questionType === "IMAGE_CHOICE")
+              return <ImageChoiceScreen {...quizProps} {...navigationProps} />;
+
             if (questionType === "MATCHING")
-              return <MatchingQuizScreen {...quizProps} />;
+              return <MatchingQuizScreen {...quizProps} {...navigationProps} />;
             if (questionType === "REARRANGE")
-              return <RearrangeQuizScreen {...quizProps} />;
+              return (
+                <RearrangeQuizScreen {...quizProps} {...navigationProps} />
+              );
             return (
               <DrawerMenu>
                 <VStack className="flex-1 justify-center items-center">
-                  <Text>Unsupported quiz type: {questionType}</Text>
+                  <Text center>It's a little empty in here!</Text>
                 </VStack>
               </DrawerMenu>
             );

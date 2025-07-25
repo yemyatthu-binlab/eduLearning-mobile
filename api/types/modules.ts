@@ -41,6 +41,7 @@ export interface IScreen {
   id: string;
   moduleId: string;
   type: ScreenType;
+  vocLessonList?: VocLessonList[];
   vocLessonPhoto?: VocLessonPhoto[];
   vocLessonList?: VocLessonList[];
   blank?: Blank[];
@@ -68,6 +69,23 @@ export interface IAccordionItem {
   accordionScreenId: number;
   title: string;
   desc: string;
+}
+
+export interface VocLessonList {
+  id: number;
+  screenId: string;
+  desc?: string;
+  title: string;
+  audioLink: string;
+  items: VocLessonListItem[];
+}
+
+export interface VocLessonListItem {
+  id: number;
+  vocLessonPhotoId: number;
+  english: string;
+  transliteration: string;
+  myanmar: string;
 }
 
 export interface VocLessonPhoto {
@@ -210,7 +228,7 @@ export interface Question {
   sorting: number;
   trueFalseQuestion?: ITrueFalseQuestion;
   multipleChoiceQuestion?: IMultipleChoiceQuestion;
-  imageChoiceQuestion?: any;
+  imageChoiceQuestion?: IImageChoiceQuestion;
   fillInTheBlankQuestion?: IFillInTheBlankQuestion;
   matchingQuizQuestion?: MatchingQuizQuestion;
   rearrangeQuestion?: RearrangeQuestion;
@@ -228,6 +246,18 @@ export interface ITrueFalseQuestion {
   questionId: string;
   title: string;
   isCorrect: boolean;
+}
+
+export interface IImageChoiceOption {
+  isCorrect: boolean;
+  imageUrl: string;
+}
+
+export interface IImageChoiceQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  options: IImageChoiceOption[];
 }
 
 export interface IMultipleChoiceOption {
