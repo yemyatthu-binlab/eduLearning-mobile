@@ -27,6 +27,7 @@ import SlideshowScreen from "../slideshowScreen";
 import SpringyListScreen from "../springyListScreen";
 import VideoScreen from "../videoScreen";
 import VocLessonScreen from "../vocLesson";
+import VocLessonNoImageScreen from "../vocLessonNoImage";
 
 const ScreenPage = () => {
   // const navigation = useNavigation();
@@ -219,6 +220,12 @@ const ScreenPage = () => {
               />
             );
           case "VOCLESSONLIST":
+            return (
+              <VocLessonNoImageScreen
+                screenData={screenData.vocLessonList}
+                {...navigationProps}
+              />
+            );
           case "VOCLESSONPHOTO":
             return (
               <VocLessonScreen

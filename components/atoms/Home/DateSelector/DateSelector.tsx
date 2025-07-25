@@ -14,10 +14,15 @@ import { LastSeenIcon } from "@/icon/Home/home.icon";
 import React from "react";
 import { View } from "react-native";
 
-const DateSelector = () => {
+// Add a prop to notify the parent of changes
+interface DateSelectorProps {
+  onValueChange: (value: string) => void;
+}
+
+const DateSelector = ({ onValueChange }: DateSelectorProps) => {
   return (
-    <Select>
-      <SelectTrigger className="rounded-2xl h-[45] bg-slate-100 p-2 mt-4 mx-2 ">
+    <Select defaultValue="recent" onValueChange={onValueChange}>
+      <SelectTrigger className="rounded-2xl h-[45] bg-slate-100 p-2 mt-4 mx-2">
         <SelectIcon
           className="mr-3"
           as={() => {
@@ -38,12 +43,12 @@ const DateSelector = () => {
           </SelectDragIndicatorWrapper>
           <SelectItem label="Course name (A-Z)" value="course-alpha" />
           <SelectItem label="Course name (Z-A)" value="course-alpha-reverse" />
-          <SelectItem label="Course start date" value="course-start" />
-          <SelectItem label="Date completed" value="date-completed" />
-          <SelectItem label="Date enrolled" value="date-enrolled" />
-          <SelectItem label="Date started" value="date-started" />
           <SelectItem label="Progress" value="progress" />
-          <SelectItem label="Recentrly View" value="recent" />
+          <SelectItem label="Recently Studied" value="recent" />
+          <SelectItem label="Date Enrolled" value="date-enrolled" />
+          {/* <SelectItem label="Course Start Date" value="course-start" />
+          <SelectItem label="Date Started" value="date-started" />
+          <SelectItem label="Date Completed" value="date-completed" /> */}
         </SelectContent>
       </SelectPortal>
     </Select>

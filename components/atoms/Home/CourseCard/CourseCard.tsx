@@ -6,12 +6,10 @@ import { router } from "expo-router";
 import React, { memo } from "react";
 import { Pressable, View } from "react-native";
 
-// Define the props for the component, including the new fields
 interface CourseCardProps {
   id: string;
   title: string;
   imageUrl: string;
-  description: string;
   progress: number;
 }
 
@@ -19,20 +17,17 @@ const CourseCard = ({
   id,
   title,
   imageUrl,
-  description,
   progress,
 }: CourseCardProps) => {
   const isCompleted = progress === 100;
   const status = isCompleted ? "Completed" : "In progress";
   const buttonText = isCompleted ? "Review" : "Continue";
 
-  // Handle both remote and local images
   const imageSourse =
     typeof imageUrl === "string"
       ? { uri: imageUrl }
       : require("@/assets/images/courses/course-img.png");
 
-  // Navigate to the course details page
   const handlePress = () => {
     router.push({
       pathname: "/course/[courseId]",
@@ -63,7 +58,6 @@ const CourseCard = ({
           </Button>
         </View>
 
-        {/* Right side: course image */}
         <Image
           source={imageSourse}
           alt={`${title} course image`}

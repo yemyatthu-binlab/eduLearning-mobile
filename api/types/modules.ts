@@ -42,6 +42,7 @@ export interface IScreen {
   moduleId: string;
   type: ScreenType;
   vocLessonPhoto?: VocLessonPhoto[];
+  vocLessonList?: VocLessonList[];
   blank?: Blank[];
   accordion?: IAccordion[];
   flashCard?: FlashCard[];
@@ -78,6 +79,15 @@ export interface VocLessonPhoto {
   items: VocLessonPhotoItem[];
 }
 
+export interface VocLessonList {
+  id: number;
+  screenId: string;
+  desc?: string;
+  title: string;
+  audioLink: string;
+  items: VocLessonListItem[];
+}
+
 export interface IDocument {
   id: number;
   screenId: string;
@@ -93,6 +103,13 @@ export interface VocLessonPhotoItem {
   transliteration: string;
   myanmar: string;
   imagePath: string;
+}
+export interface VocLessonListItem {
+  id: number;
+  vocLessonListId: number;
+  english: string;
+  transliteration: string;
+  myanmar: string;
 }
 
 export interface Blank {

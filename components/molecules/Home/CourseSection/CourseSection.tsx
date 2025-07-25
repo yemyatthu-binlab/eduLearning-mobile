@@ -7,14 +7,16 @@ import { GET_INFINITE_COURSES_QUERY_KEY } from "@/constants/queryKeys";
 import { DashboardIcon, PresentationSortIcon } from "@/icon/Home/home.icon";
 import { useAuthStore } from "@/store/authStore";
 import { useQueryClient } from "@tanstack/react-query";
-import React, { useCallback } from "react";
+import React, { useCallback, useMemo, useState } from "react"; // Import useState and useMemo
 import { FlatList, Pressable, View } from "react-native";
 import colors from "tailwindcss/colors";
 
 const CourseSection = () => {
   const queryClient = useQueryClient();
-
   const user = useAuthStore((state) => state.user);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortOption, setSortOption] = useState("recent");
 
   const {
     data,
@@ -26,7 +28,48 @@ const CourseSection = () => {
     refetch,
   } = useGetInfiniteCourses({ userId: user?.id || "" });
 
-  const courses = data?.pages.flatMap((page) => page.data) || [];
+  const displayedCourses = useMemo(() => {
+    const baseCourses = data?.pages.flatMap((page) => page.data) || [];
+
+    const filteredCourses = searchTerm
+      ? baseCourses.filter((item) =>
+          item.course.title.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      : baseCourses;
+
+    return [...filteredCourses].sort((a, b) => {
+      switch (sortOption) {
+        case "course-alpha":
+          return a.course.title.localeCompare(b.course.title);
+        case "course-alpha-reverse":
+          return b.course.title.localeCompare(a.course.title);
+        case "progress":
+          return b.progressPercent - a.progressPercent;
+        case "date-completed":
+          if (a.status === "completed" && b.status !== "completed") return -1;
+          if (a.status !== "completed" && b.status === "completed") return 1;
+          if (a.status === "completed" && b.status === "completed") {
+            return (
+              new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+            );
+          }
+          return (
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
+        case "date-enrolled":
+        case "course-start":
+        case "date-started":
+          return (
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        case "recent":
+        default:
+          return (
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
+      }
+    });
+  }, [data, searchTerm, sortOption]);
 
   const handleLoadMore = () => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -35,11 +78,11 @@ const CourseSection = () => {
   };
 
   const handleRefresh = () => {
-    queryClient.setQueryData([GET_INFINITE_COURSES_QUERY_KEY], {
-      pages: [],
-      pageParams: [],
+    setSearchTerm("");
+    setSortOption("recent");
+    queryClient.invalidateQueries({
+      queryKey: [GET_INFINITE_COURSES_QUERY_KEY],
     });
-
     refetch();
   };
 
@@ -49,7 +92,6 @@ const CourseSection = () => {
         id={item.course.id}
         title={item.course.title}
         imageUrl={item.course.imageUrl as string}
-        description={""}
         progress={item.progressPercent}
       />
     ),
@@ -65,12 +107,12 @@ const CourseSection = () => {
         </Text>
       </View>
       <View className="flex-row items-center justify-center">
-        <CourseSearchBar />
+        {/* --- 3. Pass state and handlers to children --- */}
+        <CourseSearchBar value={searchTerm} onChangeText={setSearchTerm} />
         <Pressable className="items-center justify-center mt-3 ml-2 mr-1 active:opacity-80">
           <PresentationSortIcon width={25} height={25} />
         </Pressable>
-
-        <DateSelector />
+        <DateSelector onValueChange={setSortOption} />
       </View>
 
       {isLoading ? (
@@ -79,7 +121,7 @@ const CourseSection = () => {
         </View>
       ) : (
         <FlatList
-          data={courses}
+          data={displayedCourses}
           keyExtractor={(item) => item.course.id}
           showsVerticalScrollIndicator={false}
           renderItem={renderItem}

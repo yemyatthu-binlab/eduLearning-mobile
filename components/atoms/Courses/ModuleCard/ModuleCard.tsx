@@ -43,6 +43,8 @@ export const getScreenTitle = (screen: IScreen): string => {
       return screen.video?.[0]?.title || "";
     case "DOCUMENT":
       return screen.document?.[0]?.title || "";
+    case "VOCLESSONLIST":
+      return screen.vocLessonList?.[0]?.title || "";
     default:
       return "";
   }
