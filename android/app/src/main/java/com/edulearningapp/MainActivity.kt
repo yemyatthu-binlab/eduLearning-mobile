@@ -1,4 +1,4 @@
-package com.edulearningapp
+package com.educationmm
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

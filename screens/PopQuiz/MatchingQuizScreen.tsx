@@ -181,7 +181,7 @@ const MatchingQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
           ]}
         >
           <VStack className="px-6 flex-1">
-            <Text medium size="xl" center className="mb-6">
+            <Text medium size="xl" center className="mb-6 font-pyidaungsu">
               {quiz?.title}
             </Text>
 
