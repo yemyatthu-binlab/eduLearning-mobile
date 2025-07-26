@@ -24,6 +24,7 @@ export const useAuthStore = create<AuthState>()(
         set({ token, user, isLoading: false });
       },
       signOut: () => {
+        console.log("signout trigger::");
         set({ token: null, user: null, isLoading: false });
       },
       setIsLoading: (loading) => {

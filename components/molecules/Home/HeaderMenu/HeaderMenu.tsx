@@ -163,6 +163,7 @@ const HeaderMenu = () => {
             size="sm"
             className="text-gray-500"
             onPress={() => {
+              console.log("press btn::");
               signOut();
             }}
           >

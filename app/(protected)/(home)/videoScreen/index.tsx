@@ -1,12 +1,12 @@
 import { IScreenNavProp, Video, VideoItem } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
+import VideoPlayer from "@/components/atoms/Lessons/VideoPlayer/VideoPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { useFocusEffect } from "expo-router";
-import React, { memo, useCallback, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Dimensions, Pressable, ScrollView, View } from "react-native";
 import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
-import { Vimeo } from "react-native-vimeo-iframe";
 
 const { width } = Dimensions.get("window");
 const VIDEO_HEIGHT = 220;
@@ -41,8 +41,8 @@ const VideoScreen = ({
 
   const renderItem = useCallback(
     ({ item, index }: { item: VideoItem; index: number }) => (
-      <View key={item.id} className="flex-1 items-center px-4">
-        <VimeoPlayer
+      <View key={item.id} className="flex-1 items-center px-4 ">
+        <VideoPlayer
           uri={item.videoPath}
           isActive={currentIndex === index && isScreenFocused}
         />
@@ -124,41 +124,5 @@ const VideoScreen = ({
     </DrawerMenu>
   );
 };
-
-const VimeoPlayer = memo(
-  ({ uri, isActive }: { uri: string; isActive: boolean }) => {
-    const videoId = extractVimeoId(uri);
-
-    // useEffect(() => {
-    //   if (!isActive) {
-    //     // playerRef.current?.pause();
-    //   }
-    // }, [isActive]);
-
-    // if (!isActive) {
-    //   return (
-    //     <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center"></View>
-    //   );
-    // }
-
-    // if (!videoId) {
-    //   return (
-    //     <View className="w-full h-[220px] rounded-2xl bg-black justify-center items-center">
-    //       <Text className="text-white text-center">Invalid Vimeo URL</Text>
-    //     </View>
-    //   );
-    // }
-
-    return (
-      <View className="w-full h-[220px] rounded-2xl overflow-hidden bg-black">
-        <Vimeo
-          videoId={videoId || ""}
-          params={"api=1&autoplay=0"}
-          // handlers={}
-        />
-      </View>
-    );
-  }
-);
 
 export default VideoScreen;

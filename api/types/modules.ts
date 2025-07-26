@@ -41,7 +41,6 @@ export interface IScreen {
   id: string;
   moduleId: string;
   type: ScreenType;
-  vocLessonList?: VocLessonList[];
   vocLessonPhoto?: VocLessonPhoto[];
   vocLessonList?: VocLessonList[];
   blank?: Blank[];
@@ -170,6 +169,7 @@ export interface SpringList {
   screenId: string;
   title: string;
   desc: string;
+  audioLink?: string;
   items: SpringListItem[];
 }
 
@@ -185,6 +185,7 @@ export interface SlideShow {
   id: number;
   screenId: string;
   title: string;
+  audioLink?: string;
   desc: string | null;
   images: SlideShowImages[];
 }

@@ -1,14 +1,17 @@
 import { IScreenNavProp, SlideShow } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
+import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router"; // Import useRouter for navigation
 import React, { useRef, useState } from "react";
 import { Dimensions, Pressable, ScrollView, View } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
 
 const { width } = Dimensions.get("window");
-const SLIDE_HEIGHT = 400;
+const IMAGE_HEIGHT = 300; // Define a fixed height for the image
+const SLIDE_HEIGHT = 500; // Total height for the slide item
 
 const SlideshowScreen = ({
   screenData,
@@ -22,6 +25,11 @@ const SlideshowScreen = ({
   const slideScreen = screenData?.[0];
   const slides = slideScreen?.images || [];
   const carouselRef = useRef(null);
+  const router = useRouter();
+
+  const handleImagePress = (imagePath: string) => {
+    // router.replace(`/imageViewer?imageUrl=${encodeURIComponent(imagePath)}`);
+  };
 
   return (
     <DrawerMenu>
@@ -34,7 +42,8 @@ const SlideshowScreen = ({
           <Text bold size="3xl">
             {slideScreen?.title}
           </Text>
-          <Text className="pt-3">{slideScreen?.desc}</Text>
+          <Text className="pt-3 mb-3">{slideScreen?.desc}</Text>
+          <AudioPlayer audioUri={slideScreen?.audioLink} />
         </View>
 
         <View className="flex-1 bg-slate-100 p-4 justify-between">
@@ -61,22 +70,24 @@ const SlideshowScreen = ({
                   }
                 }}
                 renderItem={({ item }) => (
-                  <View className="flex-1 rounded-xl overflow-hidden">
-                    <Image
-                      source={{ uri: item.imagePath }}
-                      style={{
-                        flex: 1,
-                        width: "100%",
-                        backgroundColor: "#64748b",
-                      }}
-                      contentFit="cover"
-                      cachePolicy="memory"
-                    />
-                    <View className="bg-white p-5">
+                  <View className="flex-1 rounded-xl overflow-hidden bg-white">
+                    <Pressable onPress={() => handleImagePress(item.imagePath)}>
+                      <Image
+                        source={{ uri: item.imagePath }}
+                        style={{
+                          width: "100%",
+                          height: IMAGE_HEIGHT, // Apply the fixed height
+                          backgroundColor: "#64748b",
+                        }}
+                        contentFit="cover"
+                        cachePolicy="memory"
+                      />
+                    </Pressable>
+                    <View className="p-5 flex-1">
                       <Text className="text-lg" bold>
                         {item.title}
                       </Text>
-                      <Text className="text-lg">{item.desc}</Text>
+                      <Text className="text-base mt-1">{item.desc}</Text>
                     </View>
                   </View>
                 )}

@@ -32,11 +32,9 @@ const HeaderBar = ({
           )}
         </HStack>
       </View>
-      {isFromHomeScreen && (
-        <View className="flex-row items-center">
-          <HeaderMenu />
-        </View>
-      )}
+      <View className="flex-row items-center">
+        <HeaderMenu />
+      </View>
     </View>
   );
 };

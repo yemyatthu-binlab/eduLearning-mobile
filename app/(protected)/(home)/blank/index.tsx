@@ -2,8 +2,9 @@ import { Blank, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
+  ActivityIndicator,
   Image,
   ScrollView,
   StyleSheet,
@@ -13,44 +14,41 @@ import {
 import RenderHTML, { TNode } from "react-native-render-html";
 
 const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
-  const { width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
+  const [aspectRatio, setAspectRatio] = useState(1);
 
-  const imageProps = tnode.attributes;
+  const imageUri = tnode.attributes.src;
 
-  const imageStyle = useMemo(() => {
-    const style: { width?: number; height?: number; aspectRatio?: number } = {};
-    const htmlStyles = imageProps.style || "";
-
-    const widthMatch = htmlStyles.match(/width:\s*(\d+)px/);
-    const heightMatch = htmlStyles.match(/height:\s*(\d+)px/);
-
-    const parsedWidth = widthMatch ? parseInt(widthMatch[1], 10) : null;
-    const parsedHeight = heightMatch ? parseInt(heightMatch[1], 10) : null;
-
-    if (parsedWidth) {
-      style.width = Math.min(parsedWidth, width - 32);
+  useEffect(() => {
+    if (imageUri) {
+      setIsLoading(true);
+      Image.getSize(
+        imageUri,
+        (width, height) => {
+          setAspectRatio(width / height);
+        },
+        (error) => {
+          // Log any errors and fall back to a default aspect ratio.
+          console.error(`Failed to get image size for ${imageUri}:`, error);
+          setAspectRatio(16 / 9); // Fallback aspect ratio
+        }
+      );
     }
-
-    if (parsedHeight) {
-      style.height = parsedHeight;
-    } else if (style.width) {
-      style.aspectRatio = 16 / 9;
-    }
-
-    return style;
-  }, [imageProps.style, width]);
+  }, [imageUri]);
 
   return (
-    <View style={[styles.imageContainer, imageStyle]}>
+    <View style={styles.imageContainer}>
       {isLoading && (
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: "#fafafa" }]}>
-          {/* <ActivityIndicator size="large" color="#cccccc" className="mt-12" /> */}
+        <View style={[StyleSheet.absoluteFill, styles.loadingOverlay]}>
+          <ActivityIndicator size="large" color="#cccccc" />
         </View>
       )}
       <Image
-        source={{ uri: imageProps.src }}
-        style={styles.image}
+        source={{ uri: imageUri }}
+        // The key is to set width to 100% and provide the calculated aspect ratio.
+        // Height should be undefined to allow the aspect ratio to work correctly.
+        style={[styles.image, { aspectRatio }]}
+        // Once the image is downloaded and ready, hide the loading indicator.
         onLoad={() => setIsLoading(false)}
         resizeMode="contain"
       />
@@ -97,7 +95,7 @@ const BlankScreen = ({
           </Text>
 
           <RenderHTML
-            contentWidth={width}
+            contentWidth={width - 64}
             source={source}
             renderers={renderers}
           />
@@ -121,17 +119,20 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   imageContainer: {
-    backgroundColor: "#fff",
+    width: "100%",
+    marginTop: 20,
+    marginBottom: 20,
     borderRadius: 10,
+    overflow: "hidden",
+  },
+  loadingOverlay: {
+    backgroundColor: "#fafafa",
     justifyContent: "center",
     alignItems: "center",
-    overflow: "hidden",
-    marginTop: 30,
-    marginBottom: 30,
   },
   image: {
     width: "100%",
-    height: "100%",
+    height: undefined,
   },
 });
 

@@ -4,6 +4,7 @@ import {
   SpringListItem,
 } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
+import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import ThemeModal from "@/components/organisms/common/ThemeModal/ThemeModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
@@ -39,7 +40,10 @@ const SpringyListScreen = ({
             {currentList?.title}
           </Text>
 
-          {currentList?.desc && <Text>{currentList.desc}</Text>}
+          {currentList?.desc && (
+            <Text className="mt-2 mb-3">{currentList.desc}</Text>
+          )}
+          <AudioPlayer audioUri={currentList?.audioLink} />
         </View>
 
         <View className="flex-1 bg-slate-100 px-5 pt-4">

@@ -26,6 +26,7 @@
     "@gluestack-ui/overlay": "^0.1.22",
     "@gluestack-ui/progress": "^0.1.18",
     "@gluestack-ui/select": "^0.1.31",
+    "@gluestack-ui/slider": "^0.1.32",
     "@gluestack-ui/spinner": "^0.1.15",
     "@gluestack-ui/switch": "^0.1.29",
     "@gluestack-ui/toast": "^1.0.9",
@@ -81,7 +82,8 @@
     "react-native-youtube-iframe": "^2.4.1",
     "tailwindcss": "^3.4.17",
     "yup": "^1.6.1",
-    "zustand": "^5.0.6"
+    "zustand": "^5.0.6",
+    "@react-native-community/slider": "4.5.6"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
