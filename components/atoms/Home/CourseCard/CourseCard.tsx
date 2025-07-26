@@ -36,7 +36,7 @@ const CourseCard = ({
   };
 
   return (
-    <Pressable className="my-8 active:opacity-80" onPress={handlePress}>
+    <Pressable className="my-8 active:opacity-80 mx-2" onPress={handlePress}>
       <View className="flex-row items-start">
         <View className="flex-1 pr-4">
           <Text className="text-xs text-gray-500 uppercase tracking-wide">

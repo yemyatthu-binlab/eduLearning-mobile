@@ -28,18 +28,27 @@ const AudioPlayer = ({ audioUri }: AudioPlayerProps) => {
   const animationFrameRef = useRef<number>(0);
 
   useEffect(() => {
-    if (!player.isLoaded) {
-      setTimeout(() => {
-        setForceReresh(true);
-      }, 1500);
+    if (player.isLoaded || !audioUri) {
+      return;
     }
-  }, [player]);
+    const loadingInterval = setInterval(() => {
+      console.log("Checking if player is loaded...");
+      if (player.isLoaded) {
+        setForceReresh((prev) => !prev);
+        clearInterval(loadingInterval);
+      }
+    }, 600);
+    return () => {
+      clearInterval(loadingInterval);
+    };
+  }, [player, audioUri]);
 
   useEffect(() => {
     const updateCurrentTime = () => {
       if (player.playing && !isSeeking) {
         setCurrentTime(player.currentTime);
       }
+
       animationFrameRef.current = requestAnimationFrame(updateCurrentTime);
     };
 

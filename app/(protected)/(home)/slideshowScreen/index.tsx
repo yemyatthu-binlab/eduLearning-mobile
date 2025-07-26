@@ -1,6 +1,7 @@
 import { IScreenNavProp, SlideShow } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
+import ImageViewerModal from "@/components/molecules/Lessons/ImageViewerModal/ImageViewerModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { Image } from "expo-image";
@@ -22,13 +23,21 @@ const SlideshowScreen = ({
   screenData?: SlideShow[];
 } & IScreenNavProp) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
   const slideScreen = screenData?.[0];
   const slides = slideScreen?.images || [];
   const carouselRef = useRef(null);
   const router = useRouter();
 
   const handleImagePress = (imagePath: string) => {
-    // router.replace(`/imageViewer?imageUrl=${encodeURIComponent(imagePath)}`);
+    setSelectedImage(imagePath);
+    setModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setModalVisible(false);
+    setSelectedImage(null);
   };
 
   return (
@@ -76,7 +85,7 @@ const SlideshowScreen = ({
                         source={{ uri: item.imagePath }}
                         style={{
                           width: "100%",
-                          height: IMAGE_HEIGHT, // Apply the fixed height
+                          height: IMAGE_HEIGHT,
                           backgroundColor: "#64748b",
                         }}
                         contentFit="cover"
@@ -129,6 +138,11 @@ const SlideshowScreen = ({
         title={nextScreenTitle}
         isLastScreen={isLastScreen}
         disableShadow
+      />
+      <ImageViewerModal
+        isVisible={modalVisible}
+        imageUrl={selectedImage}
+        onClose={handleCloseModal}
       />
     </DrawerMenu>
   );

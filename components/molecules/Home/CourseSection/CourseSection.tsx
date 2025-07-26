@@ -106,7 +106,7 @@ const CourseSection = () => {
           Your courses
         </Text>
       </View>
-      <View className="flex-row items-center justify-center">
+      <View className="flex-row items-center justify-center pb-2">
         {/* --- 3. Pass state and handlers to children --- */}
         <CourseSearchBar value={searchTerm} onChangeText={setSearchTerm} />
         <Pressable className="items-center justify-center mt-3 ml-2 mr-1 active:opacity-80">
