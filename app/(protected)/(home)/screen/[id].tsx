@@ -27,8 +27,8 @@ import FlashCard from "../flashcardScreen/[id]";
 import SlideshowScreen from "../slideshowScreen";
 import SpringyListScreen from "../springyListScreen";
 import VideoScreen from "../videoScreen";
-import VocLessonScreen from "../vocLesson";
 import VocabLesson from "../vocabLesson";
+import VocLessonPhotoScreen from "../vocabLessonPhoto";
 
 const ScreenPage = () => {
   // const navigation = useNavigation();
@@ -229,7 +229,7 @@ const ScreenPage = () => {
             );
           case "VOCLESSONPHOTO":
             return (
-              <VocLessonScreen
+              <VocLessonPhotoScreen
                 screenData={screenData.vocLessonPhoto}
                 {...navigationProps}
               />

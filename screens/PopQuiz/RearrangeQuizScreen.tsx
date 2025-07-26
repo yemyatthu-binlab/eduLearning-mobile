@@ -158,7 +158,7 @@ const RearrangeQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
       <ScrollView
         bounces={false}
         showsVerticalScrollIndicator={false}
-        contentContainerClassName="pb-10"
+        contentContainerClassName="pb-10 mt-4"
       >
         <Animated.View
           className="flex-1"
@@ -177,7 +177,7 @@ const RearrangeQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
           ]}
         >
           {/* Progress bar */}
-          <View className="h-2 bg-gray-200 rounded-full overflow-hidden mt-20 mb-4 mx-6">
+          <View className="h-2 bg-gray-200 rounded-full overflow-hidden mt-20 my-6 mx-6">
             <View
               className="h-full bg-green-500"
               style={{
@@ -186,9 +186,9 @@ const RearrangeQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
             />
           </View>
 
-          <Text semibold center size="lg" className="mb-4 px-6">
+          {/* <Text semibold center size="lg" className="mb-4 px-6">
             {quiz?.title}
-          </Text>
+          </Text> */}
 
           <View className="border border-gray-700 rounded-lg p-4 mb-6 mx-6">
             <Text className="text-center">{quiz?.prompt}</Text>

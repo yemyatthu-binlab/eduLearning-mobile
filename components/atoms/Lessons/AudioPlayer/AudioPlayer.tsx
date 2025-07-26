@@ -1,8 +1,9 @@
+import { Text } from "@/components/ui/text";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import Slider from "@react-native-community/slider";
 import { useAudioPlayer } from "expo-audio";
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native"; // Assuming a custom Text component or use the one from react-native
+import { StyleSheet, TouchableOpacity, View } from "react-native"; // Assuming a custom Text component or use the one from react-native
 import colors from "tailwindcss/colors";
 
 interface AudioPlayerProps {
@@ -107,7 +108,7 @@ const AudioPlayer = ({ audioUri }: AudioPlayerProps) => {
   }
 
   return (
-    <View style={styles.container} className="mt-2">
+    <View style={styles.container} className="mt-4">
       <TouchableOpacity onPress={handlePlayPause} disabled={!player.isLoaded}>
         <Ionicons
           name={isPlaying ? "pause" : "play"}
@@ -116,7 +117,7 @@ const AudioPlayer = ({ audioUri }: AudioPlayerProps) => {
         />
       </TouchableOpacity>
 
-      <Text style={styles.timeText}>{formatTime(currentTime)}</Text>
+      <Text className="w-12 ml-1">{formatTime(currentTime)}</Text>
 
       <Slider
         style={{ flex: 1, marginHorizontal: 8 }}
@@ -132,18 +133,13 @@ const AudioPlayer = ({ audioUri }: AudioPlayerProps) => {
         thumbTintColor={colors.blue[500]}
       />
 
-      <Text style={styles.timeText}>{formatTime(player.duration)}</Text>
+      <Text className="w-12 ml-1">{formatTime(player.duration)}</Text>
 
       <TouchableOpacity
         onPress={handleBackward}
         disabled={!player.isLoaded}
         style={styles.controlButton}
       >
-        {/* <Ionicons
-          name="play-back-outline"
-          size={24}
-          color={player.isLoaded ? colors.slate[700] : colors.slate[400]}
-        /> */}
         <MaterialIcons
           name="replay-10"
           size={24}
@@ -155,11 +151,6 @@ const AudioPlayer = ({ audioUri }: AudioPlayerProps) => {
         disabled={!player.isLoaded}
         style={styles.controlButton}
       >
-        {/* <Ionicons
-          name="play-forward-outline"
-          size={24}
-          color={player.isLoaded ? colors.slate[700] : colors.slate[400]}
-        /> */}
         <MaterialIcons
           name="forward-10"
           size={24}
@@ -179,12 +170,6 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: colors.slate[50],
     borderRadius: 12,
-  },
-  timeText: {
-    fontSize: 14,
-    color: colors.slate[600],
-    width: 48,
-    textAlign: "center",
   },
   controlButton: {
     marginLeft: 8,

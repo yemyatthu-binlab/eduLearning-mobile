@@ -1,4 +1,4 @@
-package com.edulearningapp
+package com.educationmm
 
 import android.app.Application
 import android.content.res.Configuration

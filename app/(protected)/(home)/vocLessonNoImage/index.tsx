@@ -64,7 +64,7 @@ const VocLessonNoImageScreen = ({
       />
       <View className="p-5 flex-1">
         <Text bold className="text-2xl mb-2">
-          {item.english}
+          {item.english}dddd
         </Text>
         <Text className="text-lg text-slate-500 mb-4">
           {item.transliteration}

@@ -161,6 +161,7 @@ const ImageChoiceScreen = ({
               </TouchableOpacity>
             )}
             keyExtractor={(item) => item.id}
+            showsVerticalScrollIndicator={false}
           />
         </VStack>
 

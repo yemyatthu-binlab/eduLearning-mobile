@@ -113,7 +113,7 @@ const FillInBlank = ({
                 {quizScreen.title}
               </Text>
               {!!quizScreen.desc && (
-                <Text medium className="text-gray-500 my-2">
+                <Text medium className="text-gray-500 my-2 mb-6">
                   {quizScreen.desc}
                 </Text>
               )}

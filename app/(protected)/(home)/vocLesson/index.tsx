@@ -52,7 +52,7 @@ const VocLessonScreen = ({
 
     return (
       <View className="flex-1 m-2 bg-white rounded-xl overflow-hidden shadow-lg shadow-slate-300 border border-slate-200">
-        <View className="my-2">
+        <View>
           <Image
             source={{ uri: item.imagePath }}
             style={{
@@ -60,7 +60,6 @@ const VocLessonScreen = ({
               height: 120,
               backgroundColor: "#fff",
             }}
-            contentFit="contain"
             placeholder={"#fafafa"}
             cachePolicy="memory"
           />
