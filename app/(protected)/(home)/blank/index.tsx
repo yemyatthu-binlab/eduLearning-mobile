@@ -1,8 +1,9 @@
 import { Blank, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
+import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -28,9 +29,8 @@ const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
           setAspectRatio(width / height);
         },
         (error) => {
-          // Log any errors and fall back to a default aspect ratio.
           console.error(`Failed to get image size for ${imageUri}:`, error);
-          setAspectRatio(16 / 9); // Fallback aspect ratio
+          setAspectRatio(16 / 9);
         }
       );
     }
@@ -45,10 +45,7 @@ const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
       )}
       <Image
         source={{ uri: imageUri }}
-        // The key is to set width to 100% and provide the calculated aspect ratio.
-        // Height should be undefined to allow the aspect ratio to work correctly.
         style={[styles.image, { aspectRatio }]}
-        // Once the image is downloaded and ready, hide the loading indicator.
         onLoad={() => setIsLoading(false)}
         resizeMode="contain"
       />
@@ -65,6 +62,20 @@ const BlankScreen = ({
   const { width } = useWindowDimensions();
   const screenContent = screenData?.[0];
 
+  const { audioUri, cleanHtml } = useMemo(() => {
+    const rawHtml = screenContent?.desc || "";
+    const audioTagRegex = /<audio.*?src=["'](.*?)["'].*?>.*?<\/audio>/;
+    const match = rawHtml.match(audioTagRegex);
+
+    if (match && match[1]) {
+      const uri = match[1];
+      const cleaned = rawHtml.replace(audioTagRegex, "");
+      return { audioUri: uri, cleanHtml: cleaned };
+    }
+
+    return { audioUri: undefined, cleanHtml: rawHtml };
+  }, [screenContent?.desc]);
+
   const renderers = {
     img: CustomImageRenderer,
   };
@@ -80,7 +91,7 @@ const BlankScreen = ({
   }
 
   const source = {
-    html: screenContent.desc,
+    html: cleanHtml,
   };
 
   return (
@@ -94,11 +105,17 @@ const BlankScreen = ({
             {screenContent.title}
           </Text>
 
-          <RenderHTML
-            contentWidth={width - 64}
-            source={source}
-            renderers={renderers}
-          />
+          <View className="mb-8">
+            {audioUri && <AudioPlayer audioUri={audioUri} />}
+          </View>
+
+          <View className="mx-1">
+            <RenderHTML
+              contentWidth={width - 64}
+              source={source}
+              renderers={renderers}
+            />
+          </View>
         </ScrollView>
 
         <LessonBottomBar
