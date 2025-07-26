@@ -123,11 +123,11 @@ const HeaderMenu = () => {
           </MenuItemLabel>
         </MenuItem>
         <MenuSeparator />
-        {/* <MenuItem
-          key="EditProfile"
-          textValue="EditProfile"
+        <MenuItem
+          key="ChangePassword"
+          textValue="Change Password"
           onPress={() => {
-            router.push("/editProfile");
+            router.push("/changePassword");
           }}
         >
           <Icon
@@ -145,8 +145,8 @@ const HeaderMenu = () => {
           <MenuItemLabel size="sm" className="text-gray-500">
             Change password
           </MenuItemLabel>
-        </MenuItem> */}
-        <MenuItem key="Logout" textValue="logout">
+        </MenuItem>
+        <MenuItem key="Logout" textValue="logout" onPress={() => signOut()}>
           <Icon
             as={() => (
               <Ionicons
@@ -162,10 +162,10 @@ const HeaderMenu = () => {
           <MenuItemLabel
             size="sm"
             className="text-gray-500"
-            onPress={() => {
-              console.log("press btn::");
-              signOut();
-            }}
+            // onPress={() => {
+            //   console.log("press btn::");
+
+            // }}
           >
             Logout
           </MenuItemLabel>
