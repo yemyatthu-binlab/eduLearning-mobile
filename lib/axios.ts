@@ -1,8 +1,9 @@
+import { API_URL } from "@/api/config/endpoint";
 import { useAuthStore } from "@/store/authStore";
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: `http://192.168.43.154:8000/api`,
+  baseURL: API_URL,
   headers: {
     "Content-Type": "application/json",
   },

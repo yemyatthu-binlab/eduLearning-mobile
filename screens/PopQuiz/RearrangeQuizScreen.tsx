@@ -158,8 +158,16 @@ const RearrangeQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
       <ScrollView
         bounces={false}
         showsVerticalScrollIndicator={false}
-        contentContainerClassName="pb-10 mt-4"
+        contentContainerClassName="pb-10"
       >
+        <VStack className="px-6">
+          <Text bold size="2xl">
+            {quizScreen?.title}
+          </Text>
+          <Text medium className="text-gray-500 my-2">
+            {quizScreen?.desc}
+          </Text>
+        </VStack>
         <Animated.View
           className="flex-1"
           style={[

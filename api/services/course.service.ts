@@ -16,7 +16,7 @@ export const courseService = {
     userId: string;
   }) => {
     const response = await httpClient.get<IGenericPaginatedResponse<ICourse>>(
-      `${courses_api}`,
+      formatApiPath(`${courses_api}`),
       {
         params: { userId, page: pageParam, limit },
       }
