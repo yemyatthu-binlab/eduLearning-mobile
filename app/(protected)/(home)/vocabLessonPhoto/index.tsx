@@ -5,11 +5,12 @@ import {
 } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
+import ImageViewerModal from "@/components/molecules/Lessons/ImageViewerModal/ImageViewerModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { Image } from "expo-image";
-import React, { useMemo } from "react";
-import { FlatList, ScrollView, View } from "react-native";
+import React, { useMemo, useState } from "react";
+import { FlatList, Pressable, ScrollView, View } from "react-native";
 
 const VocLessonPhotoScreen = ({
   screenData,
@@ -22,6 +23,19 @@ const VocLessonPhotoScreen = ({
   const lesson = screenData?.[0];
   const slides = lesson?.items || [];
   const numColumns = 2;
+  const [modalVisible, setModalVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const handleImagePress = (imagePath: string) => {
+    if (imagePath?.length == 0) return;
+    setSelectedImage(imagePath);
+    setModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setModalVisible(false);
+    setSelectedImage(null);
+  };
 
   const formattedData = useMemo(() => {
     const data = [...slides];
@@ -52,7 +66,7 @@ const VocLessonPhotoScreen = ({
 
     return (
       <View className="flex-1 m-2 bg-white rounded-xl overflow-hidden shadow-lg shadow-slate-300 border border-slate-200">
-        <View>
+        <Pressable onPress={() => handleImagePress(item.imagePath)}>
           <Image
             source={{ uri: item.imagePath }}
             style={{
@@ -63,7 +77,7 @@ const VocLessonPhotoScreen = ({
             placeholder={"#fafafa"}
             cachePolicy="memory"
           />
-        </View>
+        </Pressable>
         <View className="p-4 flex-1">
           <Text bold className="text-xl mb-1">
             {item.english}
@@ -118,6 +132,11 @@ const VocLessonPhotoScreen = ({
         title={nextScreenTitle}
         isLastScreen={isLastScreen}
         disableShadow
+      />
+      <ImageViewerModal
+        isVisible={modalVisible}
+        imageUrl={selectedImage}
+        onClose={handleCloseModal}
       />
     </DrawerMenu>
   );

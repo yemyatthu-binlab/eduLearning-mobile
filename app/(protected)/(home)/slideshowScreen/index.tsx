@@ -8,7 +8,7 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router"; // Import useRouter for navigation
 import React, { useRef, useState } from "react";
 import { Dimensions, Pressable, ScrollView, View } from "react-native";
-import Carousel from "react-native-reanimated-carousel";
+import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
 
 const { width } = Dimensions.get("window");
 const IMAGE_HEIGHT = 300; // Define a fixed height for the image
@@ -27,7 +27,7 @@ const SlideshowScreen = ({
   const [modalVisible, setModalVisible] = useState(false);
   const slideScreen = screenData?.[0];
   const slides = slideScreen?.images || [];
-  const carouselRef = useRef(null);
+  const carouselRef = useRef<ICarouselInstance>(null);
   const router = useRouter();
 
   const handleImagePress = (imagePath: string) => {

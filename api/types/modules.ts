@@ -178,7 +178,7 @@ export interface SpringListItem {
   springListScreenId: number;
   title: string;
   desc: string;
-  image?: string;
+  imageUrl?: string;
 }
 
 export interface SlideShow {

@@ -22,6 +22,20 @@ const SpringyListScreen = ({
   const currentList = screenData?.[0];
   const [selectedItem, setSelectedItem] = useState<SpringListItem | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  // const [modalVisible, setModalVisible] = useState(false);
+  // const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  // const handleImagePress = (imagePath: string) => {
+  //   if (imagePath?.length == 0) return;
+  //   setIsDrawerOpen(false);
+  //   setSelectedImage(imagePath);
+  //   setModalVisible(true);
+  // };
+
+  // const handleCloseModal = () => {
+  //   setModalVisible(false);
+  //   setSelectedImage(null);
+  // };
 
   const handleItemPress = (item: SpringListItem) => {
     setSelectedItem(item);
@@ -70,10 +84,10 @@ const SpringyListScreen = ({
                 {selectedItem.title}
               </Text>
               <Text>{selectedItem.desc}</Text>
-              {selectedItem.image && (
+              {selectedItem.imageUrl && (
                 <Image
-                  source={{ uri: selectedItem.image }}
-                  className="w-full h-64 rounded-xl my-2 bg-slate-100"
+                  source={{ uri: selectedItem.imageUrl }}
+                  className="w-full h-64 rounded-xl mt-2 bg-slate-100 mb-6"
                   resizeMode="cover"
                 />
               )}

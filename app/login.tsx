@@ -150,7 +150,7 @@ const LoginScreen = () => {
         <VStack className="w-full pt-4 mt-3">
           <Button
             size="xl"
-            className="w-full rounded-lg bg-blue-600 h-[50]"
+            className="w-full rounded-lg bg-red-500 h-[50]"
             onPress={handleSubmit(onSubmit)}
             disabled={isPending}
           >

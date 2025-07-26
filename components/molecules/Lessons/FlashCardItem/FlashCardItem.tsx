@@ -11,6 +11,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
+import ImageViewerModal from "../ImageViewerModal/ImageViewerModal";
 
 const { width: PAGE_WIDTH } = Dimensions.get("window");
 const DURATION = 300;
@@ -35,6 +36,19 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
 
   const [isFlipped, setIsFlipped] = useState(false);
   const wasTopCard = useRef(isTopCard);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const handleImagePress = (imagePath: string) => {
+    if (imagePath?.length == 0) return;
+    setSelectedImage(imagePath);
+    setModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setModalVisible(false);
+    setSelectedImage(null);
+  };
 
   useEffect(() => {
     if (wasTopCard.current && isLastCard && total > 1) {
@@ -141,11 +155,13 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
         ]}
       >
         {card.imagePath && (
-          <Image
-            source={{ uri: card.imagePath }}
-            style={{ width: "100%", height: 200 }}
-            className="bg-slate-200"
-          />
+          <Pressable onPress={() => handleImagePress(card.imagePath || "")}>
+            <Image
+              source={{ uri: card.imagePath }}
+              style={{ width: "100%", height: 200 }}
+              className="bg-slate-200"
+            />
+          </Pressable>
         )}
         <ScrollView
           style={{ padding: 16 }}
@@ -217,6 +233,13 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
           </Pressable>
         </View>
       </Animated.View>
+      {modalVisible && (
+        <ImageViewerModal
+          isVisible={true}
+          imageUrl={selectedImage}
+          onClose={handleCloseModal}
+        />
+      )}
     </Animated.View>
   );
 };
