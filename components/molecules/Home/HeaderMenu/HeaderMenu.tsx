@@ -86,7 +86,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
               router.push({
                 pathname: "/webViewer",
                 params: {
-                  url: "https://coassemble.com/privacy-policy",
+                  url: "https://learningmyanmar.com/privacy-policy",
                   customTitle: "Privacy policy",
                 },
               });
