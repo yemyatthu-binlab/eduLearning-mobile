@@ -15,6 +15,7 @@ import { Progress, ProgressFilledTrack } from "@/components/ui/progress";
 import { Text } from "@/components/ui/text";
 import { useGetCourseProgress } from "@/hooks/queries/course.queries";
 import { useAuthStore } from "@/store/authStore";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { memo, useMemo } from "react";
@@ -125,7 +126,13 @@ const ModuleCard = ({
                         size={24}
                         color={"#446CFC"}
                       />
-                      <AccordionTitleText className="ml-3">
+                      <AccordionTitleText
+                        className={`ml-3 active:opacity-75 ${
+                          isContainMyanmarTextAndIos(item.title || "")
+                            ? "pt-3"
+                            : "pt-0"
+                        }`}
+                      >
                         {item.title}
                       </AccordionTitleText>
                     </HStack>
@@ -160,7 +167,11 @@ const ModuleCard = ({
                   <View className="flex-1">
                     <AccordionContentText
                       onPress={() => handlePress(screen)}
-                      className="active:opacity-75"
+                      className={`${
+                        isContainMyanmarTextAndIos(title || "")
+                          ? "pt-2"
+                          : "pt-0"
+                      }`}
                     >
                       {title ?? ""}
                     </AccordionContentText>

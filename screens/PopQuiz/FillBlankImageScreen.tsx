@@ -11,6 +11,7 @@ import { DrawerMenu } from "@/components/template";
 import { Input, InputField } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import clsx from "clsx";
 import { Image } from "expo-image";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -108,7 +109,15 @@ const FillInBlankImage = ({
           ]}
         >
           <VStack className="px-6 pt-20 flex-1">
-            <Text bold size="2xl">
+            <Text
+              bold
+              size="2xl"
+              className={`${
+                isContainMyanmarTextAndIos(quizScreen?.title || "")
+                  ? "pt-4"
+                  : "pt-2"
+              }`}
+            >
               {quizScreen.title}
             </Text>
             {!!quizScreen.desc && (
