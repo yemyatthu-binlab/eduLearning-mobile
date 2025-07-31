@@ -8,6 +8,7 @@ import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import ImageViewerModal from "@/components/molecules/Lessons/ImageViewerModal/ImageViewerModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { Image } from "expo-image";
 import React, { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, View } from "react-native";
@@ -79,7 +80,12 @@ const VocLessonPhotoScreen = ({
           />
         </Pressable>
         <View className="p-4 flex-1">
-          <Text bold className="text-xl mb-1">
+          <Text
+            bold
+            className={`text-xl mb-1 ${
+              isContainMyanmarTextAndIos(item?.english || "") ? "pt-4" : "pt-1"
+            }`}
+          >
             {item.english}
           </Text>
           <Text className="text-md text-slate-500 mb-2">
@@ -97,10 +103,21 @@ const VocLessonPhotoScreen = ({
 
   return (
     <DrawerMenu>
-      <View className="flex-1 bg-slate-50">
+      <ScrollView
+        className="flex-1 bg-slate-50"
+        showsVerticalScrollIndicator={false}
+      >
         <View className="pt-20 bg-white">
           <View className="mx-8 mb-6">
-            <Text bold size="3xl">
+            <Text
+              bold
+              size="3xl"
+              className={`mb-4  ${
+                isContainMyanmarTextAndIos(lesson?.title || "")
+                  ? "pt-8"
+                  : "pt-2"
+              }`}
+            >
               {lesson?.title}
             </Text>
             <Text className="pt-3 font-pyidaungsu">
@@ -126,7 +143,7 @@ const VocLessonPhotoScreen = ({
             </View>
           )}
         </View>
-      </View>
+      </ScrollView>
       <LessonBottomBar
         onPressNext={onNext}
         title={nextScreenTitle}

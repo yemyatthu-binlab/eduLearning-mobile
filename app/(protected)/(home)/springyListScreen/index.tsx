@@ -8,6 +8,7 @@ import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import ThemeModal from "@/components/organisms/common/ThemeModal/ThemeModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React, { useState } from "react";
 import { Image, Pressable, ScrollView, View } from "react-native";
 
@@ -50,7 +51,15 @@ const SpringyListScreen = ({
         showsVerticalScrollIndicator={false}
       >
         <View className="px-8 pb-6 bg-white">
-          <Text bold size="3xl">
+          <Text
+            bold
+            size="3xl"
+            className={`${
+              isContainMyanmarTextAndIos(currentList?.title || "")
+                ? "pt-8"
+                : "pt-2"
+            }`}
+          >
             {currentList?.title}
           </Text>
 

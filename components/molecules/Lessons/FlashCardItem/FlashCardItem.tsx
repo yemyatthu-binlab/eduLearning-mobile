@@ -1,5 +1,6 @@
 import { FlashCardItem as IFlashCardItem } from "@/api/types/modules";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Image, Pressable, View } from "react-native";
@@ -167,10 +168,23 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
           style={{ padding: 16 }}
           showsVerticalScrollIndicator={false}
         >
-          <Text size="2xl" bold>
+          <Text
+            size="2xl"
+            bold
+            className={`${
+              isContainMyanmarTextAndIos(card?.title || "") ? "pt-4" : "pt-1"
+            }`}
+          >
             {card.title}
           </Text>
-          <Text style={{ marginTop: 8 }}>{card.desc}</Text>
+          <Text
+            style={{ marginTop: 8 }}
+            className={`${
+              isContainMyanmarTextAndIos(card?.title || "") ? "pt-4" : "pt-1"
+            }`}
+          >
+            {card.desc}
+          </Text>
         </ScrollView>
         <Pressable
           onPress={toggleFlip}
@@ -203,7 +217,13 @@ const FlashCardItem = ({ card, index, total, onGotIt, onTryLater }: Props) => {
           style={{ padding: 16, flex: 1, width: "100%" }}
           showsVerticalScrollIndicator={false}
         >
-          <Text>{card.backDescription}</Text>
+          <Text
+            className={`${
+              isContainMyanmarTextAndIos(card?.title || "") ? "pt-4" : "pt-1"
+            }`}
+          >
+            {card.backDescription}
+          </Text>
         </ScrollView>
 
         <View className="flex-row items-center justify-center mb-5">

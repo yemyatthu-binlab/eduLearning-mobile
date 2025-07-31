@@ -1,4 +1,5 @@
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import clsx from "clsx";
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
@@ -28,7 +29,13 @@ const OptionItem = ({ label, value, isSelected, onPress }: OptionItemProps) => (
         "bg-gray-400": !isSelected,
       })}
     >
-      <Text semibold center className="text-white">
+      <Text
+        semibold
+        center
+        className={`text-white ${
+          isContainMyanmarTextAndIos(label) ? "pt-2" : "pt-0"
+        }`}
+      >
         {label}
       </Text>
     </View>

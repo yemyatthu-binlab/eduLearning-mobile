@@ -4,6 +4,7 @@ import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import ImageViewerModal from "@/components/molecules/Lessons/ImageViewerModal/ImageViewerModal";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router"; // Import useRouter for navigation
 import React, { useRef, useState } from "react";
@@ -48,7 +49,15 @@ const SlideshowScreen = ({
         showsVerticalScrollIndicator={false}
       >
         <View className="pt-20 px-8 pb-14 bg-white">
-          <Text bold size="3xl">
+          <Text
+            bold
+            size="3xl"
+            className={`${
+              isContainMyanmarTextAndIos(slideScreen?.title || "")
+                ? "pt-8"
+                : "pt-2"
+            }`}
+          >
             {slideScreen?.title}
           </Text>
           <Text className="pt-3 mb-3">{slideScreen?.desc}</Text>

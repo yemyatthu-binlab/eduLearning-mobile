@@ -3,6 +3,7 @@ import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBot
 import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -101,7 +102,13 @@ const BlankScreen = ({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text bold size="3xl" className="mb-4">
+          <Text
+            bold
+            size="3xl"
+            className={`mb-4  ${
+              isContainMyanmarTextAndIos(screenContent.title) ? "pt-8" : "pt-2"
+            }`}
+          >
             {screenContent.title}
           </Text>
 
@@ -114,6 +121,11 @@ const BlankScreen = ({
               contentWidth={width - 64}
               source={source}
               renderers={renderers}
+              tagsStyles={{
+                p: { lineHeight: 28, fontFamily: "Poppins" },
+                ol: { marginTop: 10 },
+                li: { lineHeight: 28, marginTop: -5 },
+              }}
             />
           </View>
         </ScrollView>

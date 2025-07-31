@@ -2,6 +2,7 @@ import { IDocument, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import {
@@ -42,7 +43,7 @@ const DocumentScreen = ({
     "sgp1.digitaloceanspaces.com/edu-learning/production/screens/1751709211477-418709482.pdf";
   const transformedUrl = transformUrl(originalUrl);
 
-  const uri = lesson?.filePath.includes("https")
+  const uri = lesson?.filePath?.includes("https")
     ? lesson?.filePath
     : transformedUrl;
 
@@ -55,7 +56,13 @@ const DocumentScreen = ({
     <DrawerMenu>
       <View style={styles.container}>
         <View className="mx-8 mt-20 mb-4">
-          <Text bold size="3xl">
+          <Text
+            bold
+            size="3xl"
+            className={`${
+              isContainMyanmarTextAndIos(lesson?.title || "") ? "pt-8" : "pt-2"
+            }`}
+          >
             {lesson?.title}
           </Text>
           {lesson?.desc && <Text className="pt-3">{lesson?.desc}</Text>}
@@ -63,6 +70,7 @@ const DocumentScreen = ({
         <Pdf
           trustAllCerts={false}
           source={source}
+          showsVerticalScrollIndicator={false}
           onLoadComplete={(numberOfPages, filePath) => {
             console.log(`Number of pages: ${numberOfPages}`);
           }}

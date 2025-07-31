@@ -6,6 +6,7 @@ import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBot
 import FlashCardItem from "@/components/molecules/Lessons/FlashCardItem/FlashCardItem";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React, { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -71,7 +72,15 @@ const FlashCard = ({
           >
             <View>
               <View className="pt-20 bg-white px-8">
-                <Text bold size="3xl">
+                <Text
+                  bold
+                  size="3xl"
+                  className={`${
+                    isContainMyanmarTextAndIos(currentDeck?.title || "")
+                      ? "pt-8"
+                      : "pt-2"
+                  }`}
+                >
                   {currentDeck?.title || "Flashcard"}
                 </Text>
                 <Text className="pt-3 mb-4">{currentDeck?.desc || ""}</Text>

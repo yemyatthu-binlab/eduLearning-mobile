@@ -29,4 +29,10 @@ const trimStr = (str: string, maxLength: number) => {
   return str.slice(0, maxLength) + "...";
 };
 
-export { blurhash, formatApiPath, isIOS, trimStr };
+const isContainMyanmarTextAndIos = (text: string): boolean => {
+  const myanmarRegex = /[\u1000-\u109F\uAA60-\uAA7F\uA9E0-\uA9FF]/;
+  return myanmarRegex.test(text) && Platform.OS === "ios";
+};
+
+export { blurhash, formatApiPath, isContainMyanmarTextAndIos, isIOS, trimStr };
+

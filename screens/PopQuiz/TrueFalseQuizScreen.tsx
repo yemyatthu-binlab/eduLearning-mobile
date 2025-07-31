@@ -10,6 +10,7 @@ import { FooterAction } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Animated } from "react-native";
 
@@ -82,7 +83,15 @@ const TrueFalseQuizScreen = ({
   return (
     <DrawerMenu>
       <VStack className="px-6 pt-20">
-        <Text bold size="2xl">
+        <Text
+          bold
+          size="2xl"
+          className={`${
+            isContainMyanmarTextAndIos(quizScreen?.title || "")
+              ? "pt-4"
+              : "pt-2"
+          }`}
+        >
           {quizScreen.title}
         </Text>
         <Text medium className="text-gray-500 my-2">
@@ -107,7 +116,15 @@ const TrueFalseQuizScreen = ({
         ]}
       >
         <VStack className="flex-1 px-6">
-          <Text medium size="xl" className="mb-6">
+          <Text
+            medium
+            size="xl"
+            className={`mb-6 ${
+              isContainMyanmarTextAndIos(quizScreen?.title || "")
+                ? "pt-4"
+                : "pt-0"
+            }`}
+          >
             {tf.title}
           </Text>
 

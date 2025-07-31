@@ -13,6 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -50,8 +51,16 @@ const AccordianScreen = ({
       <View className="flex-1 bg-slate-100">
         <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
           <View className="px-8 pt-20  pb-10 bg-white relative">
-            <Text bold size="3xl">
-              {screenData?.[0]?.title || "Accordion Screen"}
+            <Text
+              bold
+              size="3xl"
+              className={`${
+                isContainMyanmarTextAndIos(lesson?.title || "")
+                  ? "pt-8"
+                  : "pt-2"
+              }`}
+            >
+              {screenData?.[0]?.title || "Accordion Scrßeen"}
             </Text>
             {screenData?.[0]?.desc ? (
               <Text className="pt-3">{screenData?.[0]?.desc}</Text>
@@ -83,7 +92,15 @@ const AccordianScreen = ({
                                   className="mr-3"
                                 />
                               )}
-                              <AccordionTitleText>
+                              <AccordionTitleText
+                                className={`${
+                                  isContainMyanmarTextAndIos(
+                                    lesson?.title || ""
+                                  )
+                                    ? "pt-3"
+                                    : "pt-1"
+                                }`}
+                              >
                                 {item.title}
                               </AccordionTitleText>
                             </>
@@ -92,7 +109,15 @@ const AccordianScreen = ({
                       </AccordionTrigger>
                     </AccordionHeader>
                     <AccordionContent className="ml-9">
-                      <AccordionContentText>{item.desc}</AccordionContentText>
+                      <AccordionContentText
+                        className={`${
+                          isContainMyanmarTextAndIos(lesson?.title || "")
+                            ? "pt-4"
+                            : "pt-1"
+                        }`}
+                      >
+                        {item.desc}
+                      </AccordionContentText>
                     </AccordionContent>
                   </AccordionItem>
                 );

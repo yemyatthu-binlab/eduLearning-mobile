@@ -1,7 +1,7 @@
 import React from "react";
 
 import type { VariantProps } from "@gluestack-ui/nativewind-utils";
-import { Text as RNText } from "react-native";
+import { Platform, Text as RNText } from "react-native";
 import { textStyle } from "./styles";
 
 type ITextProps = React.ComponentProps<typeof RNText> &
@@ -26,6 +26,8 @@ const Text = React.forwardRef<React.ComponentRef<typeof RNText>, ITextProps>(
     },
     ref
   ) {
+    const lineHeight = size === "3xl" && Platform.OS == "ios" ? 35 : 28;
+
     return (
       <RNText
         className={textStyle({
@@ -42,6 +44,7 @@ const Text = React.forwardRef<React.ComponentRef<typeof RNText>, ITextProps>(
           center,
           class: className,
         })}
+        style={{ lineHeight }}
         {...props}
         ref={ref}
       />

@@ -3,6 +3,7 @@ import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBot
 import VideoPlayer from "@/components/atoms/Lessons/VideoPlayer/VideoPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import { useFocusEffect } from "expo-router";
 import React, { useCallback, useRef, useState } from "react";
 import { Dimensions, Pressable, ScrollView, View } from "react-native";
@@ -59,7 +60,13 @@ const VideoScreen = ({
     <DrawerMenu>
       <ScrollView className="flex-1 pt-20" showsVerticalScrollIndicator={false}>
         <View className="mx-8 mb-6">
-          <Text bold size="3xl">
+          <Text
+            bold
+            size="3xl"
+            className={`${
+              isContainMyanmarTextAndIos(lesson?.title || "") ? "pt-8" : "pt-2"
+            }`}
+          >
             {lesson?.title}
           </Text>
           <Text className="pt-3 font-pyidaungsu">{lesson?.desc}</Text>

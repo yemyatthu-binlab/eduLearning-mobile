@@ -9,6 +9,7 @@ import { FooterAction } from "@/components/organisms";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { VStack } from "@/components/ui/vstack";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -156,7 +157,15 @@ const MatchingQuizScreen = ({ screen, onNext }: Props & IScreenNavProp) => {
 
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         <VStack className="px-6">
-          <Text bold size="2xl">
+          <Text
+            bold
+            size="2xl"
+            className={`${
+              isContainMyanmarTextAndIos(quizScreen?.title || "")
+                ? "pt-4"
+                : "pt-2"
+            }`}
+          >
             {quizScreen.title}
           </Text>
           <Text medium className="text-gray-500 my-2">

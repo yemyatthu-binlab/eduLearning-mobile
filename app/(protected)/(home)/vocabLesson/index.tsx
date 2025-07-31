@@ -9,6 +9,7 @@ import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { shadows } from "@/constants/Shadows";
+import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 
@@ -58,7 +59,13 @@ const VocabLesson = ({
     <DrawerMenu>
       <View className="flex-1 pt-20 px-2">
         <View className="px-4">
-          <Text bold size="3xl">
+          <Text
+            bold
+            size="3xl"
+            className={`${
+              isContainMyanmarTextAndIos(lesson?.title || "") ? "pt-8" : "pt-2"
+            }`}
+          >
             {lesson?.title}
           </Text>
           <Text className="pt-3 font-pyidaungsu">
