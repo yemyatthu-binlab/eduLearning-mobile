@@ -86,7 +86,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
               router.push({
                 pathname: "/webViewer",
                 params: {
-                  url: "https://coassemble.com/privacy-policy",
+                  url: "https://learningmyanmar.com/privacy-policy",
                   customTitle: "Privacy policy",
                 },
               });
@@ -108,7 +108,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
               Privacy policy
             </MenuItemLabel>
           </MenuItem>
-          <MenuItem
+          {/* <MenuItem
             key="Help"
             textValue="Help"
             onPress={() => {
@@ -136,8 +136,8 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
             <MenuItemLabel size="sm" className="text-gray-500">
               Help
             </MenuItemLabel>
-          </MenuItem>
-          <MenuSeparator />
+          </MenuItem> */}
+          {/* <MenuSeparator /> */}
           {isFromHomeScreen && (
             <MenuItem
               key="ChangePassword"

@@ -99,9 +99,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.educationmm'
+    namespace 'com.learningmyanmar'
     defaultConfig {
-        applicationId 'com.educationmm'
+        applicationId 'com.learningmyanmar'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -231,6 +231,7 @@ export interface Question {
   multipleChoiceQuestion?: IMultipleChoiceQuestion;
   imageChoiceQuestion?: IImageChoiceQuestion;
   fillInTheBlankQuestion?: IFillInTheBlankQuestion;
+  fillInTheBlankImageQuestion?: IFillInTheBlankQuestion;
   matchingQuizQuestion?: MatchingQuizQuestion;
   rearrangeQuestion?: RearrangeQuestion;
 }
@@ -239,6 +240,14 @@ export interface IFillInTheBlankQuestion {
   id: number;
   questionId: string;
   title: string;
+  correctAnswer: string;
+}
+
+export interface IFillInTheBlankImageQuestion {
+  id: number;
+  questionId: string;
+  title: string;
+  imageUrl: string;
   correctAnswer: string;
 }
 

@@ -1,3 +1,4 @@
+import { formatApiPath } from "@/utils/helper";
 import httpClient from "../client/httpclient";
 import { modules_api } from "../config/endpoint";
 import { IGenericPaginatedResponse } from "../types/common";
@@ -14,7 +15,7 @@ export const moduleService = {
     courseId: string;
   }) => {
     const response = await httpClient.get<IGenericPaginatedResponse<IModule>>(
-      `${modules_api}`,
+      formatApiPath(modules_api),
       {
         params: { courseId, page: pageParam, limit },
       }
