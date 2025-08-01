@@ -11,7 +11,7 @@ import { Text } from "@/components/ui/text";
 import { shadows } from "@/constants/Shadows";
 import { isContainMyanmarTextAndIos } from "@/utils/helper";
 import React from "react";
-import { FlatList, StyleSheet, View } from "react-native";
+import { FlatList, ScrollView, StyleSheet, View } from "react-native";
 
 interface PhraseCardProps {
   thai: string;
@@ -57,7 +57,10 @@ const VocabLesson = ({
 
   return (
     <DrawerMenu>
-      <View className="flex-1 pt-20 px-2">
+      <ScrollView
+        className="flex-1 pt-20 px-2"
+        showsVerticalScrollIndicator={false}
+      >
         <View className="px-4">
           <Text
             bold
@@ -82,7 +85,7 @@ const VocabLesson = ({
           showsVerticalScrollIndicator={false}
           contentContainerClassName="p-4"
         />
-      </View>
+      </ScrollView>
       <LessonBottomBar
         onPressNext={onNext}
         title={nextScreenTitle}

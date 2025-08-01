@@ -16,22 +16,56 @@ import {
   MenuSeparator,
 } from "@/components/ui/menu";
 import { Text } from "@/components/ui/text";
+import { useDeleteAccount } from "@/hooks/mutation/auth.mutation";
 import { useAuthStore } from "@/store/authStore";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React from "react";
-import { Pressable, View } from "react-native";
+import React, { useEffect } from "react";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
   const menuRef = React.useRef(null);
   const { signOut } = useAuthStore();
   const user = useAuthStore((state) => state.user);
   const [showAlertDialog, setShowAlertDialog] = React.useState(false);
+  const [dialogAction, setDialogAction] = React.useState<
+    "logout" | "delete" | null
+  >(null);
+
+  const { mutate, isSuccess, isPending } = useDeleteAccount();
+
+  useEffect(() => {
+    if (isSuccess) {
+      signOut();
+    }
+  }, [isSuccess]);
 
   const handleLogout = () => {
-    setShowAlertDialog(false);
+    setDialogAction(null);
     signOut();
   };
+
+  const handleDelete = () => {
+    setDialogAction(null);
+    mutate();
+  };
+
+  const dialogContent = {
+    logout: {
+      title: "Logout",
+      body: "Are you sure you want to logout?",
+      confirmText: "Logout",
+      onConfirm: handleLogout,
+    },
+    delete: {
+      title: "Delete Account",
+      body: "Are you sure you want to delete your account? This action is permanent and cannot be undone.",
+      confirmText: "Delete",
+      onConfirm: handleDelete,
+    },
+  };
+
+  const currentDialog = dialogAction ? dialogContent[dialogAction] : null;
 
   return (
     <>
@@ -108,36 +142,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
               Privacy policy
             </MenuItemLabel>
           </MenuItem>
-          {/* <MenuItem
-            key="Help"
-            textValue="Help"
-            onPress={() => {
-              router.push({
-                pathname: "/webViewer",
-                params: {
-                  url: "https://help.coassemble.com/en/",
-                  customTitle: "Help",
-                },
-              });
-            }}
-          >
-            <Icon
-              as={() => (
-                <Ionicons
-                  name="help-circle-outline"
-                  size={20}
-                  color={"#6b7280"}
-                  className="mr-2 -ml-1"
-                />
-              )}
-              size="sm"
-              className="mr-2"
-            />
-            <MenuItemLabel size="sm" className="text-gray-500">
-              Help
-            </MenuItemLabel>
-          </MenuItem> */}
-          {/* <MenuSeparator /> */}
+
           {isFromHomeScreen && (
             <MenuItem
               key="ChangePassword"
@@ -166,7 +171,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
           <MenuItem
             key="Logout"
             textValue="logout"
-            onPress={() => setShowAlertDialog(true)}
+            onPress={() => setDialogAction("logout")}
           >
             <Icon
               as={() => (
@@ -174,7 +179,7 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
                   name="log-out-outline"
                   size={18}
                   color={"#6b7280"}
-                  className="mr-2 -ml-1"
+                  className="mr-3 -ml-1"
                 />
               )}
               size="sm"
@@ -184,59 +189,77 @@ const HeaderMenu = ({ isFromHomeScreen }: { isFromHomeScreen?: boolean }) => {
               Logout
             </MenuItemLabel>
           </MenuItem>
+          {isFromHomeScreen && (
+            <MenuItem
+              key="DeleteAcc"
+              textValue="delete account"
+              onPress={() => setDialogAction("delete")}
+            >
+              <Icon
+                as={() => (
+                  <Ionicons
+                    name="trash-outline"
+                    size={18}
+                    color={"#f00"}
+                    className="mr-3 -ml-1"
+                  />
+                )}
+                size="sm"
+                className="mr-2"
+              />
+              <MenuItemLabel size="sm" className="text-red-500">
+                Delete Account
+              </MenuItemLabel>
+            </MenuItem>
+          )}
         </Menu>
       </View>
 
       <AlertDialog
-        isOpen={showAlertDialog}
+        isOpen={!!dialogAction}
         onClose={() => {
-          setShowAlertDialog(false);
+          setDialogAction(null);
         }}
         leastDestructiveRef={React.useRef(null)}
       >
         <AlertDialogBackdrop />
         <AlertDialogContent>
-          <AlertDialogHeader>
-            <Text bold size="lg">
-              Logout
-            </Text>
-          </AlertDialogHeader>
-          <AlertDialogBody>
-            <Text size="md">Are you sure you want to logout?</Text>
-          </AlertDialogBody>
-          <AlertDialogFooter>
-            {/* <ButtonGroup className="flex-row flex-1">
-              <Button
-                variant="outline"
-                action="secondary"
-                onPress={() => {
-                  setShowAlertDialog(false);
-                }}
-                className="mr-3"
-              >
-                <Text>Cancel</Text>
-              </Button>
-              <Button action="negative" onPress={handleLogout}>
-                <Text className="text-white">Logout</Text>
-              </Button>
-            </ButtonGroup> */}
-            <View className="flex-row flex-1 justify-end mt-4 mb-2 ">
-              <Pressable
-                className="mr-6 p-3 rounded-xl"
-                onPress={() => {
-                  setShowAlertDialog(false);
-                }}
-              >
-                <Text>Cacnel</Text>
-              </Pressable>
-              <Pressable
-                className=" bg-red-500 p-3 rounded-xl"
-                onPress={handleLogout}
-              >
-                <Text className="text-white">Logout</Text>
-              </Pressable>
-            </View>
-          </AlertDialogFooter>
+          {currentDialog && (
+            <>
+              <AlertDialogHeader>
+                <Text bold size="lg">
+                  {currentDialog.title}
+                </Text>
+              </AlertDialogHeader>
+              <AlertDialogBody>
+                <Text size="md">{currentDialog.body}</Text>
+              </AlertDialogBody>
+              <AlertDialogFooter>
+                <View className="flex-row flex-1 justify-end mt-4 mb-2 ">
+                  <Pressable
+                    className="mr-6 p-3 rounded-xl"
+                    onPress={() => {
+                      setDialogAction(null);
+                    }}
+                  >
+                    <Text>Cancel</Text>
+                  </Pressable>
+                  <Pressable
+                    className=" bg-red-500 p-3 rounded-xl"
+                    onPress={currentDialog.onConfirm}
+                  >
+                    {isPending ? (
+                      <ActivityIndicator className="px-3" color={"white"} />
+                    ) : (
+                      <Text className="text-white">
+                        {currentDialog.confirmText}
+                      </Text>
+                    )}
+                  </Pressable>
+                </View>
+              </AlertDialogFooter>
+            </>
+          )}
         </AlertDialogContent>
       </AlertDialog>
     </>

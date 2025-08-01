@@ -32,3 +32,11 @@ export const changePassword = async (
   );
   return data;
 };
+
+export const deleteAccount = async (): Promise<{
+  success: boolean;
+  message: string;
+}> => {
+  const { data } = await api.delete(formatApiPath("user/deactivate-user"));
+  return data;
+};

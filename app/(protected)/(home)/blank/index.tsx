@@ -1,58 +1,20 @@
 import { Blank, IScreenNavProp } from "@/api/types/modules";
 import LessonBottomBar from "@/components/atoms/Common/LessonBottomBar/LessonBottomBar";
 import AudioPlayer from "@/components/atoms/Lessons/AudioPlayer/AudioPlayer";
+import CustomImageRenderer from "@/components/molecules/Lessons/CustomImageRenderer/CustomImageRenderer";
+import CustomSpanRenderer from "@/components/molecules/Lessons/CustomSpanRenderer/CustomSpanRenderer";
+import CustomTableRenderer from "@/components/molecules/Lessons/CustomTableRenderer/CustomTableRenderer";
 import { DrawerMenu } from "@/components/template";
 import { Text } from "@/components/ui/text";
 import { isContainMyanmarTextAndIos } from "@/utils/helper";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import {
-  ActivityIndicator,
-  Image,
   ScrollView,
   StyleSheet,
   View,
   useWindowDimensions,
 } from "react-native";
-import RenderHTML, { TNode } from "react-native-render-html";
-
-const CustomImageRenderer = ({ tnode }: { tnode: TNode }) => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [aspectRatio, setAspectRatio] = useState(1);
-
-  const imageUri = tnode.attributes.src;
-
-  useEffect(() => {
-    if (imageUri) {
-      setIsLoading(true);
-      Image.getSize(
-        imageUri,
-        (width, height) => {
-          setAspectRatio(width / height);
-        },
-        (error) => {
-          console.error(`Failed to get image size for ${imageUri}:`, error);
-          setAspectRatio(16 / 9);
-        }
-      );
-    }
-  }, [imageUri]);
-
-  return (
-    <View style={styles.imageContainer}>
-      {isLoading && (
-        <View style={[StyleSheet.absoluteFill, styles.loadingOverlay]}>
-          <ActivityIndicator size="large" color="#cccccc" />
-        </View>
-      )}
-      <Image
-        source={{ uri: imageUri }}
-        style={[styles.image, { aspectRatio }]}
-        onLoad={() => setIsLoading(false)}
-        resizeMode="contain"
-      />
-    </View>
-  );
-};
+import RenderHTML from "react-native-render-html";
 
 const BlankScreen = ({
   screenData,
@@ -79,6 +41,13 @@ const BlankScreen = ({
 
   const renderers = {
     img: CustomImageRenderer,
+    table: CustomTableRenderer,
+    span: CustomSpanRenderer,
+  };
+
+  const baseStyle = {
+    color: "#333",
+    fontFamily: "Poppins",
   };
 
   if (!screenContent) {
@@ -121,10 +90,16 @@ const BlankScreen = ({
               contentWidth={width - 64}
               source={source}
               renderers={renderers}
+              baseStyle={baseStyle}
               tagsStyles={{
-                p: { lineHeight: 28, fontFamily: "Poppins" },
+                p: { lineHeight: 28 },
                 ol: { marginTop: 10 },
                 li: { lineHeight: 28, marginTop: -5 },
+                h2: { fontSize: 18 },
+                em: { fontStyle: "italic" },
+                b: { fontWeight: "bold" },
+                strong: { fontWeight: "bold" },
+                s: { textDecorationLine: "line-through" },
               }}
             />
           </View>
