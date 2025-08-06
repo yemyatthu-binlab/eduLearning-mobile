@@ -100,6 +100,7 @@ const BlankScreen = ({
                 b: { fontWeight: "bold" },
                 strong: { fontWeight: "bold" },
                 s: { textDecorationLine: "line-through" },
+                ul: { listStyleType: "none",marginTop:5 },
               }}
             />
           </View>

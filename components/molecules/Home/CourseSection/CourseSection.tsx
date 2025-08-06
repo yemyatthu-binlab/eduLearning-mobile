@@ -7,6 +7,7 @@ import { GET_INFINITE_COURSES_QUERY_KEY } from "@/constants/queryKeys";
 import { DashboardIcon, PresentationSortIcon } from "@/icon/Home/home.icon";
 import { useAuthStore } from "@/store/authStore";
 import { useQueryClient } from "@tanstack/react-query";
+import { Image } from "expo-image";
 import React, { useCallback, useMemo, useState } from "react"; // Import useState and useMemo
 import { FlatList, Pressable, View } from "react-native";
 import colors from "tailwindcss/colors";
@@ -130,6 +131,22 @@ const CourseSection = () => {
           refreshing={isRefetching}
           onRefresh={handleRefresh}
           initialNumToRender={5}
+          ListEmptyComponent={() => {
+            return (
+              <View className="items-center mt-20">
+                <Image
+                  source={require("@/assets/images/ghost_404.gif")}
+                  style={{
+                    width: 150,
+                    height: 150,
+                  }}
+                />
+                <Text className="text-center mt-2 font-poppins-bold">
+                  Oops! There is nothing here
+                </Text>
+              </View>
+            );
+          }}
           contentContainerClassName="pb-4"
         />
       )}

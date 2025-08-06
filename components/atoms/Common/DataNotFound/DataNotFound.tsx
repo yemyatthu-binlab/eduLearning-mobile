@@ -1,9 +1,9 @@
-import images from "@/theme/images";
+import { Text } from "@/components/ui/text";
 import { scaledSize } from "@/theme/scaling";
+import { Image } from "expo-image";
 import React from "react";
 import {
   Dimensions,
-  Image,
   StyleProp,
   StyleSheet,
   View,
@@ -14,12 +14,13 @@ const DataNotFound = ({ style }: { style?: StyleProp<ViewStyle> }) => {
   return (
     <View style={[styles.container, style]}>
       <Image
-        source={images.empty}
+        source={require("@/assets/images/ghost_404.gif")}
         style={{
-          width: scaledSize(230),
-          height: scaledSize(230),
+          width: 150,
+          height: 150,
         }}
       />
+      <Text className="text-center mt-2 font-poppins-bold">Oops! There is nothing here</Text>
     </View>
   );
 };
@@ -30,6 +31,6 @@ const styles = StyleSheet.create({
   container: {
     alignItems: "center",
     justifyContent: "center",
-    height: Dimensions.get("screen").height - scaledSize(200),
+    height: Dimensions.get("screen").height - scaledSize(400),
   },
 });
